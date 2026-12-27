@@ -1,0 +1,11 @@
+build/
+private/
+*.apk
+*.keystore
+keystore-password.txt
+assets/app_icon.jpg
+assets/avatar_*.jpg
+assets/banner_*.jpg
+assets/share_icon.png
+assets/covers/
+res/mipmap-*/ic_launcher*.png
