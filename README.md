@@ -1,27 +1,33 @@
 # পাঠ্য বই • Textbook
 
-NCTB board books, Class 1–12, Bangla and English version. No ads.
+NCTB board books, Class 1–12, Bangla version, plus guides. No ads.
 
-Download: [latest release](https://github.com/mrbrown-mi/Textbook/releases/latest) — `Textbook.apk`
+Download: [latest release](https://github.com/mrbrown-mi/Textbook/releases/latest) — `Textbook-v1.0.6.apk`
 
-- First open: choose app language (English / বাংলা), then profile — name, gender, age, class, book version
-- Home, My Library, Bookmarks, Downloads and Profile
-- Tap a book to download it once from the official NCTB source, then read offline
-- Live download progress in Downloads, Home and Library, with pause/resume/cancel
-- Every book shows its real cover, even before download; profile photo can be your own
-- Long-press a book for Read/Download, Delete, Bookmark and Details
-- Reader: highlight/pen with colours, eraser and undo, notes, bookmarks,
-  thumbnails, contents, page slider, zoom, night mode, centred page,
-  full screen, continuous scrolling or single page, tap edge to turn page,
-  share page as image, voice notes up to 1 minute per page,
-  landscape shows two pages side by side like an open book,
-  last page remembered; back goes Home
-- Check-for-update button (GitHub releases) in Profile
-- Real reading progress, study time and daily streak — stored only on the phone
-- Permissions: internet (downloading books, update check) and microphone
-  only when recording a voice note. No tracking.
+- Welcome page on opening, then Home with guide, test paper, SSC, HSC and
+  admission categories in colourful section cards
+- Tap a class to see each textbook alongside its guide — chapter guide
+  (CQ + MCQ), CQ, MCQ and suggestion sections as available
+- Class 9–10 combined in one নবম-দশম page, no duplicate books
+- Tap a book to download it once, then read offline; live progress with
+  pause, resume and cancel in Downloads
+- Reader: top bar only — back, title, bookmark, share, Aa settings;
+  continuous উপর-নিচে scrolling or ডানে-বামে page turn, pinch zoom and
+  scroll while zoomed, night mode, paper colour, keep screen awake,
+  brightness, highlight/pen, notes, thumbnails, contents, voice notes
+- Bookmark tap offers Record or Bookmark
+- Tools: calculator, number conversion, percentage count,
+  multiplication table (নামতা) and unit converter
+- Book list updates itself from `catalog.tsv` in this repo — link fixes
+  and new guides arrive without an app update; last good list is kept
+  offline. Profile → Update book list checks manually
+- App language বাংলা / English; real reading progress, study time and
+  daily streak stored only on the phone
+- Permissions: internet (downloading books, book-list and update check)
+  and microphone only when recording a voice note. No tracking.
 
-Independent app — not affiliated with NCTB. All books belong to the National
-Curriculum and Textbook Board (NCTB), Bangladesh: https://nctb.gov.bd
+Independent app — not affiliated with NCTB. Textbooks belong to the
+National Curriculum and Textbook Board (NCTB), Bangladesh:
+https://nctb.gov.bd — guides are linked from their source sites.
 
 Built with Muse

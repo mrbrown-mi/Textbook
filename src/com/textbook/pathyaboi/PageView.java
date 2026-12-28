@@ -44,7 +44,7 @@ public class PageView extends View {
     private OverScroller scroller;
     private int drawingPage = -1;
     public Listener listener;
-    public boolean highlightMode, eraserMode, night, fitWidth = true;
+    public boolean highlightMode, eraserMode, night, fitWidth = true, paperMode;
     public int penColor = 0x66FFEB3B;
     public float penWidth = 0.035f;
 
@@ -68,9 +68,14 @@ public class PageView extends View {
 
     public PageView(Context c) {
         super(c);
+        scroller = new OverScroller(c);
         scaler = new ScaleGestureDetector(c, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
             @Override public boolean onScale(ScaleGestureDetector d) {
                 if (highlightMode) return false;
+                // v1.0.4 pinch works in every mode (was single-page matrix
+                // only, so continuous উপর-নিচে pinch did nothing).
+                if (continuous) { zoomContinuous(d.getScaleFactor(), d.getFocusX(), d.getFocusY()); return true; }
+                if (spread) { zoomSpread(d.getScaleFactor(), d.getFocusX(), d.getFocusY()); return true; }
                 float ns = Math.max(1f, Math.min(5f, scale * d.getScaleFactor()));
                 float f = ns / scale; scale = ns;
                 matrix.postScale(f, f, d.getFocusX(), d.getFocusY());
@@ -80,12 +85,22 @@ public class PageView extends View {
         gestures = new GestureDetector(c, new GestureDetector.SimpleOnGestureListener() {
             @Override public boolean onDoubleTap(MotionEvent e) {
                 if (highlightMode) return false;
+                if (continuous) {
+                    if (zoom > 1.05f) zoomContinuous(1f / zoom, e.getX(), e.getY());
+                    else zoomContinuous(2.2f, e.getX(), e.getY());
+                    return true;
+                }
+                if (spread) {
+                    if (spreadZoom > 1.05f) zoomSpread(1f / spreadZoom, e.getX(), e.getY());
+                    else zoomSpread(2.2f, e.getX(), e.getY());
+                    return true;
+                }
                 if (scale > 1.05f) resetZoom();
                 else { scale = 2.2f; matrix.postScale(2.2f, 2.2f, e.getX(), e.getY()); clampPan(); invalidate(); }
                 return true;
             }
             @Override public boolean onSingleTapConfirmed(MotionEvent e) {
-                if (highlightMode || scale > 1.05f) return false;
+                if (highlightMode || scale > 1.05f || (continuous && zoom > 1.05f) || isSpreadZoomed()) return false;
                 float x = e.getX() / Math.max(1, getWidth());
                 if (x < 0.22f) { if (listener != null) listener.onSwipe(-1); }
                 else if (x > 0.78f) { if (listener != null) listener.onSwipe(1); }
@@ -93,7 +108,18 @@ public class PageView extends View {
                 return true;
             }
             @Override public boolean onFling(MotionEvent a, MotionEvent b, float vx, float vy) {
-                if (!highlightMode && scale <= 1.05f && !(spread && spreadZoom > 1.05f) && listener != null
+                if (highlightMode) return false;
+                if (continuous) {
+                    // momentum scroll (zoomed or not); horizontal page-turn
+                    // swipe never fires in continuous mode.
+                    if (scroller != null && Math.abs(vy) > 400) {
+                        scroller.fling(0, (int) scrollY, 0, (int) -vy, 0, 0,
+                                0, (int) Math.max(0, maxScroll()));
+                        invalidate(); return true;
+                    }
+                    return false;
+                }
+                if (scale <= 1.05f && !isSpreadZoomed() && listener != null
                         && Math.abs(vx) > 650 && Math.abs(vx) > Math.abs(vy) * 1.4f) {
                     listener.onSwipe(vx < 0 ? 1 : -1); return true;
                 }
@@ -121,6 +147,31 @@ public class PageView extends View {
         spreadPanX = Math.max(-mx, Math.min(mx, spreadPanX));
         spreadPanY = Math.max(-my, Math.min(my, spreadPanY));
     }
+    /** v1.0.4 zoom continuous keeping the focus point under the fingers. */
+    public void zoomContinuous(float factor, float fx, float fy) {
+        float oldW = pageW(), oldStride = pageH() + gap();
+        float nz = Math.max(1f, Math.min(4f, zoom * factor));
+        if (nz == zoom) { clampScroll(); invalidate(); return; }
+        float u = oldW > 0 ? (fx - (getWidth() - oldW) / 2f - panX) / oldW : 0.5f;
+        float contentY = scrollY + fy;
+        zoom = nz;
+        float newW = pageW(), newStride = pageH() + gap();
+        panX = fx - (getWidth() - newW) / 2f - u * newW;
+        scrollY = oldStride > 0 ? contentY * newStride / oldStride - fy : scrollY;
+        if (zoom <= 1.001f) { zoom = 1f; panX = 0; }
+        clampScroll(); invalidate();
+    }
+    public void zoomSpread(float factor, float fx, float fy) {
+        float nz = Math.max(1f, Math.min(4f, spreadZoom * factor));
+        float cx = getWidth() / 2f, cy = getHeight() / 2f;
+        float[] u = unzoomSpread(fx, fy);
+        spreadZoom = nz;
+        spreadPanX = fx - cx - (u[0] - cx) * spreadZoom;
+        spreadPanY = fy - cy - (u[1] - cy) * spreadZoom;
+        if (spreadZoom <= 1.001f) { spreadZoom = 1f; spreadPanX = 0; spreadPanY = 0; }
+        clampSpreadPan(); invalidate();
+    }
+    public boolean isContinuousZoomed() { return continuous && zoom > 1.05f; }
     /** [leftRect, rightRect-or-null] in unzoomed view coords. */
     private RectF[] spreadRects() {
         float W = getWidth(), H = getHeight();
@@ -256,7 +307,7 @@ public class PageView extends View {
 
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        canvas.drawColor(night ? 0xFF111827 : 0xFFF1F5F9);
+        canvas.drawColor(night ? 0xFF111827 : paperMode ? 0xFFF5EEDD : 0xFFF1F5F9);
         if (continuous) { drawContinuous(canvas); return; }
         if (bitmap == null) return;
         if (spread) { drawSpread(canvas); return; }
@@ -265,6 +316,9 @@ public class PageView extends View {
             ColorMatrix m = new ColorMatrix(new float[]{
                     -1,0,0,0,255, 0,-1,0,0,255, 0,0,-1,0,255, 0,0,0,1,0});
             paint.setColorFilter(new ColorMatrixColorFilter(m));
+        } else if (paperMode) {
+            paint.setColorFilter(new ColorMatrixColorFilter(new ColorMatrix(new float[]{
+                    1,0,0,0,10, 0,0.96f,0,0,4, 0,0,0.82f,0,-18, 0,0,0,1,0})));
         }
         // soft shadow card
         RectF r = pageRect();
@@ -275,6 +329,9 @@ public class PageView extends View {
             ColorMatrix m = new ColorMatrix(new float[]{
                     -1,0,0,0,255, 0,-1,0,0,255, 0,0,-1,0,255, 0,0,0,1,0});
             paint.setColorFilter(new ColorMatrixColorFilter(m));
+        } else if (paperMode) {
+            paint.setColorFilter(new ColorMatrixColorFilter(new ColorMatrix(new float[]{
+                    1,0,0,0,10, 0,0.96f,0,0,4, 0,0,0.82f,0,-18, 0,0,0,1,0})));
         }
         canvas.drawBitmap(bitmap, matrix, paint);
         paint.setColorFilter(null);
@@ -465,7 +522,16 @@ public class PageView extends View {
             case MotionEvent.ACTION_DOWN:
                 if (scroller != null) scroller.abortAnimation();
                 last.set(e.getX(), e.getY()); dragging = true; break;
+            case MotionEvent.ACTION_POINTER_DOWN:
+                dragging = false; // pinch takes over, no jump
+                break;
+            case MotionEvent.ACTION_POINTER_UP: {
+                int up = e.getActionIndex(), keep = up == 0 ? 1 : 0;
+                if (keep < e.getPointerCount()) last.set(e.getX(keep), e.getY(keep));
+                dragging = true; break;
+            }
             case MotionEvent.ACTION_MOVE:
+                if (scaler.isInProgress()) { last.set(e.getX(), e.getY()); break; }
                 if (continuous && dragging && e.getPointerCount() == 1) {
                     scrollY -= (e.getY() - last.y);
                     if (zoom > 1.05f) panX += (e.getX() - last.x);

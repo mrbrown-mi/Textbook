@@ -67,7 +67,7 @@ import java.util.TreeSet;
 
 public class MainActivity extends Activity {
     static final String YEAR = "2026";
-    static final String VERSION = "1.0.0";
+    static final String VERSION = "1.0.6";
     private static final int[] PALETTE = {
             0xFF2563EB, 0xFF059669, 0xFF7C3AED, 0xFFEA580C, 0xFFDC2626,
             0xFF0891B2, 0xFFDB2777, 0xFF65A30D, 0xFF4F46E5, 0xFF0D9488,
@@ -76,8 +76,19 @@ public class MainActivity extends Activity {
 
     private SharedPreferences prefs;
     private List<Logic.Book> catalog;
+    // v1.0.1 remote catalog: book-list fixes without an app update.
+    static final String REMOTE_CATALOG_URL =
+            "https://raw.githubusercontent.com/mrbrown-mi/Textbook/main/catalog.tsv";
+    private int catalogVersion = Logic.BUNDLED_CATALOG_VERSION;
+    private String catalogDate = Logic.BUNDLED_CATALOG_DATE;
     private LinearLayout root, content;
-    private int tab = 0; // 0 Home 1 Library 2 Bookmarks 3 Downloads 4 Profile
+    private int tab = 0; // 0 Home 1 Tools 2 Bookmarks 3 Downloads 4 Profile (v1.0.4 Library removed)
+    private int toolPage = 0; // 0 menu 1 calc 2 number 3 percent 4 table 5 unit
+    private int homeClass = 0; // v1.0.2 class page (0 = home sections)
+    private String homeCategory = ""; // v1.0.2 guide category page
+    private Logic.Book homeGuideBook; // v1.0.5 CQ|MCQ|Suggestion guide page
+    private boolean splashDone = false;
+    private final java.util.Set<String> collapsedSections = new java.util.HashSet<>();
     private String query = "";
     private int libraryTab = 0, bookmarkTab = 0;
     private final Set<String> downloading = new HashSet<>();
@@ -125,13 +136,14 @@ public class MainActivity extends Activity {
             return in;
         });
         setContentView(root);
+        registerPredictiveBack(); // v1.0.5 predictive/gesture back
         root.requestApplyInsets();
         try {
-            catalog = Logic.parseCatalog(readAsset("catalog.tsv"));
-            if (catalog == null) catalog = new ArrayList<>();
+            catalog = loadCatalog();
             adoptDownloadedBooks();
             restorePaused();
-            show();
+            showSplash();
+            maybeCheckRemoteCatalog(false);
             maybeCheck2027(false);
         } catch (Throwable t) { showFallback(t); }
     }
@@ -149,6 +161,34 @@ public class MainActivity extends Activity {
         super.onConfigurationChanged(c);
         if (root != null) try { show(); } catch (Throwable t) { showFallback(t); }
     }
+    /** v1.0.5 back: tool -> Tools menu; class/category -> Home sections;
+     *  Tools/Bookmarks/Downloads/Profile -> Home; only Home exits.
+     *  Open dialogs/sheets close first (their window gets back first).
+     *  Root cause of v1.0.4 exit: targetSdk 36 enables predictive back,
+     *  so Android 13+ gesture/button back no longer calls onBackPressed;
+     *  it must be handled via OnBackInvokedCallback (registered in
+     *  onCreate). onBackPressed stays as pre-13 fallback. */
+    private boolean handleBack() {
+        if (tab == 1 && toolPage != 0) { toolPage = 0; showContent(false); return true; }
+        if (tab == 0 && homeGuideBook != null) {
+            homeGuideBook = null; showContent(false); return true; // back to class page
+        }
+        if (tab == 0 && (homeClass > 0 || !homeCategory.isEmpty())) {
+            homeClass = 0; homeCategory = ""; showContent(true); return true;
+        }
+        if (tab != 0) { selectTab(0); return true; }
+        return false; // Home root: caller exits
+    }
+    @Override public void onBackPressed() {
+        if (!handleBack()) super.onBackPressed();
+    }
+    private void registerPredictiveBack() {
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    () -> { if (!handleBack()) finish(); });
+        }
+    }
     @Override protected void onDestroy() {
         coverExec.shutdownNow();
         stopVoicePlayer();
@@ -165,10 +205,10 @@ public class MainActivity extends Activity {
             msg.setPadding(0, dp(12), 0, dp(20)); c.addView(msg);
             Button retry = pill("Try again", true, BLUE);
             retry.setOnClickListener(v -> { try {
-                catalog = Logic.parseCatalog(readAsset("catalog.tsv")); adoptDownloadedBooks(); show();
+                catalog = loadCatalog(); adoptDownloadedBooks(); show();
             } catch (Throwable t2) { showFallback(t2); } });
             c.addView(retry, lp(-1, dp(52)));
-            Button reset = pill("Reset class & version", false, BLUE);
+            Button reset = pill("Reset class", false, BLUE);
             reset.setOnClickListener(v -> {
                 prefs.edit().remove("class").remove("version").apply();
                 tab = 0; try { show(); } catch (Throwable t2) { showFallback(t2); }
@@ -230,7 +270,7 @@ public class MainActivity extends Activity {
         } catch (Throwable ignored) {}
     }
     private int cls() { int c = spInt("class", 0); return (c >= 1 && c <= 12) ? c : 0; }
-    private String ver() { return Logic.normalizeVersion(spStr("version", "")); }
+    private String ver() { return "bn"; } // v1.0.2 English Version removed
     private boolean girl() { return "girl".equals(spStr("avatar", "boy")); }
     /** App display language, separate from book version. Default English. */
     private boolean bnLang() { return "bn".equals(spStr("appLang", "en")); }
@@ -274,7 +314,7 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(t); b.setTextSize(14.5f); b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setTextColor(primary ? Color.WHITE : INK);
-        b.setBackground(rounded(primary ? color : 0xFFF1F5F9, 12));
+        GradientDrawable bg = rounded(primary ? color : 0xFFEEF2F7, 12); if (!primary) bg.setStroke(dp(1), 0xFFD7DEE8); b.setBackground(bg);
         b.setPadding(dp(10), dp(6), dp(10), dp(6));
         return b;
     }
@@ -306,7 +346,7 @@ public class MainActivity extends Activity {
     }
     private EditText searchBox(String hint) {
         EditText e = new EditText(this);
-        e.setHint(hint); e.setText(query); e.setTextSize(15);
+        e.setHint(hint); e.setText(query); e.setTextSize(15); e.setTextColor(INK); e.setHintTextColor(SUB);
         e.setSingleLine(true);
         GradientDrawable g = rounded(Color.WHITE, 14);
         g.setStroke(dp(1), 0xFFE5E7EB);
@@ -357,8 +397,6 @@ public class MainActivity extends Activity {
                     new LinearLayout.LayoutParams(-1, 0, 1f));
         } else if (step == 0) {
             root.addView(scroll(classPicker()), new LinearLayout.LayoutParams(-1, 0, 1f));
-        } else if (step == 1) {
-            root.addView(scroll(versionPicker(cls())), new LinearLayout.LayoutParams(-1, 0, 1f));
         } else {
             content = col();
             root.addView(content, new LinearLayout.LayoutParams(-1, 0, 1f));
@@ -388,11 +426,12 @@ public class MainActivity extends Activity {
         content.removeAllViews();
         View body;
         switch (tab) {
-            case 1: body = library(); break;
+            case 1: body = tools(); break;
             case 2: body = bookmarks(); break;
             case 3: body = downloads(); break;
             case 4: body = profile(); break;
-            default: body = home(); break;
+            default: body = homeGuideBook != null ? guidePage(homeGuideBook)
+                    : !homeCategory.isEmpty() ? categoryPage() : homeClass > 0 ? classPage(homeClass) : home(); break;
         }
         ScrollView sc = scroll(body);
         content.addView(sc, new LinearLayout.LayoutParams(-1, 0, 1f));
@@ -404,7 +443,7 @@ public class MainActivity extends Activity {
                     .setInterpolator(new DecelerateInterpolator()).start();
         }
     }
-    /** v1.5.2: floating white pill bar (user reference) — outline
+    /** v1.5.2: floating white pill bar (Mohammad reference) — outline
      *  icons, grey unselected, selected blue inside a light-blue pill that
      *  slides between tabs. Labels short + one-line shrink EN/BN. */
     private View bottomNav() {
@@ -429,7 +468,7 @@ public class MainActivity extends Activity {
         bar.addView(navIndicator, ip);
         LinearLayout nav = row();
         nav.setPadding(dp(6), dp(4), dp(6), dp(4));
-        String[] labels = {L("Home","হোম"), L("Library","লাইব্রেরি"),
+        String[] labels = {L("Home","হোম"), L("Tools","টুলস"),
                 L("Bookmarks","বুকমার্ক"), L("Downloads","ডাউনলোড"), L("Profile","প্রোফাইল")};
         navIcons = new NavIconView[5];
         navLabels = new TextView[5];
@@ -474,7 +513,7 @@ public class MainActivity extends Activity {
                 .setInterpolator(new DecelerateInterpolator()).start();
     }
     private void selectTab(int t) {
-        if (t == tab) { showContent(true); return; }
+        if (t == tab) { if (t == 1) toolPage = 0; showContent(true); return; }
         pendingTabDir = t > tab ? 1 : -1;
         tab = t;
         positionNavIndicator(t, true);
@@ -513,12 +552,13 @@ public class MainActivity extends Activity {
                     path.moveTo(6*u,9.5f*u); path.lineTo(6*u,20*u); path.lineTo(18*u,20*u); path.lineTo(18*u,9.5f*u);
                     path.moveTo(10*u,20*u); path.lineTo(10*u,14.5f*u); path.lineTo(14*u,14.5f*u); path.lineTo(14*u,20*u);
                     break;
-                case 1: // open book
-                    path.moveTo(12*u,6*u); path.cubicTo(9*u,4.4f*u,6*u,4.2f*u,3.5f*u,5*u);
-                    path.lineTo(3.5f*u,19*u); path.cubicTo(6*u,18.2f*u,9*u,18.4f*u,12*u,20*u);
-                    path.cubicTo(15*u,18.4f*u,18*u,18.2f*u,20.5f*u,19*u);
-                    path.lineTo(20.5f*u,5*u); path.cubicTo(18*u,4.2f*u,15*u,4.4f*u,12*u,6*u);
-                    path.moveTo(12*u,6*u); path.lineTo(12*u,20*u);
+                case 1: // tools: calculator
+                    path.moveTo(6*u,3.5f*u); path.lineTo(18*u,3.5f*u); path.lineTo(18*u,20.5f*u);
+                    path.lineTo(6*u,20.5f*u); path.close();
+                    path.moveTo(8.5f*u,7*u); path.lineTo(15.5f*u,7*u);
+                    cv.drawCircle(9*u,11*u,0.9f*u,p); cv.drawCircle(12*u,11*u,0.9f*u,p); cv.drawCircle(15*u,11*u,0.9f*u,p);
+                    cv.drawCircle(9*u,14.5f*u,0.9f*u,p); cv.drawCircle(12*u,14.5f*u,0.9f*u,p); cv.drawCircle(15*u,14.5f*u,0.9f*u,p);
+                    cv.drawCircle(9*u,18*u,0.9f*u,p); cv.drawCircle(12*u,18*u,0.9f*u,p); cv.drawCircle(15*u,18*u,0.9f*u,p);
                     break;
                 case 2: // bookmark
                     path.moveTo(7*u,4*u); path.lineTo(17*u,4*u); path.lineTo(17*u,20*u);
@@ -553,7 +593,7 @@ public class MainActivity extends Activity {
         h.addView(t); h.addView(tv(sub, 15, SUB, false));
         return h;
     }
-    /** v1.6 first install: language cards first (the user's exact words). */
+    /** v1.6 first install: language cards first (Mohammad's exact words). */
     private View languageOnboarding() {
         LinearLayout c = col();
         c.setPadding(dp(22), dp(40), dp(22), dp(24));
@@ -593,7 +633,7 @@ public class MainActivity extends Activity {
                 "নাম, লিঙ্গ, বয়স ও শ্রেণি — প্রোফাইল থেকে যেকোনো সময় বদলানো যাবে।"), 14, SUB, false);
         sub.setPadding(0, dp(6), 0, dp(14));
         c.addView(sub);
-        final ProfileForm form = buildProfileForm(true);
+        final ProfileForm form = buildProfileForm(false);
         c.addView(form.view);
         Button save = pill(L("Start studying  📖", "পড়া শুরু করি  📖"), true, BLUE);
         save.setTextSize(16);
@@ -626,7 +666,7 @@ public class MainActivity extends Activity {
             btn.setText(classText(i)); btn.setTextSize(17);
             btn.setTextColor(Color.WHITE); btn.setTypeface(Typeface.DEFAULT_BOLD);
             btn.setBackground(rounded(PALETTE[(i - 1) % PALETTE.length], 18));
-            btn.setOnClickListener(v -> { prefs.edit().putInt("class", cl).remove("version").apply(); show(); });
+            btn.setOnClickListener(v -> { prefs.edit().putInt("class", cl).putString("version", "bn").apply(); show(); });
             GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
             lp.width = 0; lp.height = dp(76);
             lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
@@ -635,20 +675,6 @@ public class MainActivity extends Activity {
             grid.addView(btn);
         }
         c.addView(grid);
-        return c;
-    }
-    private View versionPicker(int cl) {
-        LinearLayout c = col();
-        c.addView(pickerHeader(L("Which version?","কোন সংস্করণ?"),
-                Logic.classLabel(cl, false) + " • " + Logic.classLabel(cl, true)));
-        c.addView(bigChoice("বাংলা সংস্করণ", "Bangla version", 0xFF059669,
-                v -> { prefs.edit().putString("version", "bn").apply(); tab = 0; show(); }));
-        c.addView(bigChoice("English Version", "ইংরেজি সংস্করণ", BLUE,
-                v -> { prefs.edit().putString("version", "en").apply(); tab = 0; show(); }));
-        TextView back = tv(L("← Change class","← শ্রেণি বদলান"), 16, BLUE, true);
-        back.setPadding(dp(24), dp(18), dp(24), dp(10));
-        back.setOnClickListener(v -> { prefs.edit().remove("class").apply(); show(); });
-        c.addView(back);
         return c;
     }
     private View bigChoice(String title, String sub, int color, View.OnClickListener click) {
@@ -698,33 +724,6 @@ public class MainActivity extends Activity {
         }
         wrap.setPadding(dp(14), dp(4), dp(14), dp(4));
         return wrap;
-    }
-    private View versionToggle() {
-        LinearLayout line = row();
-        line.setPadding(dp(17), dp(2), dp(17), dp(6));
-        boolean bn = ver().equals("bn");
-        TextView a = tv("বাংলা সংস্করণ", 13.5f, bn ? Color.WHITE : INK, bn);
-        TextView b = tv("English Version", 13.5f, !bn ? Color.WHITE : INK, !bn);
-        for (TextView t : new TextView[]{a, b}) {
-            t.setGravity(Gravity.CENTER); t.setPadding(dp(6), dp(9), dp(6), dp(9));
-            t.setSingleLine(true); t.setEllipsize(TextUtils.TruncateAt.END); autoShrink(t, 10, 13);
-        }
-        a.setBackground(rounded(bn ? 0xFF059669 : 0xFFF1F5F9, 20));
-        b.setBackground(rounded(!bn ? BLUE : 0xFFF1F5F9, 20));
-        a.setOnClickListener(v -> switchVersion("bn"));
-        b.setOnClickListener(v -> switchVersion("en"));
-        LinearLayout.LayoutParams p1 = new LinearLayout.LayoutParams(0, -2, 1f);
-        p1.rightMargin = dp(6);
-        line.addView(a, p1);
-        line.addView(b, new LinearLayout.LayoutParams(0, -2, 1f));
-        return line;
-    }
-    private void switchVersion(String v) {
-        if (v.equals(ver())) return;
-        pendingContentDir = v.equals("en") ? 1 : -1;
-        prefs.edit().putString("version", v).apply();
-        if (content != null) content.postDelayed(() -> showContent(false), 50);
-        else show();
     }
     private int colorFor(Logic.Book b) {
         return PALETTE[Math.abs(b.subject.hashCode()) % PALETTE.length];
@@ -854,6 +853,31 @@ public class MainActivity extends Activity {
         try {
             File dir = new File(getFilesDir(), "books");
             if (!dir.exists()) return;
+            // v1.0.5: combined নবম-দশম — copy class-10 downloads/prefs to
+            // class-9 twins (copy, never move/delete, so nothing is lost)
+            for (Logic.Book b : catalog) if (Logic.isClass10Twin(b)) {
+                for (Logic.Book t : catalog)
+                    if (t.cls == 9 && t.group.equals(b.group) && t.subject.equals(b.subject)) {
+                        File src = bookFile(b), dst = bookFile(t);
+                        if (src.exists() && src.length() > 10240 && !dst.exists()) {
+                            try (java.io.FileInputStream in = new java.io.FileInputStream(src);
+                                 java.io.FileOutputStream out = new java.io.FileOutputStream(dst)) {
+                                byte[] buf = new byte[65536]; int n;
+                                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                            } catch (Exception ignored) {}
+                        }
+                        android.content.SharedPreferences.Editor ed = prefs.edit();
+                        for (String pre : new String[]{"page:", "bm:", "opened:", "total:", "dlTotal:"})
+                            if (!prefs.contains(pre + t.id()) && prefs.contains(pre + b.id())) {
+                                Object v = prefs.getAll().get(pre + b.id());
+                                if (v instanceof Long) ed.putLong(pre + t.id(), (Long) v);
+                                else if (v instanceof Integer) ed.putInt(pre + t.id(), (Integer) v);
+                                else if (v instanceof String) ed.putString(pre + t.id(), (String) v);
+                            }
+                        ed.apply();
+                        break;
+                    }
+            }
             java.util.Set<String> known = new HashSet<>();
             for (Logic.Book b : catalog) {
                 known.add(b.fileName());
@@ -933,7 +957,7 @@ public class MainActivity extends Activity {
         return Logic.progressPercent(spInt("page:" + b.id(), 0), totalPages(b));
     }
     private String sizeText(long bytes) {
-        return String.format(Locale.US, "%.1f MB", bytes / 1048576.0);
+        return String.format(Locale.US, "%.1f MB", bytes / 2097152.0);
     }
     private ProgressBar progressBar(int pct, int color) {
         ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -942,10 +966,34 @@ public class MainActivity extends Activity {
         return bar;
     }
 
-    // ---------- Home ----------
-    private View home() {
-        LinearLayout c = col();
-        // header
+    // ---------- Home (v1.0.2 section tiles) ----------
+    /** Welcome page only on opening, 2 seconds, then Home. */
+    private void showSplash() {
+        if (splashDone || cls() < 1) { show(); return; }
+        splashDone = true;
+        root.removeAllViews();
+        LinearLayout c = col(); c.setGravity(Gravity.CENTER);
+        c.setPadding(dp(24), dp(24), dp(24), dp(24));
+        c.setBackground(rounded(0xFFF7F3EC, 0));
+        String name = spStr("name", "").trim();
+        TextView welcome = tv(name.isEmpty() ? L("Welcome!","স্বাগতম!")
+                : L("Welcome back, ","আবার স্বাগতম, ") + name + "!", 28, INK, true);
+        welcome.setGravity(Gravity.CENTER); c.addView(welcome);
+        TextView ready = tv(L("Ready to learn?","শিখতে প্রস্তুত?") + "  " + classText(cls()), 16, 0xFF374151, false);
+        ready.setGravity(Gravity.CENTER); ready.setPadding(0, dp(8), 0, dp(16)); c.addView(ready);
+        ImageView art = new ImageView(this);
+        Bitmap bm = assetBitmap(girl() ? "banner_girl.jpg" : "banner_boy.jpg");
+        if (bm != null) art.setImageBitmap(bm);
+        art.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        c.addView(art, lp(-1, dp(320)));
+        Button study = pill(L("Let's study!  📖","পড়া শুরু করি!  📖"), true, BLUE);
+        study.setOnClickListener(v -> show());
+        LinearLayout.LayoutParams sp = lp(-1, dp(52)); sp.topMargin = dp(18);
+        c.addView(study, sp);
+        root.addView(c, new LinearLayout.LayoutParams(-1, 0, 1f));
+        c.postDelayed(() -> { if (!isFinishing()) show(); }, 2000);
+    }
+    private View homeHeader() {
         LinearLayout head = row();
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(dp(18), dp(14), dp(18), dp(8));
@@ -962,72 +1010,132 @@ public class MainActivity extends Activity {
         head.addView(logo, lp(dp(48), dp(48)));
         LinearLayout ht = col(); ht.setPadding(dp(12), 0, 0, 0);
         ht.addView(tv("পাঠ্য বই • Textbook", 20, INK, true));
-        ht.addView(tv(L("Classes 1 to 12 • NCTB ","শ্রেণি ১–১২ • NCTB ") + Logic.yearFor(cls(), ver()) + L(" • No ads"," • বিজ্ঞাপন নেই"), 12.5f, SUB, false));
+        ht.addView(tv(L("Classes 1 to 12 • NCTB 2027 • No ads","শ্রেণি ১–১২ • NCTB 2027 • বিজ্ঞাপন নেই"), 12.5f, SUB, false));
         head.addView(ht, new LinearLayout.LayoutParams(0, -2, 1f));
         ImageView av = avatarView(44);
         av.setOnClickListener(v -> selectTab(4));
         head.addView(av);
-        c.addView(head);
+        return head;
+    }
+    private View home() {
+        LinearLayout c = col();
+        c.addView(homeHeader());
         c.addView(year2027Banner());
-
-        // welcome banner: text column left, art pane right — never overlapping.
-        // Art is the scene-only crop (full subject + desk), FIT_CENTER so
-        // nothing is cut; wall colour blends with the card.
-        LinearLayout banner = row();
-        banner.setBackground(rounded(0xFFF7F3EC, 20));
-        banner.setClipToOutline(true);
-        banner.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View v, Outline o) {
-                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(20));
-            }
-        });
-        LinearLayout bt = col();
-        bt.setGravity(Gravity.CENTER_VERTICAL);
-        bt.setPadding(dp(20), dp(14), dp(6), dp(14));
-        String name = spStr("name", "").trim();
-        TextView welcome = tv(name.isEmpty() ? L("Welcome!","স্বাগতম!") : L("Welcome back,\n","আবার স্বাগতম,\n") + name + "!", 24, INK, true);
-        welcome.setMaxLines(2);
-        welcome.setEllipsize(TextUtils.TruncateAt.END);
-        autoShrink(welcome, 15, 23);
-        bt.addView(welcome);
-        bt.addView(tv(L("Ready to learn?","শিখতে প্রস্তুত?"), 13.5f, 0xFF374151, false));
-        bt.addView(tv(classText(cls()) + (ver().equals("bn") ? " • বাংলা" : " • English"), 13.5f, 0xFF374151, false));
-        Button study = pill(L("Let's study!  📖","পড়া শুরু করি!  📖"), true, BLUE);
-        study.setSingleLine(true); autoShrink(study, 11, 14);
-        study.setSingleLine(true); autoShrink(study, 11, 14);
-        study.setOnClickListener(v -> selectTab(1));
-        LinearLayout.LayoutParams sp = lp(-1, dp(46)); sp.topMargin = dp(10);
-        bt.addView(study, sp);
-        banner.addView(bt, new LinearLayout.LayoutParams(0, -1, 0.92f));
-        ImageView art = new ImageView(this);
-        Bitmap bm = assetBitmap(girl() ? "banner_girl.jpg" : "banner_boy.jpg");
-        if (bm != null) art.setImageBitmap(bm);
-        art.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        banner.addView(art, new LinearLayout.LayoutParams(0, -1, 1.25f));
-        banner.setLayoutParams(margins(lp(-1, dp(202)), 18, 8, 18, 12)); // v1.6 button fully inside
-        c.addView(banner);
-
-        EditText search = searchBox(L("Search textbooks, subjects…","বই, বিষয় খুঁজুন…"));
+        EditText search = searchBox(L("Search textbooks, guides…","বই, গাইড খুঁজুন…"));
         search.setLayoutParams(margins(lp(-1, -2), 18, 2, 18, 8));
         c.addView(search);
-        c.addView(classChips());
-        c.addView(versionToggle());
-
-        LinearLayout sec = row();
-        sec.setGravity(Gravity.CENTER_VERTICAL);
-        sec.setPadding(dp(20), dp(10), dp(20), dp(4));
-        sec.addView(tv(L("My Textbooks","আমার পাঠ্য বই"), 20, INK, true), new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView all = tv(L("View All","সব দেখুন"), 14, BLUE, true);
-        all.setOnClickListener(v -> selectTab(1));
-        sec.addView(all);
-        c.addView(sec);
-
-        List<Logic.Book> books = new ArrayList<>();
-        for (Logic.Book b : Logic.filter(catalog, cls(), ver()))
-            if (Logic.matches(b, query)) books.add(b);
-        for (Logic.Book b : Logic.comingSoon2027(cls(), ver()))
-            if (Logic.matches(b, query)) books.add(b);
-        if (books.isEmpty()) c.addView(emptyText(L("No books match your search.","খোঁজের সঙ্গে কোনো বই মিলল না।")));
+        if (!query.trim().isEmpty()) {
+            List<Logic.Book> books = new ArrayList<>();
+            for (Logic.Book b : catalog)
+                if (!Logic.isClass10Twin(b) && Logic.matches(b, query)) books.add(b);
+            if (books.isEmpty()) c.addView(emptyText(L("No books match your search.","খোঁজের সঙ্গে কোনো বই মিলল না।")));
+            c.addView(bookGrid(books));
+            return c;
+        }
+        // Section 1: school guides Class 1-8 + scholarship (no madrasa)
+        List<View> t1 = new ArrayList<>();
+        for (int i = 1; i <= 8; i++) { final int cl = i;
+            t1.add(tile(String.valueOf(i), classText(cl), PALETTE[(i - 1) % PALETTE.length], "",
+                    v -> openClass(cl))); }
+        t1.add(tile("🏆", L("Class 5 Scholarship","পঞ্চম বৃত্তি"), 0xFF7C3AED, "",
+                v -> openCategory("britti5")));
+        t1.add(tile("🏆", L("Class 8 Scholarship","অষ্টম বৃত্তি"), 0xFF0D9488, "",
+                v -> openCategory("britti8")));
+        c.addView(section("school", "🏫", L("School Guide","স্কুল গাইড"), "১০টি",
+                L("Class 1 to 8","প্রথম থেকে অষ্টম শ্রেণি"), t1, 5));
+        // Section 2: SSC
+        List<View> t2 = new ArrayList<>();
+        // v1.0.5: Class 9 and 10 share the same SSC textbooks — one page
+        t2.add(tile("৯-১০", L("Class 9-10","নবম-দশম শ্রেণি"), 0xFF7C3AED, L("Update","আপডেট"), v -> openClass(9)));
+        t2.add(tile("📝", "2027 Test Paper", 0xFFEA580C, L("New","নতুন"), v -> openCategory("test2027")));
+        t2.add(tile("📝", L("Previous Test Paper","আগের টেস্ট পেপার"), 0xFFEA580C, "", v -> openCategory("testold")));
+        t2.add(tile("📋", L("SSC Board Questions","SSC বোর্ড প্রশ্ন"), 0xFF0891B2, "", v -> openCategory("sscboard")));
+        t2.add(tile("📋", "SSC Supplement", 0xFF7C3AED, L("New","নতুন"), v -> openCategory("sscsupp")));
+        c.addView(section("ssc", "🎓", L("Class 9-10 & Question Bank","নবম-দশম ও প্রশ্ন ব্যাংক"), "৫টি",
+                L("Guide • Test Paper • Board Questions","গাইড • টেস্ট পেপার • বোর্ড প্রশ্ন"), t2, 5));
+        // Section 3: HSC
+        List<View> t3 = new ArrayList<>();
+        t3.add(tile("📖", L("Main Books","মূল বই"), 0xFFDB2777, "", v -> openClass(11)));
+        t3.add(tile("📚", L("HSC Guide","HSC গাইড"), 0xFF2563EB, "", v -> openCategory("hscguide")));
+        t3.add(tile("📝", "HSC Test Paper", 0xFF0891B2, "", v -> openCategory("hsctest")));
+        t3.add(tile("📚", "HSC Supplement", 0xFF7C3AED, L("New","নতুন"), v -> openCategory("hscsupp")));
+        t3.add(tile("📚", L("CQ+MCQ Guide","CQ+MCQ গাইড"), 0xFF059669, "CQ+MCQ", v -> openCategory("hsccqmcq")));
+        t3.add(tile("🎯", L("Admission Preparation","ভর্তি প্রস্তুতি"), 0xFFDC2626, "", v -> openCategory("admission")));
+        c.addView(section("hsc", "🏛", L("Higher Secondary (HSC)","উচ্চ মাধ্যমিক (HSC)"), "৬টি",
+                L("Class 11 and 12","একাদশ ও দ্বাদশ শ্রেণি"), t3, 5));
+        View pad = new View(this); pad.setLayoutParams(lp(-1, dp(18))); c.addView(pad);
+        return c;
+    }
+    private void openClass(int cl) {
+        int canon = Logic.canonicalClass(cl);
+        int cur = spInt("class", 0);
+        // Combined 9-10 page must not rewrite a class 9/10 profile
+        if (!(canon == 9 && (cur == 9 || cur == 10)))
+            prefs.edit().putInt("class", cl).apply();
+        homeClass = canon; homeCategory = ""; homeGuideBook = null; tab = 0; showContent(true);
+    }
+    private void openCategory(String cat) {
+        homeCategory = cat; homeClass = 0; homeGuideBook = null; tab = 0; showContent(true);
+    }
+    private View section(String key, String icon, String title, String count, String sub,
+                         List<View> tiles, int cols) {
+        LinearLayout wrap = col();
+        LinearLayout head = row(); head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setBackground(rounded(0xFFE3EEFB, 18));
+        head.setPadding(dp(14), dp(10), dp(14), dp(10));
+        TextView ic = tv(icon, 22, INK, false); ic.setGravity(Gravity.CENTER);
+        ic.setBackground(rounded(Color.WHITE, 24));
+        head.addView(ic, lp(dp(48), dp(48)));
+        LinearLayout texts = col(); texts.setPadding(dp(12), 0, 0, 0);
+        texts.addView(oneLineTitle(title, 17, INK));
+        texts.addView(tv(count + "  " + sub, 12.5f, SUB, false));
+        head.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+        boolean collapsed = collapsedSections.contains(key);
+        TextView arrow = tv(collapsed ? "⌄" : "⌃", 20, BLUE, true);
+        arrow.setGravity(Gravity.CENTER); arrow.setBackground(rounded(Color.WHITE, 22));
+        head.addView(arrow, lp(dp(44), dp(44)));
+        head.setOnClickListener(v -> {
+            if (collapsed) collapsedSections.remove(key); else collapsedSections.add(key);
+            showContent(false);
+        });
+        wrap.addView(head);
+        if (!collapsed) {
+            GridLayout grid = new GridLayout(this);
+            grid.setColumnCount(cols);
+            grid.setPadding(dp(2), dp(8), dp(2), dp(4));
+            for (View t : tiles) {
+                GridLayout.LayoutParams p = new GridLayout.LayoutParams();
+                p.width = 0; p.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
+                p.setMargins(dp(4), dp(4), dp(4), dp(4));
+                t.setLayoutParams(p); grid.addView(t);
+            }
+            wrap.addView(grid);
+        }
+        wrap.setLayoutParams(margins(lp(-1, -2), 16, 8, 16, 4));
+        return wrap;
+    }
+    private View tile(String glyph, String label, int color, String badge, View.OnClickListener click) {
+        LinearLayout card = col(); card.setGravity(Gravity.CENTER);
+        card.setBackground(cardBg()); card.setPadding(dp(4), dp(10), dp(4), dp(8));
+        FrameLayout iconWrap = new FrameLayout(this);
+        TextView ic = tv(glyph, 24, Color.WHITE, true); ic.setGravity(Gravity.CENTER);
+        ic.setBackground(rounded(color, 16));
+        iconWrap.addView(ic, new FrameLayout.LayoutParams(dp(54), dp(54), Gravity.CENTER));
+        if (!badge.isEmpty()) {
+            TextView b = tv(badge, 9, Color.WHITE, true); b.setGravity(Gravity.CENTER);
+            b.setBackground(rounded(0xFFEA580C, 8)); b.setPadding(dp(5), dp(2), dp(5), dp(2));
+            FrameLayout.LayoutParams bp = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
+            iconWrap.addView(b, bp);
+        }
+        card.addView(iconWrap, lp(-1, dp(58)));
+        TextView lab = tv(label, 12.5f, INK, true); lab.setGravity(Gravity.CENTER);
+        lab.setMaxLines(2); lab.setEllipsize(TextUtils.TruncateAt.END); autoShrink(lab, 9, 12);
+        lab.setPadding(0, dp(6), 0, 0);
+        card.addView(lab, lp(-1, dp(34)));
+        card.setOnClickListener(click);
+        return card;
+    }
+    private View bookGrid(List<Logic.Book> books) {
         GridLayout grid = new GridLayout(this);
         grid.setColumnCount(2);
         grid.setPadding(dp(12), dp(4), dp(12), dp(18));
@@ -1036,11 +1144,193 @@ public class MainActivity extends Activity {
             GridLayout.LayoutParams p = new GridLayout.LayoutParams();
             p.width = 0; p.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
             p.setMargins(dp(6), dp(6), dp(6), dp(6));
-            card.setLayoutParams(p);
-            grid.addView(card);
+            card.setLayoutParams(p); grid.addView(card);
         }
-        c.addView(grid);
+        return grid;
+    }
+    /** Class page: each textbook alongside its respective guide. */
+    private View classPage(int cl) {
+        LinearLayout c = col();
+        c.addView(backHeader((cl == 9 ? L("Class 9-10","নবম-দশম শ্রেণি") : classText(cl))
+                + L(" — Textbooks & Guides"," — পাঠ্য বই ও গাইড")));
+        EditText search = searchBox(L("Search in this class…","এই শ্রেণিতে খুঁজুন…"));
+        search.setLayoutParams(margins(lp(-1, -2), 18, 2, 18, 8));
+        c.addView(search);
+        List<Logic.Book> texts = new ArrayList<>();
+        for (Logic.Book b : Logic.filter(catalog, cl, "bn"))
+            if (!Logic.isGuide(b) && Logic.matches(b, query)) texts.add(b);
+        for (Logic.Book b : Logic.comingSoon2027(cl, "bn"))
+            if (Logic.matches(b, query)) texts.add(b);
+        if (texts.isEmpty()) c.addView(emptyText(L("No books match your search.","খোঁজের সঙ্গে কোনো বই মিলল না।")));
+        for (Logic.Book b : texts) c.addView(subjectRow(b, Logic.guideFor(catalog, b)));
+        // Guides in this class not paired to any textbook subject
+        // (paired guides now open inside CQ|MCQ|Suggestion sections)
+        List<Logic.Book> extra = new ArrayList<>();
+        for (Logic.Book b : catalog)
+            if (Logic.isGuide(b) && Logic.canonicalClass(b.cls) == cl && Logic.matches(b, query)
+                    && !(Logic.guideCategory(b).equals("guide") && b.section.isEmpty())) {
+                boolean paired = false;
+                for (Logic.Book t : texts) if (Logic.guidesFor(catalog, t).contains(b)) { paired = true; break; }
+                if (!paired) extra.add(b);
+            }
+        if (!extra.isEmpty()) {
+            TextView h = tv(L("More guides","আরও গাইড"), 18, INK, true);
+            h.setPadding(dp(20), dp(14), dp(20), dp(4)); c.addView(h);
+            for (Logic.Book g : extra) c.addView(guideRow(g));
+        }
         return c;
+    }
+
+    /** v1.0.3 clean class page: one white row per subject. */
+    private View subjectRow(Logic.Book b, Logic.Book guide) {
+        LinearLayout card = col(); card.setBackground(cardBg());
+        card.setPadding(dp(14), dp(14), dp(14), dp(14));
+        LinearLayout top = row(); top.setGravity(Gravity.CENTER_VERTICAL);
+        top.addView(cover(b, 56, 76));
+        LinearLayout mid = col(); mid.setPadding(dp(14), 0, 0, 0);
+        TextView subj = tv(b.subject, 17, INK, true); // full name, wraps, never clipped
+        mid.addView(subj);
+        boolean soon = Logic.isComingSoon(b);
+        String meta = soon ? L("2027 • New book","২০২৭ • নতুন বই")
+                : Logic.bookYear(b) + " • PDF"
+                  + (have(b) ? " • " + sizeText(bookFile(b).length()) + L(" • Offline"," • অফলাইন") : "")
+                  + (guide != null ? L(" • Guide available"," • গাইড আছে") : "");
+        TextView m = tv(meta, 12.5f, SUB, false); m.setPadding(0, dp(5), 0, 0);
+        mid.addView(m);
+        Dl dl = active.get(b.id());
+        if (dl != null) {
+            TextView dlLabel = tv(dlText(dl), 12, BLUE, true);
+            dlLabel.setPadding(0, dp(7), 0, dp(3)); mid.addView(dlLabel);
+            ProgressBar dlBar = progressBar(Logic.percent(dl.done.get(), dl.total), BLUE);
+            mid.addView(dlBar, lp(-1, dp(8)));
+            registerLive(b.id(), dlBar, dlLabel, null);
+        }
+        top.addView(mid, new LinearLayout.LayoutParams(0, -2, 1f));
+        card.addView(top);
+        LinearLayout btns = row();
+        Button textBtn = pill(soon ? L("Textbook","পাঠ্য বই") : have(b) ? L("Textbook ✓","পাঠ্য বই ✓")
+                : L("Textbook","পাঠ্য বই"), true, soon ? 0xFF6B7280 : BLUE);
+        textBtn.setSingleLine(true); autoShrink(textBtn, 11, 14);
+        textBtn.setOnClickListener(v -> { if (soon) comingSoonToast(b); else openOrDownload(b); });
+        btns.addView(textBtn, new LinearLayout.LayoutParams(0, dp(46), 1f));
+        Button guideBtn;
+        if (guide != null) {
+            List<Logic.Book> guides = Logic.guidesFor(catalog, b);
+            boolean anyHave = false;
+            for (Logic.Book g : guides) if (have(g)) anyHave = true;
+            guideBtn = pill(anyHave ? L("Guide ✓","গাইড ✓") : L("Guide","গাইড"), false, BLUE);
+            guideBtn.setTextColor(BLUE);
+            // v1.0.5: Guide opens CQ | MCQ | Suggestion sections page
+            guideBtn.setOnClickListener(v -> { homeGuideBook = b; showContent(false); });
+            attachLongPress(guideBtn, guide, null);
+        } else {
+            guideBtn = pill(L("Coming soon","শীঘ্রই আসছে"), true, 0xFFD1D5DB);
+            guideBtn.setTextColor(0xFF6B7280); guideBtn.setEnabled(false);
+        }
+        guideBtn.setSingleLine(true); autoShrink(guideBtn, 11, 14);
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(0, dp(46), 1f);
+        gp.leftMargin = dp(10); btns.addView(guideBtn, gp);
+        LinearLayout.LayoutParams bp = lp(-1, -2); bp.topMargin = dp(12);
+        card.addView(btns, bp);
+        if (!soon) attachLongPress(card, b, null);
+        card.setLayoutParams(margins(lp(-1, -2), 16, 6, 16, 6));
+        return card;
+    }
+    private View guideRow(Logic.Book g) {
+        LinearLayout card = row(); card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setBackground(cardBg()); card.setPadding(dp(14), dp(12), dp(14), dp(12));
+        card.addView(cover(g, 48, 65));
+        LinearLayout mid = col(); mid.setPadding(dp(14), 0, dp(10), 0);
+        mid.addView(tv(g.subject, 15.5f, INK, true));
+        TextView m = tv("PDF" + (have(g) ? " • " + sizeText(bookFile(g).length()) : ""), 12.5f, SUB, false);
+        m.setPadding(0, dp(4), 0, 0); mid.addView(m);
+        card.addView(mid, new LinearLayout.LayoutParams(0, -2, 1f));
+        Button btn = pill(have(g) ? L("Guide ✓","গাইড ✓") : L("Guide","গাইড"), true, BLUE);
+        btn.setSingleLine(true); autoShrink(btn, 11, 14);
+        btn.setOnClickListener(v -> openOrDownload(g));
+        card.addView(btn, lp(dp(104), dp(46)));
+        attachLongPress(card, g, null);
+        card.setLayoutParams(margins(lp(-1, -2), 16, 6, 16, 6));
+        return card;
+    }
+    /** v1.0.5 guide page: CQ | MCQ | Suggestion sections for one
+     *  textbook, files as available; missing section = শীঘ্রই আসছে. */
+    private View guidePage(Logic.Book text) {
+        LinearLayout c = col();
+        c.addView(backHeader(text.subject + L(" — Guide"," — গাইড")));
+        List<Logic.Book> guides = Logic.guidesFor(catalog, text);
+        String[][] secs = {{"Chapter", L("Chapter Guide (CQ+MCQ)","অধ্যায় গাইড (CQ+MCQ)")},
+                {"CQ", "CQ"}, {"MCQ", "MCQ"},
+                {"Suggestion", L("Suggestion","সাজেশন")},
+                {"Supplement", "Supplement"}, {"Test", L("Test Paper","টেস্ট পেপার")},
+                {"Board", L("Board Questions","বোর্ড প্রশ্ন")}};
+        for (String[] sec : secs) {
+            boolean any = false;
+            for (Logic.Book g : guides) if (Logic.guideSection(g).equals(sec[0])) any = true;
+            boolean core = sec[0].equals("CQ") || sec[0].equals("MCQ") || sec[0].equals("Suggestion");
+            if (!any && !core) continue; // optional section only when files exist
+            TextView h = tv(sec[1], 18, INK, true);
+            h.setPadding(dp(20), dp(16), dp(20), dp(4)); c.addView(h);
+            for (Logic.Book g : guides)
+                if (Logic.guideSection(g).equals(sec[0])) c.addView(guideRow(g));
+            if (!any) {
+                TextView soon = tv(L("Coming soon","শীঘ্রই আসছে"), 14, SUB, false);
+                soon.setPadding(dp(20), dp(2), dp(20), dp(6)); c.addView(soon);
+            }
+        }
+        View pad = new View(this); pad.setLayoutParams(lp(-1, dp(18))); c.addView(pad);
+        return c;
+    }
+    private View categoryPage() {
+        LinearLayout c = col();
+        c.addView(backHeader(categoryTitle(homeCategory)));
+        EditText search = searchBox(L("Search in this section…","এই বিভাগে খুঁজুন…"));
+        search.setLayoutParams(margins(lp(-1, -2), 18, 2, 18, 8));
+        c.addView(search);
+        List<Logic.Book> books = new ArrayList<>();
+        for (Logic.Book b : catalog)
+            if (Logic.guideCategory(b).equals(homeCategory) && Logic.matches(b, query)) books.add(b);
+        if (books.isEmpty()) {
+            c.addView(emptyText(L("Coming soon.\nGuide files for this section are not available yet.",
+                    "শীঘ্রই আসছে।\nএই বিভাগের গাইড এখনো পাওয়া যায়নি।")));
+        } else {
+            int shown = 0;
+            for (Logic.Book b : books) { if (shown++ >= 200) break; c.addView(guideRow(b)); }
+            if (books.size() > 200) c.addView(emptyText(L("Showing first 200 — search to find more.",
+                    "প্রথম ২০০টি দেখানো হচ্ছে — আরও খুঁজতে সার্চ করুন।")));
+        }
+        return c;
+    }
+    private String categoryTitle(String cat) {
+        switch (cat) {
+            case "britti5": return L("Class 5 Scholarship","পঞ্চম বৃত্তি");
+            case "britti8": return L("Class 8 Scholarship","অষ্টম বৃত্তি");
+            case "test2027": return "2027 Test Paper";
+            case "testold": return L("Previous Test Paper","আগের টেস্ট পেপার");
+            case "sscboard": return L("SSC Board Questions","SSC বোর্ড প্রশ্ন");
+            case "sscsupp": return "SSC Supplement";
+            case "hscguide": return L("HSC Guide","HSC গাইড");
+            case "hsctest": return "HSC Test Paper";
+            case "hscsupp": return "HSC Supplement";
+            case "hsccqmcq": return L("CQ+MCQ Guide","CQ+MCQ গাইড");
+            case "admission": return L("Admission Preparation","ভর্তি প্রস্তুতি");
+            default: return L("Guides","গাইড");
+        }
+    }
+    private View backHeader(String title) {
+        LinearLayout head = row(); head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(dp(12), dp(14), dp(18), dp(8));
+        TextView back = tv("‹", 30, BLUE, true); back.setGravity(Gravity.CENTER);
+        back.setBackground(rounded(Color.WHITE, 22));
+        back.setContentDescription(L("Back","ফিরুন"));
+        back.setOnClickListener(v -> {
+            if (homeGuideBook != null) { homeGuideBook = null; showContent(false); }
+            else { homeClass = 0; homeCategory = ""; showContent(true); }
+        });
+        head.addView(back, lp(dp(44), dp(44)));
+        TextView t = oneLineTitle(title, 19, INK); t.setPadding(dp(12), 0, 0, 0);
+        head.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
+        return head;
     }
     private View homeCard(Logic.Book b) {
         int color = colorFor(b);
@@ -1092,7 +1382,7 @@ public class MainActivity extends Activity {
         card.addView(top);
         Button read = pill(soon ? L("2027 • Coming soon","২০২৭ • শীঘ্রই আসছে")
                 : dl != null ? "⬇ " + Logic.percent(dl.done.get(), dl.total) + "%"
-                 : have ? L("📖  Read PDF","📖  PDF পড়ুন") : L("⬇  Download","⬇  ডাউনলোড"), true, soon ? 0xFF9CA3AF : color);
+                 : have ? L("📖  Read PDF","📖  PDF পড়ুন") : L("⬇  Download","⬇  ডাউনলোড"), true, soon ? 0xFF6B7280 : color);
         read.setSingleLine(true); autoShrink(read, 10, 14);
         if (dl != null) registerLive(b.id(), dlBar, dlLabel, read);
         read.setOnClickListener(v -> { if (soon) comingSoonToast(b); else openOrDownload(b); });
@@ -1137,7 +1427,7 @@ public class MainActivity extends Activity {
 
     // ---------- Library / Downloads ----------
     private View library() {
-        // v1.4 user: clean Library = search + downloaded books only.
+        // v1.4 Mohammad: clean Library = search + downloaded books only.
         // No class chips, no version toggle, no tabs.
         LinearLayout c = col();
         c.addView(pageTitle(L("My Library", "আমার লাইব্রেরি")));
@@ -1161,6 +1451,32 @@ public class MainActivity extends Activity {
             c.addView(goHome, gp);
         }
         for (Logic.Book b : books) c.addView(libraryRow(b));
+        // v1.0.2: English Version removed from catalog, but already
+        // downloaded files are never deleted/hidden — show them here.
+        java.util.Set<String> knownFiles = new HashSet<>();
+        for (Logic.Book b : catalog) { knownFiles.add(b.fileName()); knownFiles.add(b.legacyFileName()); }
+        File booksDir = new File(getFilesDir(), "books");
+        File[] orphans = booksDir.listFiles((d, n) -> n.endsWith(".pdf") && !knownFiles.contains(n));
+        if (orphans != null) for (File f : orphans) {
+            if (f.length() <= 10240) continue;
+            LinearLayout card = row(); card.setBackground(cardBg());
+            card.setPadding(dp(14), dp(14), dp(14), dp(14)); card.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout mid = col();
+            mid.addView(oneLineTitle(L("Downloaded book (previous version)","ডাউনলোড করা বই (আগের সংস্করণ)"), 15, INK));
+            mid.addView(tv("PDF • " + sizeText(f.length()), 12.5f, SUB, false));
+            card.addView(mid, new LinearLayout.LayoutParams(0, -2, 1f));
+            Button read = pill(L("📖 Read PDF","📖 PDF পড়ুন"), true, BLUE);
+            read.setOnClickListener(v -> {
+                Intent i = new Intent(this, ReaderActivity.class);
+                i.putExtra("id", "orphan:" + f.getName());
+                i.putExtra("subject", L("Downloaded book","ডাউনলোড করা বই"));
+                i.putExtra("path", f.getAbsolutePath());
+                startActivity(i);
+            });
+            card.addView(read, lp(dp(118), dp(42)));
+            card.setLayoutParams(margins(lp(-1, -2), 18, 6, 18, 6));
+            c.addView(card);
+        }
         View pad = new View(this); pad.setLayoutParams(lp(-1, dp(16)));
         c.addView(pad);
         return c;
@@ -1270,7 +1586,7 @@ public class MainActivity extends Activity {
         int pct = have ? progress(b) : -1;
         String msg = L("Subject: ","বিষয়: ") + b.subject
                 + L("\nClass: ","\nশ্রেণি: ") + b.cls
-                + L("\nVersion: ","\nসংস্করণ: ") + (b.version.equals("bn") ? "বাংলা সংস্করণ" : "English Version")
+                + L("\nType: ","\nধরন: ") + (Logic.isGuide(b) ? L("Guide","গাইড") : L("Textbook","পাঠ্য বই"))
                 + (b.group == null || b.group.equals("-") || b.group.equals("General")
                         ? "" : L("\nGroup: ","\nবিভাগ: ") + b.group)
                 + L("\nSize: ","\nআকার: ") + (have ? sizeText(bookFile(b).length()) + L(" (downloaded)"," (ডাউনলোড করা)")
@@ -1329,7 +1645,7 @@ public class MainActivity extends Activity {
         LinearLayout mid = col(); mid.setPadding(dp(14), 0, dp(6), 0);
         mid.addView(oneLineTitle(b.subject, 16, INK));
         mid.addView(tv("Class " + b.cls + " • "
-                + (b.version.equals("bn") ? "বাংলা সংস্করণ" : "English Version"), 12.5f, SUB, false));
+                + (Logic.isGuide(b) ? L("গাইড","গাইড") : "বাংলা সংস্করণ"), 12.5f, SUB, false));
         TextView label = tv(dlText(dl), 12.5f, BLUE, true);
         label.setSingleLine(true); autoShrink(label, 10, 12);
         label.setPadding(0, dp(8), 0, dp(4));
@@ -1392,7 +1708,8 @@ public class MainActivity extends Activity {
         c.addView(pageTitle(L("Downloads", "ডাউনলোড")));
         List<Logic.Book> books = new ArrayList<>();
         long total = 0;
-        for (Logic.Book b : catalog) if (have(b)) { books.add(b); total += bookFile(b).length(); }
+        for (Logic.Book b : catalog)
+            if (!Logic.isClass10Twin(b) && have(b)) { books.add(b); total += bookFile(b).length(); }
         TextView sub = tv(books.size() + L(" books saved offline • "," বই অফলাইনে আছে • ") + sizeText(total)
                 + L("\nDownloaded books open without internet.","\nডাউনলোড করা বই ইন্টারনেট ছাড়াই খোলে।"), 14, SUB, false);
         sub.setPadding(dp(20), 0, dp(20), dp(10));
@@ -1411,9 +1728,306 @@ public class MainActivity extends Activity {
         if (books.isEmpty() && active.isEmpty())
             c.addView(emptyText(L("Nothing downloaded yet.\nOpen a book and it will be saved here.","এখনো কিছু ডাউনলোড হয়নি।\nবই খুললেই এখানে সংরক্ষিত হবে।")));
         for (Logic.Book b : books) c.addView(libraryRow(b));
+        // v1.0.2: English Version removed from catalog, but already
+        // downloaded files are never deleted/hidden — show them here.
+        java.util.Set<String> knownFiles = new HashSet<>();
+        for (Logic.Book b : catalog) { knownFiles.add(b.fileName()); knownFiles.add(b.legacyFileName()); }
+        File booksDir = new File(getFilesDir(), "books");
+        File[] orphans = booksDir.listFiles((d, n) -> n.endsWith(".pdf") && !knownFiles.contains(n));
+        if (orphans != null) for (File f : orphans) {
+            if (f.length() <= 10240) continue;
+            LinearLayout card = row(); card.setBackground(cardBg());
+            card.setPadding(dp(14), dp(14), dp(14), dp(14)); card.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout mid = col();
+            mid.addView(oneLineTitle(L("Downloaded book (previous version)","ডাউনলোড করা বই (আগের সংস্করণ)"), 15, INK));
+            mid.addView(tv("PDF • " + sizeText(f.length()), 12.5f, SUB, false));
+            card.addView(mid, new LinearLayout.LayoutParams(0, -2, 1f));
+            Button read = pill(L("📖 Read PDF","📖 PDF পড়ুন"), true, BLUE);
+            read.setOnClickListener(v -> {
+                Intent i = new Intent(this, ReaderActivity.class);
+                i.putExtra("id", "orphan:" + f.getName());
+                i.putExtra("subject", L("Downloaded book","ডাউনলোড করা বই"));
+                i.putExtra("path", f.getAbsolutePath());
+                startActivity(i);
+            });
+            card.addView(read, lp(dp(118), dp(42)));
+            card.setLayoutParams(margins(lp(-1, -2), 18, 6, 18, 6));
+            c.addView(card);
+        }
         View pad = new View(this); pad.setLayoutParams(lp(-1, dp(16)));
         c.addView(pad);
         return c;
+    }
+
+    // ---------- v1.0.4 Tools (offline study tools) ----------
+    private String calcExpr = "", numInput = "", pctA = "", pctB = "", tableInput = "7", unitInput = "1";
+    private int unitCat = 0, unitFrom = 1, unitTo = 0;
+    private View tools() {
+        switch (toolPage) {
+            case 1: return toolCalculator();
+            case 2: return toolNumber();
+            case 3: return toolPercent();
+            case 4: return toolTable();
+            case 5: return toolUnit();
+            default: break;
+        }
+        LinearLayout c = col();
+        c.addView(pageTitle(L("Tools", "টুলস")));
+        TextView sub = tv(L("Study tools — works offline.", "পড়ার টুলস — অফলাইনেই চলে।"), 14, SUB, false);
+        sub.setPadding(dp(20), 0, dp(20), dp(12)); c.addView(sub);
+        String[][] items = {
+            {"🧮", L("Calculator", "ক্যালকুলেটর"), L("Add, subtract, multiply, divide", "যোগ, বিয়োগ, গুণ, ভাগ"), "1"},
+            {"🔢", L("Number conversion", "সংখ্যা রূপান্তর"), L("Bangla ↔ English digits and words", "বাংলা ↔ ইংরেজি সংখ্যা ও কথায়"), "2"},
+            {"％", L("Percentage count", "শতকরা হিসাব"), L("Percent of, what percent, change", "শতকরা, কত শতাংশ, পরিবর্তন"), "3"},
+            {"✖", L("Multiplication table", "নামতা"), L("Table 1 to 20 for any number", "যেকোনো সংখ্যার ১–২০ নামতা"), "4"},
+            {"📐", L("Unit converter", "একক রূপান্তর"), L("Length, weight, area, volume, temperature", "দৈর্ঘ্য, ওজন, ক্ষেত্রফল, আয়তন, তাপমাত্রা"), "5"}};
+        int[] colors = {BLUE, 0xFF059669, 0xFFEA580C, 0xFF7C3AED, 0xFF0891B2};
+        for (int i = 0; i < items.length; i++) {
+            final int page = Integer.parseInt(items[i][3]);
+            LinearLayout card = row(); card.setGravity(Gravity.CENTER_VERTICAL);
+            card.setBackground(cardBg()); card.setPadding(dp(16), dp(16), dp(16), dp(16));
+            TextView ic = tv(items[i][0], 24, Color.WHITE, true); ic.setGravity(Gravity.CENTER);
+            ic.setBackground(rounded(colors[i], 16));
+            card.addView(ic, lp(dp(56), dp(56)));
+            LinearLayout mid = col(); mid.setPadding(dp(14), 0, dp(8), 0);
+            mid.addView(tv(items[i][1], 17, INK, true));
+            TextView d = tv(items[i][2], 13, SUB, false); d.setPadding(0, dp(4), 0, 0); mid.addView(d);
+            card.addView(mid, new LinearLayout.LayoutParams(0, -2, 1f));
+            card.addView(tv("›", 26, SUB, true));
+            card.setOnClickListener(v -> { toolPage = page; showContent(false); });
+            card.setLayoutParams(margins(lp(-1, -2), 16, 6, 16, 6));
+            c.addView(card);
+        }
+        View pad = new View(this); pad.setLayoutParams(lp(-1, dp(16))); c.addView(pad);
+        return c;
+    }
+    private LinearLayout toolShell(String title) {
+        LinearLayout c = col();
+        LinearLayout head = row(); head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(dp(12), dp(14), dp(18), dp(8));
+        TextView back = tv("‹", 30, BLUE, true); back.setGravity(Gravity.CENTER);
+        back.setBackground(rounded(Color.WHITE, 22));
+        back.setContentDescription(L("Back to Tools", "টুলসে ফিরুন"));
+        back.setOnClickListener(v -> { toolPage = 0; showContent(false); });
+        head.addView(back, lp(dp(44), dp(44)));
+        TextView t = oneLineTitle(title, 21, INK); t.setPadding(dp(12), 0, 0, 0);
+        head.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
+        c.addView(head);
+        return c;
+    }
+    private EditText toolInput(String hint, String value, boolean decimal) {
+        EditText e = new EditText(this);
+        e.setHint(hint); e.setText(value); e.setTextSize(18); e.setTextColor(INK); e.setHintTextColor(SUB);
+        e.setSingleLine(true);
+        e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER
+                | (decimal ? android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
+                           | android.text.InputType.TYPE_NUMBER_FLAG_SIGNED : 0));
+        GradientDrawable g = rounded(Color.WHITE, 14); g.setStroke(dp(1), 0xFFD7DEE8);
+        e.setBackground(g); e.setPadding(dp(16), dp(12), dp(16), dp(12));
+        e.setSelection(e.getText().length());
+        return e;
+    }
+    private TextView resultBox(String text) {
+        TextView v = tv(text, 17, INK, true);
+        v.setBackground(rounded(0xFFEFF6FF, 14)); v.setPadding(dp(16), dp(14), dp(16), dp(14));
+        return v;
+    }
+    private void onText(EditText e, java.util.function.Consumer<String> fn) {
+        e.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int cc) {}
+            public void onTextChanged(CharSequence s, int a, int b, int cc) {}
+            public void afterTextChanged(Editable s) { fn.accept(s.toString()); }
+        });
+    }
+    private String num(double v) { String t = Logic.formatNumber(v); return bnLang() ? Logic.toBanglaDigits(t) : t; }
+
+    private View toolCalculator() {
+        LinearLayout c = toolShell(L("Calculator", "ক্যালকুলেটর"));
+        LinearLayout card = col(); card.setBackground(cardBg()); card.setPadding(dp(16), dp(16), dp(16), dp(16));
+        TextView display = tv(calcExpr.isEmpty() ? "0" : calcExpr, 30, INK, true);
+        display.setGravity(Gravity.END); display.setSingleLine(true);
+        display.setEllipsize(TextUtils.TruncateAt.START); autoShrink(display, 18, 30);
+        display.setBackground(rounded(0xFFF8FAFC, 14)); display.setPadding(dp(16), dp(16), dp(16), dp(16));
+        card.addView(display, lp(-1, dp(76)));
+        TextView preview = tv("", 15, SUB, false); preview.setGravity(Gravity.END);
+        preview.setPadding(dp(8), dp(6), dp(8), dp(2)); card.addView(preview);
+        Runnable refresh = () -> {
+            display.setText(calcExpr.isEmpty() ? "0" : calcExpr);
+            double v = Logic.evalCalc(calcExpr);
+            preview.setText(calcExpr.isEmpty() || Double.isNaN(v) ? "" : "= " + num(v));
+        };
+        String[][] keys = {{"C","(",")","÷"},{"7","8","9","×"},{"4","5","6","−"},{"1","2","3","+"},{"⌫","0",".","="}};
+        for (String[] rowKeys : keys) {
+            LinearLayout line = row();
+            for (String k : rowKeys) {
+                boolean op = "÷×−+=C⌫()".contains(k);
+                Button b = pill(k, k.equals("="), BLUE);
+                if (!k.equals("=") && op) b.setTextColor(BLUE);
+                if (k.equals("C") || k.equals("⌫")) b.setTextColor(0xFFDC2626);
+                b.setTextSize(20);
+                b.setOnClickListener(v -> {
+                    if (k.equals("C")) calcExpr = "";
+                    else if (k.equals("⌫")) { if (!calcExpr.isEmpty()) calcExpr = calcExpr.substring(0, calcExpr.length() - 1); }
+                    else if (k.equals("=")) { double r = Logic.evalCalc(calcExpr); if (!Double.isNaN(r)) calcExpr = Logic.formatNumber(r); }
+                    else calcExpr += k;
+                    refresh.run();
+                });
+                LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(0, dp(58), 1f);
+                kp.setMargins(dp(4), dp(4), dp(4), dp(4)); line.addView(b, kp);
+            }
+            card.addView(line);
+        }
+        refresh.run();
+        card.setLayoutParams(margins(lp(-1, -2), 16, 6, 16, 16));
+        c.addView(card);
+        return c;
+    }
+    private View toolNumber() {
+        LinearLayout c = toolShell(L("Number conversion", "সংখ্যা রূপান্তর"));
+        LinearLayout card = col(); card.setBackground(cardBg()); card.setPadding(dp(16), dp(16), dp(16), dp(16));
+        card.addView(tv(L("Write a number (Bangla or English digits)", "সংখ্যা লিখুন (বাংলা বা ইংরেজি অঙ্কে)"), 14, SUB, true));
+        EditText in = toolInput(L("Example: 1250 or ১২৫০", "উদাহরণ: ১২৫০ বা 1250"), numInput, false);
+        LinearLayout.LayoutParams ip = lp(-1, -2); ip.topMargin = dp(10); card.addView(in, ip);
+        TextView out = resultBox(""); LinearLayout.LayoutParams op = lp(-1, -2); op.topMargin = dp(14); card.addView(out, op);
+        Runnable refresh = () -> {
+            String en = Logic.toEnglishDigits(numInput).replace(",", "").trim();
+            if (en.isEmpty()) { out.setText(L("Result will show here.", "ফল এখানে দেখাবে।")); return; }
+            try {
+                long n = Long.parseLong(en);
+                out.setText(L("English digits: ", "ইংরেজি অঙ্ক: ") + en
+                        + L("\nBangla digits: ", "\nবাংলা অঙ্ক: ") + Logic.toBanglaDigits(en)
+                        + L("\nIn words (English): ", "\nকথায় (ইংরেজি): ") + Logic.numberWordsEn(n)
+                        + L("\nIn words (Bangla): ", "\nকথায় (বাংলা): ") + Logic.numberWordsBn(n));
+            } catch (Exception e) { out.setText(L("Please write a whole number.", "পূর্ণ সংখ্যা লিখুন।")); }
+        };
+        onText(in, t -> { numInput = t; refresh.run(); });
+        refresh.run();
+        card.setLayoutParams(margins(lp(-1, -2), 16, 6, 16, 16));
+        c.addView(card);
+        return c;
+    }
+    private View toolPercent() {
+        LinearLayout c = toolShell(L("Percentage count", "শতকরা হিসাব"));
+        LinearLayout card = col(); card.setBackground(cardBg()); card.setPadding(dp(16), dp(16), dp(16), dp(16));
+        card.addView(tv(L("First number", "প্রথম সংখ্যা"), 14, SUB, true));
+        EditText a = toolInput(L("Example: 25", "উদাহরণ: ২৫"), pctA, true);
+        LinearLayout.LayoutParams ap = lp(-1, -2); ap.topMargin = dp(8); card.addView(a, ap);
+        TextView lb = tv(L("Second number", "দ্বিতীয় সংখ্যা"), 14, SUB, true); lb.setPadding(0, dp(14), 0, 0); card.addView(lb);
+        EditText b = toolInput(L("Example: 200", "উদাহরণ: ২০০"), pctB, true);
+        LinearLayout.LayoutParams bp = lp(-1, -2); bp.topMargin = dp(8); card.addView(b, bp);
+        TextView out = resultBox(""); LinearLayout.LayoutParams op = lp(-1, -2); op.topMargin = dp(14); card.addView(out, op);
+        Runnable refresh = () -> {
+            double x = Logic.parseNumber(pctA), y = Logic.parseNumber(pctB);
+            if (Double.isNaN(x) || Double.isNaN(y)) { out.setText(L("Write both numbers.", "দুটি সংখ্যাই লিখুন।")); return; }
+            out.setText(num(x) + L("% of ", "% এর মান ") + num(y) + " = " + num(Logic.percentOf(x, y))
+                    + "\n" + num(x) + L(" is ", " হলো ") + num(y) + L(" of ", " এর ") + num(Logic.whatPercent(x, y)) + "%"
+                    + L("\nChange from ", "\n") + num(x) + L(" to ", " থেকে ") + num(y) + L(": ", " পরিবর্তন: ")
+                    + num(Logic.percentChange(x, y)) + "%");
+        };
+        onText(a, t -> { pctA = t; refresh.run(); });
+        onText(b, t -> { pctB = t; refresh.run(); });
+        refresh.run();
+        card.setLayoutParams(margins(lp(-1, -2), 16, 6, 16, 16));
+        c.addView(card);
+        return c;
+    }
+    private View toolTable() {
+        LinearLayout c = toolShell(L("Multiplication table", "নামতা"));
+        LinearLayout card = col(); card.setBackground(cardBg()); card.setPadding(dp(16), dp(16), dp(16), dp(16));
+        card.addView(tv(L("Which number's table?", "কোন সংখ্যার নামতা?"), 14, SUB, true));
+        EditText in = toolInput(L("Example: 7", "উদাহরণ: ৭"), tableInput, false);
+        LinearLayout.LayoutParams ip = lp(-1, -2); ip.topMargin = dp(10); card.addView(in, ip);
+        LinearLayout rows = col(); LinearLayout.LayoutParams rp = lp(-1, -2); rp.topMargin = dp(12);
+        card.addView(rows, rp);
+        Runnable refresh = () -> {
+            rows.removeAllViews();
+            double n = Logic.parseNumber(tableInput);
+            if (Double.isNaN(n)) { rows.addView(tv(L("Write a number.", "সংখ্যা লিখুন।"), 15, SUB, false)); return; }
+            for (int i = 1; i <= 20; i++) {
+                TextView r = tv(num(n) + " × " + num(i) + " = " + num(n * i), 17, INK, i % 5 == 0);
+                r.setPadding(dp(12), dp(8), dp(12), dp(8));
+                if (i % 2 == 1) r.setBackground(rounded(0xFFF1F5F9, 10));
+                rows.addView(r, lp(-1, -2));
+            }
+        };
+        onText(in, t -> { tableInput = t; refresh.run(); });
+        refresh.run();
+        card.setLayoutParams(margins(lp(-1, -2), 16, 6, 16, 16));
+        c.addView(card);
+        return c;
+    }
+    private String[][] unitData() {
+        // {categoryKey, unitKey, enLabel, bnLabel}
+        switch (unitCat) {
+            case 1: return new String[][]{{"weight","kg","Kilogram (kg)","কিলোগ্রাম"},{"weight","g","Gram (g)","গ্রাম"},{"weight","mg","Milligram (mg)","মিলিগ্রাম"},{"weight","tonne","Tonne","টন"},{"weight","mound","Mound (মন)","মন"},{"weight","seer","Seer (সের)","সের"},{"weight","pound","Pound (lb)","পাউন্ড"},{"weight","ounce","Ounce (oz)","আউন্স"}};
+            case 2: return new String[][]{{"area","decimal","Decimal (শতাংশ)","শতাংশ (ডেসিমাল)"},{"area","katha","Katha (কাঠা)","কাঠা"},{"area","bigha","Bigha (বিঘা)","বিঘা"},{"area","acre","Acre (একর)","একর"},{"area","hectare","Hectare","হেক্টর"},{"area","sqft","Square foot","বর্গফুট"},{"area","sqm","Square metre","বর্গমিটার"},{"area","sqkm","Square km","বর্গকিমি"}};
+            case 3: return new String[][]{{"volume","litre","Litre","লিটার"},{"volume","ml","Millilitre (ml)","মিলিলিটার"},{"volume","cubicm","Cubic metre","ঘনমিটার"},{"volume","gallon","Gallon","গ্যালন"}};
+            case 4: return new String[][]{{"temp","C","Celsius (°C)","সেলসিয়াস (°C)"},{"temp","F","Fahrenheit (°F)","ফারেনহাইট (°F)"},{"temp","K","Kelvin (K)","কেলভিন (K)"}};
+            default: return new String[][]{{"length","km","Kilometre (km)","কিলোমিটার"},{"length","m","Metre (m)","মিটার"},{"length","cm","Centimetre (cm)","সেন্টিমিটার"},{"length","mm","Millimetre (mm)","মিলিমিটার"},{"length","mile","Mile","মাইল"},{"length","yard","Yard (গজ)","গজ"},{"length","foot","Foot (ফুট)","ফুট"},{"length","inch","Inch (ইঞ্চি)","ইঞ্চি"}};
+        }
+    }
+    private View toolUnit() {
+        LinearLayout c = toolShell(L("Unit converter", "একক রূপান্তর"));
+        String[] cats = {L("Length","দৈর্ঘ্য"), L("Weight","ওজন"), L("Area","ক্ষেত্রফল"), L("Volume","আয়তন"), L("Temperature","তাপমাত্রা")};
+        LinearLayout chips = row(); chips.setPadding(dp(14), dp(4), dp(14), dp(8));
+        for (int i = 0; i < cats.length; i++) {
+            final int idx = i;
+            TextView chip = tv(cats[i], 13, i == unitCat ? Color.WHITE : INK, i == unitCat);
+            chip.setGravity(Gravity.CENTER); chip.setSingleLine(true);
+            chip.setEllipsize(TextUtils.TruncateAt.END); autoShrink(chip, 9, 13);
+            chip.setBackground(rounded(i == unitCat ? BLUE : 0xFFEEF2F7, 14));
+            chip.setPadding(dp(4), dp(10), dp(4), dp(10));
+            chip.setOnClickListener(v -> { unitCat = idx; unitFrom = 0; unitTo = 1; showContent(false); });
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, -2, 1f);
+            cp.setMargins(dp(3), 0, dp(3), 0); chips.addView(chip, cp);
+        }
+        c.addView(chips);
+        String[][] units = unitData();
+        if (unitFrom >= units.length) unitFrom = 0;
+        if (unitTo >= units.length) unitTo = Math.min(1, units.length - 1);
+        LinearLayout card = col(); card.setBackground(cardBg()); card.setPadding(dp(16), dp(16), dp(16), dp(16));
+        EditText in = toolInput(L("Value", "মান"), unitInput, true);
+        card.addView(in, lp(-1, -2));
+        TextView out = resultBox(""); LinearLayout.LayoutParams op = lp(-1, -2); op.topMargin = dp(14);
+        Runnable refresh = () -> {
+            double v = Logic.parseNumber(unitInput);
+            String[][] u = unitData();
+            double r = Logic.convertUnit(u[0][0], v, u[unitFrom][1], u[unitTo][1]);
+            out.setText(Double.isNaN(v) ? L("Write a value.", "মান লিখুন।")
+                    : num(v) + " " + (bnLang() ? u[unitFrom][3] : u[unitFrom][2])
+                      + " = " + num(r) + " " + (bnLang() ? u[unitTo][3] : u[unitTo][2]));
+        };
+        // From / swap / To selectors (tap cycles unit, long list stays simple)
+        LinearLayout sel = row(); sel.setGravity(Gravity.CENTER_VERTICAL);
+        Button fromBtn = pill(bnLang() ? units[unitFrom][3] : units[unitFrom][2], false, BLUE);
+        fromBtn.setTextColor(INK); fromBtn.setSingleLine(true); autoShrink(fromBtn, 10, 14);
+        Button swap = pill("⇄", true, BLUE); swap.setTextSize(18);
+        Button toBtn = pill(bnLang() ? units[unitTo][3] : units[unitTo][2], false, BLUE);
+        toBtn.setTextColor(INK); toBtn.setSingleLine(true); autoShrink(toBtn, 10, 14);
+        fromBtn.setOnClickListener(v -> unitPick(true));
+        toBtn.setOnClickListener(v -> unitPick(false));
+        swap.setOnClickListener(v -> { int t = unitFrom; unitFrom = unitTo; unitTo = t; showContent(false); });
+        sel.addView(fromBtn, new LinearLayout.LayoutParams(0, dp(52), 1f));
+        LinearLayout.LayoutParams swp = lp(dp(52), dp(52)); swp.setMargins(dp(8), 0, dp(8), 0);
+        sel.addView(swap, swp);
+        sel.addView(toBtn, new LinearLayout.LayoutParams(0, dp(52), 1f));
+        LinearLayout.LayoutParams sep = lp(-1, -2); sep.topMargin = dp(12);
+        card.addView(sel, sep);
+        card.addView(out, op);
+        onText(in, t -> { unitInput = t; refresh.run(); });
+        refresh.run();
+        card.setLayoutParams(margins(lp(-1, -2), 16, 6, 16, 16));
+        c.addView(card);
+        return c;
+    }
+    private void unitPick(boolean from) {
+        String[][] units = unitData();
+        String[] labels = new String[units.length];
+        for (int i = 0; i < units.length; i++) labels[i] = bnLang() ? units[i][3] : units[i][2];
+        new AlertDialog.Builder(this)
+                .setTitle(from ? L("From unit", "যে একক থেকে") : L("To unit", "যে এককে"))
+                .setItems(labels, (d, i) -> { if (from) unitFrom = i; else unitTo = i; showContent(false); })
+                .setNegativeButton(L("Cancel", "বাতিল"), null).show();
     }
 
     // ---------- Bookmarks / Notes / Highlights ----------
@@ -1587,7 +2201,7 @@ public class MainActivity extends Activity {
         card.addView(nm);
         int age = spInt("age", 0);
         card.addView(tv(classText(cls()) + " • "
-                + (ver().equals("bn") ? "বাংলা সংস্করণ" : "English Version")
+                + "বাংলা সংস্করণ"
                 + (age > 0 ? " • " + L("Age ", "বয়স ") + age : "")
                 + " • " + (girl() ? L("Girl", "মেয়ে") : L("Boy", "ছেলে")), 14, SUB, false));
         Button edit = pill(L("Edit Profile","প্রোফাইল সম্পাদনা"), false, BLUE);
@@ -1604,6 +2218,7 @@ public class MainActivity extends Activity {
         long studySec = spLong("studyDay:" + todayEpochDay(), 0);
         int opened = 0, dl = 0, pctSum = 0, pctN = 0;
         for (Logic.Book b : catalog) {
+            if (Logic.isClass10Twin(b)) continue;
             if (spLong("opened:" + b.id(), 0) > 0) opened++;
             if (have(b)) dl++;
             int p = progress(b);
@@ -1625,7 +2240,7 @@ public class MainActivity extends Activity {
         LinearLayout prog = col();
         prog.setBackground(cardBg());
         prog.setPadding(dp(18), dp(16), dp(18), dp(16));
-        List<Logic.Book> classBooks = Logic.filter(catalog, cls(), ver());
+        List<Logic.Book> classBooks = Logic.filter(catalog, Logic.canonicalClass(cls()), ver());
         int started = 0, classPct = 0;
         for (Logic.Book b : classBooks) {
             if (spLong("opened:" + b.id(), 0) > 0) {
@@ -1693,6 +2308,11 @@ public class MainActivity extends Activity {
                         ? "2027 list found on NCTB — tap to open"
                         : "Class 1–5 Bangla 2027 in app • tap to check NCTB",
                 v -> maybeCheck2027(true)));
+        menu.addView(menuRow("download", L("Update book list","বইয়ের তালিকা আপডেট করুন"),
+                L("Book list v","বইয়ের তালিকা v") + catalogVersion
+                        + (catalogDate.isEmpty() ? "" : " • " + catalogDate)
+                        + L(" • tap to check"," • চাপ দিয়ে খুঁজুন"),
+                v -> maybeCheckRemoteCatalog(true)));
         menu.addView(menuRow("reset", L("Check for update","আপডেট খুঁজুন"),
                 L("Version ","সংস্করণ ") + VERSION + L(" • via GitHub releases"," • GitHub রিলিজ থেকে"),
                 v -> checkForUpdate()));
@@ -1742,7 +2362,7 @@ public class MainActivity extends Activity {
                     } else {
                         EditText in = new EditText(this);
                         in.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-                        in.setHint(L("Minutes per day (5–600)", "প্রতিদিন মিনিট (৫–৬০০)"));
+                        in.setHint(L("Minutes per day (5–600)", "প্রতিদিন মিনিট (৫–৬০০)")); in.setTextColor(INK); in.setHintTextColor(SUB);
                         in.setText(String.valueOf(cur)); in.setSelection(in.getText().length());
                         new AlertDialog.Builder(this)
                                 .setTitle(L("Custom daily goal", "নিজের দৈনিক লক্ষ্য"))
@@ -1877,7 +2497,7 @@ public class MainActivity extends Activity {
         ProfileForm f = new ProfileForm();
         f.gender[0] = girl() ? "girl" : "boy";
         f.pickedClass[0] = cls() >= 1 ? cls() : 1;
-        f.version[0] = ver().isEmpty() ? (bnLang() ? "bn" : "en") : ver();
+        f.version[0] = "bn";
         LinearLayout box = col();
         f.view = box;
         box.addView(tv(L("Name", "নাম"), 13, SUB, true));
@@ -1966,31 +2586,6 @@ public class MainActivity extends Activity {
             box.addView(line);
         }
         paintClassChips(chips, f.pickedClass[0]);
-        if (withVersion) {
-            TextView vLabel = tv(L("Book version", "বইয়ের সংস্করণ"), 13, SUB, true);
-            vLabel.setPadding(0, dp(16), 0, dp(6));
-            box.addView(vLabel);
-            LinearLayout vrow = row();
-            final TextView[] vt = new TextView[2];
-            String[] vs = {"bn", "en"};
-            String[] vnames = {"বাংলা সংস্করণ", "English Version"};
-            for (int i = 0; i < 2; i++) {
-                final String vv = vs[i];
-                TextView t = tv(vnames[i], 13.5f, INK, false);
-                t.setGravity(Gravity.CENTER); t.setSingleLine(true);
-                autoShrink(t, 10, 13);
-                vt[i] = t;
-                t.setOnClickListener(v -> {
-                    f.version[0] = vv;
-                    paintVersionChoice(vt, vs, vv);
-                });
-                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(44), 1f);
-                p.setMargins(dp(3), dp(3), dp(3), dp(3));
-                vrow.addView(t, p);
-            }
-            paintVersionChoice(vt, vs, f.version[0]);
-            box.addView(vrow);
-        }
         return f;
     }
     private void paintGenderChoice(FrameLayout[] rings, TextView[] checks,
@@ -2015,15 +2610,6 @@ public class MainActivity extends Activity {
             chips[i].setTextColor(s2 ? Color.WHITE : INK);
             chips[i].setTypeface(s2 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
             chips[i].setBackground(rounded(s2 ? BLUE : 0xFFF1F5F9, 14));
-        }
-    }
-    private void paintVersionChoice(TextView[] vt, String[] vs, String sel) {
-        for (int i = 0; i < 2; i++) {
-            boolean s2 = vs[i].equals(sel);
-            vt[i].setTextColor(s2 ? Color.WHITE : INK);
-            vt[i].setTypeface(s2 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-            vt[i].setBackground(rounded(s2 ? (vs[i].equals("bn") ? 0xFF059669 : BLUE)
-                    : 0xFFF1F5F9, 16));
         }
     }
     private void editProfile() {
@@ -2178,8 +2764,7 @@ public class MainActivity extends Activity {
                                            : L("Night mode in reader","রিডারে রাতের মোড")},
             {"fit", fitW ? L("Reader: fit whole page","রিডার: পুরো পৃষ্ঠা")
                          : L("Reader: fit width","রিডার: প্রস্থ অনুযায়ী")},
-            {"swap", L("Change class","শ্রেণি বদলান")},
-            {"book", L("Change book version (বাংলা / English)","বইয়ের সংস্করণ বদলান (বাংলা / English)")}};
+            {"swap", L("Change class","শ্রেণি বদলান")}};
         LinearLayout box = col();
         box.setPadding(dp(8), dp(6), dp(8), dp(6));
         AlertDialog dialog = new AlertDialog.Builder(this)
@@ -2207,8 +2792,7 @@ public class MainActivity extends Activity {
                 }
                 else if (idx == 1) prefs.edit().putBoolean("night", !night).apply();
                 else if (idx == 2) prefs.edit().putBoolean("fitWidth", !fitW).apply();
-                else if (idx == 3) { prefs.edit().remove("class").remove("version").apply(); tab = 0; show(); return; }
-                else { prefs.edit().remove("version").apply(); tab = 0; show(); return; }
+                else if (idx == 3) { prefs.edit().remove("class").apply(); homeClass = 0; homeCategory = ""; tab = 0; show(); return; }
                 Toast.makeText(this, L("Saved ✓","সংরক্ষিত ✓"), Toast.LENGTH_SHORT).show();
             });
             box.addView(row);
@@ -2225,11 +2809,11 @@ public class MainActivity extends Activity {
     private void aboutDialog() {
         new AlertDialog.Builder(this)
                 .setTitle("পাঠ্য বই • Textbook")
-                .setMessage("Version " + VERSION + "\nClass 1–12 NCTB board books, Bangla and English version. "
+                .setMessage("Version " + VERSION + "\nClass 1–12 NCTB board books (Bangla version) and guides from nctbguide.com and talimit.net. "
                         + "No ads, no tracking.\n\n"
                         + "Independent app — not affiliated with NCTB. All books belong to the "
                         + "National Curriculum and Textbook Board (NCTB), Bangladesh, and are "
-                        + "downloaded from the official NCTB source. After download, books open offline.\n\n"
+                        + "downloaded from the official NCTB source; guides from nctbguide.com and talimit.net. After download, books open offline.\n\n"
                         + "Book year: Class 1–5 Bangla version 2027, other classes 2026 "
                         + "until NCTB publishes their 2027 PDFs. The app checks NCTB daily.\n\n"
                         + "Built with Muse")
@@ -2349,6 +2933,104 @@ public class MainActivity extends Activity {
     /** Fetch the official NCTB homepage (phone network) and look for the
      *  2027 book-list announcement. Never blocks launch; failure is silent
      *  unless the user tapped check. */
+
+    /** Bundled catalog, or the cached remote one when it is newer.
+     *  Offline/corrupt cache always falls back to bundled; downloads and
+     *  library use stable book identities, so a list swap never orphans them. */
+    private List<Logic.Book> loadCatalog() {
+        String bundled = readAsset("catalog.tsv");
+        List<Logic.Book> books = Logic.parseCatalog(bundled);
+        catalogVersion = Logic.BUNDLED_CATALOG_VERSION;
+        catalogDate = Logic.BUNDLED_CATALOG_DATE;
+        try {
+            File cache = new File(getFilesDir(), "catalog-remote.tsv");
+            if (cache.isFile() && cache.length() > 0 && cache.length() <= 2097152) {
+                String text = readFileText(cache);
+                Logic.CatalogMeta meta = Logic.parseCatalogMeta(text);
+                if (Logic.useCachedCatalog(meta.version, Logic.BUNDLED_CATALOG_VERSION)) {
+                    List<Logic.Book> remote =
+                            Logic.validateRemoteCatalog(text, Logic.BUNDLED_CATALOG_VERSION);
+                    if (remote != null) {
+                        books = remote;
+                        catalogVersion = meta.version;
+                        catalogDate = meta.date;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+        return books == null ? new ArrayList<>() : books;
+    }
+    private String readFileText(File f) throws Exception {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(
+                new FileInputStream(f), StandardCharsets.UTF_8))) {
+            char[] buf = new char[8192]; int n;
+            while ((n = r.read(buf)) > 0) sb.append(buf, 0, n);
+        }
+        return sb.toString();
+    }
+    /** Fetch the remote catalog (GitHub raw). Any failure — offline, 404,
+     *  bad format, older version — keeps the current list silently. */
+    private void maybeCheckRemoteCatalog(boolean manual) {
+        long now = System.currentTimeMillis();
+        if (!manual && !Logic.shouldCheckCatalog(spLong("catalogChecked", 0), now)) return;
+        if (manual) Toast.makeText(this, L("Checking for a new book list…",
+                "নতুন বইয়ের তালিকা খুঁজছি…"), Toast.LENGTH_SHORT).show();
+        final int currentVersion = catalogVersion;
+        new Thread(() -> {
+            String text = null; boolean reached = false;
+            HttpURLConnection conn = null;
+            try {
+                conn = (HttpURLConnection) new URL(REMOTE_CATALOG_URL).openConnection();
+                conn.setConnectTimeout(15000); conn.setReadTimeout(20000);
+                conn.setRequestProperty("User-Agent", "PathyaBoi/" + VERSION + " Android");
+                if (conn.getResponseCode() == 200) {
+                    StringBuilder sb = new StringBuilder();
+                    try (BufferedReader r = new BufferedReader(new InputStreamReader(
+                            conn.getInputStream(), StandardCharsets.UTF_8))) {
+                        char[] buf = new char[8192]; int n;
+                        while ((n = r.read(buf)) > 0 && sb.length() <= 2097152) sb.append(buf, 0, n);
+                    }
+                    if (sb.length() <= 2097152) { text = sb.toString(); reached = true; }
+                }
+            } catch (Exception ignored) {
+            } finally { if (conn != null) conn.disconnect(); }
+            final List<Logic.Book> remote = text == null ? null
+                    : Logic.validateRemoteCatalog(text, currentVersion);
+            final Logic.CatalogMeta meta = text == null ? null : Logic.parseCatalogMeta(text);
+            final boolean ok = reached;
+            if (remote != null) {
+                try { // cache last good catalog atomically (temp + rename)
+                    File tmp = new File(getFilesDir(), "catalog-remote.tsv.tmp");
+                    try (FileOutputStream out = new FileOutputStream(tmp)) {
+                        out.write(text.getBytes(StandardCharsets.UTF_8));
+                    }
+                    File cache = new File(getFilesDir(), "catalog-remote.tsv");
+                    if (!tmp.renameTo(cache)) { tmp.delete(); }
+                } catch (Exception ignored) {}
+            }
+            runOnUiThread(() -> {
+                prefs.edit().putLong("catalogChecked", System.currentTimeMillis()).apply();
+                if (remote != null && meta != null) {
+                    catalog = remote;
+                    catalogVersion = meta.version;
+                    catalogDate = meta.date;
+                    adoptDownloadedBooks();
+                    Toast.makeText(this, L("Book list updated ✓ v", "বইয়ের তালিকা আপডেট হয়েছে ✓ v")
+                            + meta.version, Toast.LENGTH_LONG).show();
+                    showContent(false);
+                } else if (manual) {
+                    Toast.makeText(this, !ok
+                            ? L("Could not check — internet needed. Current book list kept.",
+                                "খুঁজতে পারিনি — ইন্টারনেট লাগবে। বর্তমান তালিকাই আছে।")
+                            : L("Book list is already up to date ✓",
+                                "বইয়ের তালিকা ইতিমধ্যে সর্বশেষ ✓"),
+                            Toast.LENGTH_LONG).show();
+                }
+            });
+        }).start();
+    }
+
     private void maybeCheck2027(boolean manual) {
         long now = System.currentTimeMillis();
         if (!manual && !Logic.shouldCheck2027(spLong("y2027checked", 0), now)) return;
@@ -2393,6 +3075,18 @@ public class MainActivity extends Activity {
         if (existing != null) {
             if (existing.paused) resumeDownload(existing);
             tab = 3; show(); return;
+        }
+        if (Logic.isDriveUrl(book.url) && !spBool("driveWarned:" + book.id(), false)) {
+            new AlertDialog.Builder(this)
+                    .setTitle(L("Large guide file","বড় গাইড ফাইল"))
+                    .setMessage(L("Guide files can be large (some 50–200 MB). Wi-Fi is recommended. Download now?",
+                            "গাইড ফাইল বড় হতে পারে (কিছু ৫০–২০০ MB)। Wi-Fi ব্যবহার করা ভালো। এখন ডাউনলোড করবেন?"))
+                    .setPositiveButton(L("Download","ডাউনলোড"), (d, i) -> {
+                        prefs.edit().putBoolean("driveWarned:" + book.id(), true).apply();
+                        openOrDownload(book);
+                    })
+                    .setNegativeButton(L("Cancel","বাতিল"), null).show();
+            return;
         }
         Dl dl = new Dl(); dl.book = book;
         active.put(book.id(), dl);
@@ -2621,12 +3315,17 @@ public class MainActivity extends Activity {
     /** Fallback: original single-stream share link (no Range there). */
     private void downloadSingleStream(Logic.Book book, File f, Dl dl) throws Exception {
         File part = new File(f.getParent(), f.getName() + ".part");
-        HttpURLConnection conn = (HttpURLConnection) new URL(book.url).openConnection();
+        HttpURLConnection conn = (HttpURLConnection) new URL(Logic.effectiveDownloadUrl(book.url)).openConnection();
         dl.conns.add(conn);
         conn.setConnectTimeout(20000); conn.setReadTimeout(60000);
         conn.setRequestProperty("User-Agent", "PathyaBoi/" + VERSION + " Android");
         conn.connect();
         if (conn.getResponseCode() != 200) throw new Exception("Server " + conn.getResponseCode());
+        String ctype = conn.getContentType();
+        if (ctype != null && ctype.toLowerCase(Locale.US).contains("text/html")) {
+            conn.disconnect();
+            throw new Exception("Guide file unavailable (Drive quota) — try again later");
+        }
         dl.total = Math.max(conn.getContentLengthLong(), 0);
         // v1.6.1: same storage guard on the single-stream fallback, sized
         // from Content-Length (unknown length = cannot pre-check). The
@@ -2637,8 +3336,15 @@ public class MainActivity extends Activity {
             throw new Exception("Not enough storage");
         }
         dl.done.set(0);
-        try (InputStream in = conn.getInputStream();
+        try (java.io.PushbackInputStream in = new java.io.PushbackInputStream(conn.getInputStream(), 8);
              FileOutputStream out = new FileOutputStream(part)) {
+            byte[] head = new byte[4]; int hn = 0;
+            while (hn < 4) { int r = in.read(head, hn, 4 - hn); if (r < 0) break; hn += r; }
+            if (hn < 4 || !Logic.isPdfHeader(head)) {
+                part.delete();
+                throw new Exception("Guide file unavailable (Drive quota) — try again later");
+            }
+            in.unread(head, 0, hn);
             byte[] buf = new byte[65536]; int r;
             while ((r = in.read(buf)) > 0) {
                 if (dl.cancelled) throw new Exception("cancelled");

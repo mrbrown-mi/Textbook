@@ -9,10 +9,21 @@ public final class Logic {
     private Logic() {}
 
     public static final class Book {
-        public final int cls; public final String version, group, subject, url;
+        public final int cls; public final String version, group, subject, url, year;
+        public final String section, guideKey; // v1.0.5 optional cols 7-8, not in id()
         public Book(int cls, String version, String group, String subject, String url) {
+            this(cls, version, group, subject, url, "");
+        }
+        public Book(int cls, String version, String group, String subject, String url, String year) {
+            this(cls, version, group, subject, url, year, "", "");
+        }
+        public Book(int cls, String version, String group, String subject, String url, String year,
+                    String section, String guideKey) {
             this.cls = cls; this.version = version; this.group = group;
             this.subject = subject; this.url = url;
+            this.year = (year != null && year.matches("20\\d\\d")) ? year : "";
+            this.section = section == null ? "" : section.trim();
+            this.guideKey = guideKey == null ? "" : guideKey.trim();
         }
         public String id() { return cls + "|" + version + "|" + group + "|" + subject; }
         /** v1.4 BUGFIX: filename from the stable book identity, NOT the
@@ -43,7 +54,10 @@ public final class Logic {
                 if (cls < 1 || cls > 12) continue;
                 if (!ver.equals("bn") && !ver.equals("en")) continue;
                 if (sub.isEmpty() || !isValidUrl(url)) continue;
-                out.add(new Book(cls, ver, grp.isEmpty() ? "-" : grp, sub, url));
+                String yr = p.length >= 6 ? p[5].trim() : "";
+                String sec = p.length >= 7 ? p[6].trim() : "";
+                String gk = p.length >= 8 ? p[7].trim() : "";
+                out.add(new Book(cls, ver, grp.isEmpty() ? "-" : grp, sub, url, yr, sec, gk));
             } catch (NumberFormatException ignored) {}
         }
         return out;
@@ -56,7 +70,8 @@ public final class Logic {
 
     /** Official 2027 egovcloud tokens now in catalog: Class 1-5 Bangla
      *  (33 books incl. new Class 4 খেলাধুলা/বাংলাদেশের সংস্কৃতি; Class 1
-     *  maths + Class 5 English govt-mirror links not yet listed, stay 2026)
+     *  maths 2027 link fixed 2026-12-28; Class 5 English govt-mirror link
+     *  not yet listed, stays 2026)
      *  plus English-version shared Amar Bangla/English for Today rows. */
     private static final java.util.Set<String> TOKENS_2027 = new java.util.HashSet<>(
             java.util.Arrays.asList(
@@ -65,12 +80,14 @@ public final class Logic {
             "KTHfhsmONFfg0qa","MCGYiUxrIx1a6S2","NsvYCgwZe00kSFI","NvwjL2qwVto6PFX",
             "PWWhrEX4OFvRysl","SZ0gxEV66uujVod","WHLZqDgcBSmFWK0","XaCea7jS2XgvUK0",
             "diLZNqQ3tXHyS4o","euO5nFKVjCpkwVe","fqo2S6csgGWsYKp","gxkn43A5AFez21Z",
-            "hD5YmIPykGYAO04","hZESsJa2E31uSld","hk19tsMKeSaj0wh","oW1941uaQemlRqd",
+            "IoV2uRwHIsW3Xky","hD5YmIPykGYAO04","hZESsJa2E31uSld","hk19tsMKeSaj0wh","oW1941uaQemlRqd",
             "p0B26toBhry5qoV","sU50m3DezBzvDG3","sbUhK3dw6ZPM6KE","uqBs8YWrK62KKiM",
             "uqPxMysWNgsy5vv","w1LaMCER0crl7V6","x4WvS529tIBH0H2","yH48laFC7UcA40B",
             "z6wuc4MY2ZtXOQK"));
     public static String bookYear(Book b) {
-        if (b == null || b.url == null) return "2027";
+        if (b == null) return "2027";
+        if (b.year != null && !b.year.isEmpty()) return b.year;
+        if (b.url == null) return "2027";
         for (String t : TOKENS_2027) if (b.url.contains("/s/" + t + "/")) return "2027";
         return "2026";
     }
@@ -83,10 +100,7 @@ public final class Logic {
     public static List<Book> comingSoon2027(int cls, String version) {
         List<Book> out = new ArrayList<>();
         boolean bn = "bn".equals(version);
-        if (cls == 4 && !bn) {
-            out.add(new Book(4, version, "2027", bn ? "খেলাধুলা" : "Sports", ""));
-            out.add(new Book(4, version, "2027", bn ? "বাংলাদেশের সংস্কৃতি" : "Culture of Bangladesh", ""));
-        }
+        // v1.0.2: English Version removed; Class 4 new books already in catalog.
         if (cls == 6) {
             out.add(new Book(6, version, "2027", bn ? "আনন্দময় শিক্ষা" : "Learning with Happiness", ""));
             out.add(new Book(6, version, "2027", bn ? "আমার কারিগরি শিক্ষা" : "My Technical Education", ""));
@@ -95,6 +109,91 @@ public final class Logic {
     }
     public static boolean isComingSoon(Book b) {
         return b != null && (b.url == null || b.url.isEmpty());
+    }
+    /** v1.0.2 guide rows: group = "Guide:<category>", subject = guide title.
+     *  Textbooks keep their NCTB group (General/Science/...). */
+    public static boolean isGuide(Book b) {
+        return b != null && b.group != null && b.group.startsWith("Guide:");
+    }
+    public static String guideCategory(Book b) {
+        return isGuide(b) ? b.group.substring(6) : "";
+    }
+    /** v1.0.5: Class 9 and 10 share one SSC textbook set. Canonical
+     *  page is class 9; class-10 rows stay in catalog (remote validator
+     *  needs every class) but are duplicates in lists. */
+    public static int canonicalClass(int cls) { return cls == 10 ? 9 : cls; }
+    public static boolean isClass10Twin(Book b) {
+        return b != null && b.cls == 10 && !isGuide(b);
+    }
+    /** Guide section: CQ, MCQ or Suggestion (explicit catalog col 7
+     *  wins; otherwise classified from the real file title). */
+    public static String guideSection(Book g) {
+        if (g == null) return "Suggestion";
+        String sec = g.section == null ? "" : g.section.trim();
+        if (sec.equalsIgnoreCase("CQ")) return "CQ";
+        if (sec.equalsIgnoreCase("MCQ")) return "MCQ";
+        if (sec.equalsIgnoreCase("Suggestion")) return "Suggestion";
+        if (sec.equalsIgnoreCase("Chapter")) return "Chapter";
+        if (sec.equalsIgnoreCase("Supplement")) return "Supplement";
+        if (sec.equalsIgnoreCase("Test")) return "Test";
+        if (sec.equalsIgnoreCase("Board")) return "Board";
+        if (sec.equalsIgnoreCase("Admission")) return "Admission";
+        String t = g.subject.toUpperCase(java.util.Locale.ROOT);
+        if (t.contains("MCQ")) return "MCQ";
+        if (t.contains("CQ") || t.contains(" BQ") || t.contains("CHAPTER WISE")
+                || t.contains("CHAPTERWISE")) return "CQ";
+        return "Suggestion"; // SAQ, writing, gap, grammar, model, practice, suggestion
+    }
+    private static String guideBase(Book g) {
+        String t = g.subject;
+        int i = t.indexOf(" \u2013 ");
+        if (i < 0) i = t.indexOf(" - ");
+        return (i > 0 ? t.substring(0, i) : t).trim();
+    }
+    private static boolean guideMatches(Book g, Book text) {
+        if (!g.guideKey.isEmpty()) return g.guideKey.equals(text.subject);
+        String base = guideBase(g);
+        if (base.equals(text.subject)) return true;
+        // nctbguide titles name the short subject, textbooks the full one
+        if (base.equals("\u09ac\u09be\u0982\u09b2\u09be"))
+            return text.subject.contains("\u09ac\u09be\u0982\u09b2\u09be");
+        if (base.equals("English")) return text.subject.startsWith("English");
+        if (base.contains("\u0987\u09b8\u09b2\u09be\u09ae"))
+            return text.subject.contains("\u0987\u09b8\u09b2\u09be\u09ae");
+        if (base.equals("\u09ac\u09bf\u099c\u09cd\u099e\u09be\u09a8"))
+            return text.subject.equals("\u09ac\u09bf\u099c\u09cd\u099e\u09be\u09a8")
+                    || text.subject.equals("\u09aa\u09cd\u09b0\u09be\u09a5\u09ae\u09bf\u0995 \u09ac\u09bf\u099c\u09cd\u099e\u09be\u09a8");
+        return g.subject.equals(text.subject) || g.subject.startsWith(text.subject + " ")
+                || g.subject.startsWith(text.subject + "\u2014")
+                || g.subject.startsWith(text.subject + "-");
+    }
+    /** All guide files for a textbook (CQ/MCQ/Suggestion), catalog order.
+     *  The old Guide:guide alias rows duplicate a britti file URL and are
+     *  excluded so no file shows twice. */
+    public static List<Book> guidesFor(List<Book> all, Book text) {
+        List<Book> out = new ArrayList<>();
+        if (all == null || text == null || isGuide(text)) return out;
+        java.util.Set<String> urls = new java.util.HashSet<>();
+        for (Book g : all) {
+            if (!isGuide(g) || canonicalClass(g.cls) != canonicalClass(text.cls)) continue;
+            if (guideCategory(g).equals("guide") && g.section.isEmpty()) continue; // alias dup
+            if (!guideMatches(g, text)) continue;
+            if (urls.add(g.url)) out.add(g);
+        }
+        return out;
+    }
+    /** Guide paired with a textbook (first of guidesFor, for meta/✓). */
+    public static Book guideFor(List<Book> all, Book text) {
+        List<Book> gs = guidesFor(all, text);
+        if (!gs.isEmpty()) return gs.get(0);
+        if (all == null || text == null || isGuide(text)) return null;
+        for (Book g : all) {
+            if (!isGuide(g) || g.cls != text.cls) continue;
+            if (g.subject.equals(text.subject) || g.subject.startsWith(text.subject + " ")
+                    || g.subject.startsWith(text.subject + "\u2014") || g.subject.startsWith(text.subject + "-"))
+                return g;
+        }
+        return null;
     }
     /** True when an NCTB page announces the 2027 academic-year book list. */
     public static boolean detect2027(String html) {
@@ -105,6 +204,102 @@ public final class Logic {
     /** Re-check NCTB at most once a day. */
     public static boolean shouldCheck2027(long lastCheckMs, long nowMs) {
         return lastCheckMs <= 0 || nowMs - lastCheckMs >= 24L * 3600 * 1000;
+    }
+
+
+    // ---- v1.0.1: remote catalog (book-list fixes without an app update) ----
+    /** Remote catalog file format. Header lines in catalog.tsv:
+     *  # pathyaboi-catalog-format: 1
+     *  # pathyaboi-catalog-version: N   (only ever increases)
+     *  # pathyaboi-catalog-date: YYYY-MM-DD
+     *  Rows: class, version, group, subject, url, year(optional). */
+    public static final int CATALOG_FORMAT = 1;
+    public static final int BUNDLED_CATALOG_VERSION = 4;
+    public static final String BUNDLED_CATALOG_DATE = "2026-12-28";
+    public static final class CatalogMeta {
+        public final int format, version; public final String date;
+        public CatalogMeta(int format, int version, String date) {
+            this.format = format; this.version = version; this.date = date == null ? "" : date;
+        }
+    }
+    public static CatalogMeta parseCatalogMeta(String tsv) {
+        int format = 0, version = 0; String date = "";
+        if (tsv != null) for (String line : tsv.split("\n")) {
+            String t = line.trim();
+            if (!t.startsWith("#")) { if (!t.isEmpty()) break; else continue; }
+            String body = t.substring(1).trim();
+            int colon = body.indexOf(':'); if (colon < 0) continue;
+            String key = body.substring(0, colon).trim(), val = body.substring(colon + 1).trim();
+            try {
+                if (key.equals("pathyaboi-catalog-format")) format = Integer.parseInt(val);
+                else if (key.equals("pathyaboi-catalog-version")) version = Integer.parseInt(val);
+                else if (key.equals("pathyaboi-catalog-date")) date = val;
+            } catch (NumberFormatException ignored) {}
+        }
+        return new CatalogMeta(format, version, date);
+    }
+    /** Book URL only: https on gov.bd (NCTB textbooks) or nctbguide.com
+     *  (guides, Mohammad's chosen source v1.0.2). A remote catalog can
+     *  never point downloads at any other site. */
+    public static boolean isOfficialBookUrl(String u) {
+        if (u == null || !u.startsWith("https://")) return false;
+        String rest = u.substring(8);
+        int slash = rest.indexOf('/');
+        String host = (slash >= 0 ? rest.substring(0, slash) : rest).toLowerCase(java.util.Locale.ROOT);
+        int colon = host.indexOf(':'); if (colon >= 0) host = host.substring(0, colon);
+        return host.equals("gov.bd") || host.endsWith(".gov.bd")
+                || host.equals("nctbguide.com") || host.endsWith(".nctbguide.com")
+                || host.equals("drive.google.com") || host.equals("drive.usercontent.google.com");
+    }
+    /** v1.0.6 talimit guides live on Google Drive. Extract file id
+     *  from drive.google.com/file/d/ID/... or ?id=ID forms. */
+    public static String driveFileId(String u) {
+        if (u == null) return "";
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("drive\\.google\\.com/(?:file/d/|open\\?id=|uc\\?[^ ]*id=)([A-Za-z0-9_-]{10,})")
+                .matcher(u);
+        if (m.find()) return m.group(1);
+        m = java.util.regex.Pattern.compile("drive\\.usercontent\\.google\\.com/download\\?[^ ]*id=([A-Za-z0-9_-]{10,})").matcher(u);
+        return m.find() ? m.group(1) : "";
+    }
+    public static boolean isDriveUrl(String u) { return !driveFileId(u).isEmpty(); }
+    /** Direct download with confirm=t (skips Drive virus-scan page);
+     *  quota-blocked files still return HTML, caught by PDF check. */
+    public static String effectiveDownloadUrl(String u) {
+        String id = driveFileId(u);
+        if (!id.isEmpty()) return "https://drive.usercontent.google.com/download?id=" + id
+                + "&export=download&confirm=t";
+        return u;
+    }
+    /** Validate a downloaded catalog before it may replace the current one.
+     *  Returns its books, or null to keep the current catalog untouched:
+     *  right format, newer version, near-complete rows for every class,
+     *  unique book identities, official URLs only. */
+    public static List<Book> validateRemoteCatalog(String tsv, int currentVersion) {
+        if (tsv == null || tsv.length() < 1000 || tsv.length() > 2097152) return null;
+        CatalogMeta meta = parseCatalogMeta(tsv);
+        if (meta.format != CATALOG_FORMAT) return null;
+        if (meta.version <= currentVersion) return null;
+        List<Book> books = parseCatalog(tsv);
+        if (books.size() < 150) return null; // v1.0.2 Bangla-only + guides
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        boolean[] classSeen = new boolean[13];
+        for (Book b : books) {
+            if (!isOfficialBookUrl(b.url)) return null;
+            if (!ids.add(b.id())) return null;
+            classSeen[b.cls] = true;
+        }
+        for (int c = 1; c <= 12; c++) if (!classSeen[c]) return null;
+        return books;
+    }
+    /** Cached remote catalog wins only when strictly newer than bundled,
+     *  so an app update shipping a newer list is never rolled back. */
+    public static boolean useCachedCatalog(int cachedVersion, int bundledVersion) {
+        return cachedVersion > bundledVersion;
+    }
+    /** Check for a newer book list at most every 6 hours (small file). */
+    public static boolean shouldCheckCatalog(long lastCheckMs, long nowMs) {
+        return lastCheckMs <= 0 || nowMs - lastCheckMs >= 6L * 3600 * 1000;
     }
 
     public static List<Book> filter(List<Book> all, int cls, String version) {
@@ -152,10 +347,9 @@ public final class Logic {
         return left <= 1 ? 0 : left - 2;
     }
 
-    /** Flow: 0=ask class, 1=ask version, 2=subjects. */
+    /** Flow: 0=ask class, 2=subjects. v1.0.2: no version step. */
     public static int flowStep(int savedClass, String savedVersion) {
         if (savedClass < 1 || savedClass > 12) return 0;
-        if (!"bn".equals(savedVersion) && !"en".equals(savedVersion)) return 1;
         return 2;
     }
 
@@ -345,7 +539,7 @@ public final class Logic {
     public static String coverAsset(Book b) {
         String tok = shareToken(b == null ? "" : b.url);
         if (!tok.isEmpty()) return "covers/" + tok + ".jpg";
-        return "covers/" + (b == null ? "none" : b.fileName().replace(".pdf", "")) + ".jpg";
+        return "covers/" + (b == null ? "none" : "url_" + Integer.toHexString(b.url.hashCode() & 0x7fffffff)) + ".jpg";
     }
     /** Share token from an egovcloud URL, or "" if none. */
     public static String shareToken(String url) {
@@ -393,6 +587,54 @@ public final class Logic {
         if (sec < 3600) return (sec / 60) + " mins";
         return String.format(java.util.Locale.US, "%.1f hrs", sec / 3600.0);
     }
+    // ---- v1.0.4 study tools (offline, pure logic) ----
+    public static String toBanglaDigits(String s){ if(s==null)return ""; StringBuilder b=new StringBuilder(); for(char c:s.toCharArray()) b.append(c>='0'&&c<='9'?(char)('\u09E6'+c-'0'):c); return b.toString(); }
+    public static String toEnglishDigits(String s){ if(s==null)return ""; StringBuilder b=new StringBuilder(); for(char c:s.toCharArray()) b.append(c>='\u09E6'&&c<='\u09EF'?(char)('0'+c-'\u09E6'):c); return b.toString(); }
+    public static double parseNumber(String s){ if(s==null) return Double.NaN; try{return Double.parseDouble(toEnglishDigits(s).replace(",","").trim());}catch(Exception e){return Double.NaN;} }
+    public static String formatNumber(double v){ if(Double.isNaN(v)||Double.isInfinite(v))return "—"; if(v==Math.rint(v)&&Math.abs(v)<1e15)return String.valueOf((long)v); String t=String.format(java.util.Locale.US,"%.6f",v); while(t.contains(".")&&t.endsWith("0"))t=t.substring(0,t.length()-1); if(t.endsWith("."))t=t.substring(0,t.length()-1); return t; }
+    /** Safe calculator: + - × ÷ * / % ^ parentheses, decimals, Bangla digits. NaN on error. */
+    public static double evalCalc(String expr){
+        if(expr==null||expr.trim().isEmpty()||expr.length()>200) return Double.NaN;
+        String e=toEnglishDigits(expr).replace("×","*").replace("÷","/").replace("−","-").replace(",","");
+        final int[] pos={0};
+        java.util.function.Supplier<Double> parseExpr=new java.util.function.Supplier<Double>(){
+            public Double get(){ double v=term(); while(true){ skip(); if(eat('+'))v+=term(); else if(eat('-'))v-=term(); else return v; } }
+            double term(){ double v=power(); while(true){ skip(); if(eat('*'))v*=power(); else if(eat('/')){double d=power(); if(d==0)return Double.NaN; v/=d;} else if(eat('%')){double d=power(); if(d==0)return Double.NaN; v%=d;} else return v; } }
+            double power(){ double v=atom(); skip(); if(eat('^')){double ex=power(); return Math.pow(v,ex);} return v; }
+            double atom(){ skip(); if(eat('+'))return atom(); if(eat('-'))return -atom(); if(eat('(')){double v=get(); skip(); if(!eat(')'))return Double.NaN; return v;}
+                int st=pos[0]; boolean dot=false,dig=false; while(pos[0]<e.length()){char c=e.charAt(pos[0]); if(c>='0'&&c<='9'){dig=true;pos[0]++;} else if(c=='.'&&!dot){dot=true;pos[0]++;} else break;}
+                if(!dig)return Double.NaN; try{return Double.parseDouble(e.substring(st,pos[0]));}catch(Exception ex){return Double.NaN;} }
+            void skip(){ while(pos[0]<e.length()&&e.charAt(pos[0])==' ')pos[0]++; }
+            boolean eat(char c){ skip(); if(pos[0]<e.length()&&e.charAt(pos[0])==c){pos[0]++;return true;} return false; }
+        };
+        double v=parseExpr.get(); while(pos[0]<e.length()&&e.charAt(pos[0])==' ')pos[0]++;
+        return pos[0]==e.length()&&!Double.isInfinite(v)?v:Double.NaN;
+    }
+    private static final String[] EN_ONES={"zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"};
+    private static final String[] EN_TENS={"","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"};
+    private static String enBelow1000(long n){ StringBuilder b=new StringBuilder(); if(n>=100){b.append(EN_ONES[(int)(n/100)]).append(" hundred"); n%=100; if(n>0)b.append(" ");} if(n>=20){b.append(EN_TENS[(int)(n/10)]); if(n%10>0)b.append("-").append(EN_ONES[(int)(n%10)]);} else if(n>0)b.append(EN_ONES[(int)n]); return b.toString(); }
+    public static String numberWordsEn(long n){ if(n<0)return "minus "+numberWordsEn(-n); if(n==0)return "zero"; String[] scales={"","thousand","million","billion","trillion"}; java.util.List<String> parts=new ArrayList<>(); int i=0; while(n>0&&i<scales.length){ long chunk=n%1000; if(chunk>0)parts.add(0,enBelow1000(chunk)+(scales[i].isEmpty()?"":" "+scales[i])); n/=1000;i++; } return String.join(" ",parts); }
+    private static final String[] BN_ONES={"শূন্য","এক","দুই","তিন","চার","পাঁচ","ছয়","সাত","আট","নয়","দশ","এগারো","বারো","তেরো","চৌদ্দ","পনেরো","ষোলো","সতেরো","আঠারো","উনিশ","বিশ","একুশ","বাইশ","তেইশ","চব্বিশ","পঁচিশ","ছাব্বিশ","সাতাশ","আটাশ","উনত্রিশ","ত্রিশ","একত্রিশ","বত্রিশ","তেত্রিশ","চৌত্রিশ","পঁয়ত্রিশ","ছত্রিশ","সাঁইত্রিশ","আটত্রিশ","উনচল্লিশ","চল্লিশ","একচল্লিশ","বিয়াল্লিশ","তেতাল্লিশ","চুয়াল্লিশ","পঁয়তাল্লিশ","ছেচল্লিশ","সাতচল্লিশ","আটচল্লিশ","উনপঞ্চাশ","পঞ্চাশ","একান্ন","বাহান্ন","তিপ্পান্ন","চুয়ান্ন","পঞ্চান্ন","ছাপ্পান্ন","সাতান্ন","আটান্ন","উনষাট","ষাট","একষট্টি","বাষট্টি","তেষট্টি","চৌষট্টি","পঁয়ষট্টি","ছেষট্টি","সাতষট্টি","আটষট্টি","উনসত্তর","সত্তর","একাত্তর","বাহাত্তর","তিয়াত্তর","চুয়াত্তর","পঁচাত্তর","ছিয়াত্তর","সাতাত্তর","আটাত্তর","উনআশি","আশি","একাশি","বিরাশি","তিরাশি","চুরাশি","পঁচাশি","ছিয়াশি","সাতাশি","আটাশি","উননব্বই","নব্বই","একানব্বই","বিরানব্বই","তিরানব্বই","চুরানব্বই","পঁচানব্বই","ছিয়ানব্বই","সাতানব্বই","আটানব্বই","নিরানব্বই"};
+    private static String bnBelow1000(long n){ StringBuilder b=new StringBuilder(); if(n>=100){b.append(BN_ONES[(int)(n/100)]).append(" শত"); n%=100; if(n>0)b.append(" ");} if(n>0)b.append(BN_ONES[(int)n]); return b.toString(); }
+    /** Bangla words, lakh/crore system. */
+    public static String numberWordsBn(long n){ if(n<0)return "ঋণাত্মক "+numberWordsBn(-n); if(n==0)return BN_ONES[0]; java.util.List<String> parts=new ArrayList<>(); long crore=n/10000000; n%=10000000; long lakh=n/100000; n%=100000; long hajar=n/1000; n%=1000; if(crore>0)parts.add(numberWordsBn(crore)+" কোটি"); if(lakh>0)parts.add(BN_ONES[(int)lakh]+" লক্ষ"); if(hajar>0)parts.add(BN_ONES[(int)hajar]+" হাজার"); if(n>0)parts.add(bnBelow1000(n)); return String.join(" ",parts); }
+    public static double percentOf(double pct,double of){ return pct*of/100.0; }
+    public static double whatPercent(double part,double total){ return total==0?Double.NaN:part*100.0/total; }
+    public static double percentChange(double from,double to){ return from==0?Double.NaN:(to-from)*100.0/from; }
+    /** Unit factors to base. Categories: length(m) weight(kg) area(sqm) volume(litre). Temp handled separately. */
+    public static double unitFactor(String cat,String unit){
+        java.util.Map<String,Double> m=new java.util.HashMap<>();
+        if("length".equals(cat)){m.put("km",1000.0);m.put("m",1.0);m.put("cm",0.01);m.put("mm",0.001);m.put("mile",1609.344);m.put("yard",0.9144);m.put("foot",0.3048);m.put("inch",0.0254);}
+        else if("weight".equals(cat)){m.put("tonne",1000.0);m.put("kg",1.0);m.put("g",0.001);m.put("mg",0.000001);m.put("pound",0.45359237);m.put("ounce",0.028349523125);m.put("mound",37.3242);m.put("seer",0.933105);}
+        else if("area".equals(cat)){m.put("sqkm",1000000.0);m.put("hectare",10000.0);m.put("acre",4046.8564224);m.put("bigha",1337.803776);m.put("katha",66.8901888);m.put("decimal",40.468564224);m.put("sqm",1.0);m.put("sqft",0.09290304);}
+        else if("volume".equals(cat)){m.put("litre",1.0);m.put("ml",0.001);m.put("cubicm",1000.0);m.put("gallon",3.785411784);}
+        Double f=m.get(unit); return f==null?Double.NaN:f;
+    }
+    public static double convertUnit(String cat,double v,String from,String to){
+        if("temp".equals(cat)){ double c="F".equals(from)?(v-32)*5/9:"K".equals(from)?v-273.15:v; return "F".equals(to)?c*9/5+32:"K".equals(to)?c+273.15:c; }
+        double a=unitFactor(cat,from),b=unitFactor(cat,to); if(Double.isNaN(a)||Double.isNaN(b)||b==0)return Double.NaN; return v*a/b;
+    }
+
     // ---- v1.5: continuous reader, voice notes, update check ----
     /** Page whose centre is nearest the viewport centre in continuous mode. */
     public static int continuousPage(float scroll, float viewH, float pageH, float gap, int count) {

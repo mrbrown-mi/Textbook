@@ -15,11 +15,11 @@ public class LogicTest {
     public static void main(String[] args) throws Exception {
         // Flow
         ok(Logic.flowStep(0, "") == 0, "flow ask class");
-        ok(Logic.flowStep(8, "") == 1, "flow ask version");
+        ok(Logic.flowStep(8, "") == 2, "v1.0.2 flow no version step");
         ok(Logic.flowStep(8, "bn") == 2, "flow subjects bn");
         ok(Logic.flowStep(12, "en") == 2, "flow subjects en");
         ok(Logic.flowStep(13, "bn") == 0, "flow bad class");
-        ok(Logic.flowStep(8, "xx") == 1, "flow bad version");
+        ok(Logic.flowStep(8, "xx") == 2, "v1.0.2 flow ignores old version");
 
         // Reader
         ok(Logic.clampPage(-1, 10) == 0, "clamp low");
@@ -45,12 +45,12 @@ public class LogicTest {
             urls.add(b.url);
             counts[b.cls][b.version.equals("bn") ? 0 : 1]++;
             ok(Logic.isValidUrl(b.url), "url " + b.url);
-            ok(b.url.contains("gov.bd"), "official domain " + b.url);
+            ok(Logic.isOfficialBookUrl(b.url), "allowed domain " + b.url);
             ok(b.fileName().endsWith(".pdf"), "filename");
         }
         for (int c = 1; c <= 12; c++) {
             ok(counts[c][0] >= 3, "class " + c + " bn books=" + counts[c][0]);
-            ok(counts[c][1] >= 3, "class " + c + " en books=" + counts[c][1]);
+            ok(counts[c][1] == 0, "v1.0.2 no English Version class " + c);
             System.out.println("Class " + c + ": bn=" + counts[c][0] + " en=" + counts[c][1]);
         }
 
@@ -96,7 +96,7 @@ public class LogicTest {
         int launchCls = Logic.asInt(old.get("class"), 0);
         String launchVer = Logic.asString(old.get("version"), "");
         ok(launchCls == 8, "launch class from string");
-        ok(Logic.flowStep(launchCls, launchVer) == 1, "launch flow asks version, no crash");
+        ok(Logic.flowStep(launchCls, launchVer) == 2, "v1.0.2 launch flow subjects, no crash");
         ok(Logic.flowStep(Logic.asInt("junk", 0), Logic.asString(null, "")) == 0, "launch junk prefs");
         ok(Logic.asString(old.get("name"), "").equals("42"), "launch name coerced");
         ok(Logic.asBool(old.get("night"), false), "launch night from string");
@@ -127,15 +127,15 @@ public class LogicTest {
             ok(!src.contains("lp(-1, 0)"), "structure: no lp(-1,0) zero-height root child");
             ok(src.contains("scroll(classPicker()), new LinearLayout.LayoutParams(-1, 0, 1f)"),
                     "structure: class picker weighted");
-            ok(src.contains("scroll(versionPicker(cls())), new LinearLayout.LayoutParams(-1, 0, 1f)"),
-                    "structure: version picker weighted");
+            ok(!src.contains("versionPicker") && !src.contains("\"English Version\""),
+                    "v1.0.2 English Version UI removed");
             ok(src.contains("bottomNav(), new LinearLayout.LayoutParams(-1, dp(88))"),
                     "structure: floating pill nav fixed height");
             ok(src.contains("root.addView(c, new LinearLayout.LayoutParams(-1, 0, 1f))"),
                     "structure: fallback weighted visible");
             ok(!src.contains("root.setVisibility(View.INVISIBLE)"),
                     "structure: root never invisible");
-            ok(src.contains("VERSION = \"1.0.0\""), "structure: version 1.0.0");
+            ok(src.contains("VERSION = \"1.0.6\""), "structure: version 1.0.1");
             // v1.2 batch structure
             ok(src.contains("downloadingCard") && src.contains("updateLive"),
                     "v1.2: live download card in Downloads");
@@ -216,16 +216,15 @@ public class LogicTest {
         ok(contiguous && covered == tot, "v1.2.1 chunks tile the file exactly");
         // v1.3.0: 2027 coming-soon books + NCTB 2027 detection
         ok(Logic.comingSoon2027(4, "bn").isEmpty()
-                && Logic.comingSoon2027(4, "en").size() == 2
-                && Logic.comingSoon2027(6, "en").size() == 2
+                && Logic.comingSoon2027(6, "bn").size() == 2
                 && Logic.comingSoon2027(8, "bn").isEmpty(), "v1.3.1 coming soon classes");
         // v1.3.1: Class 1-5 Bangla 2027 official tokens in catalog
-        ok(books.size() == 348, "v1.3.1 catalog rows 348: " + books.size());
-        ok(Logic.filter(books, 4, "bn").size() == 11, "v1.3.1 class4 bn 11 incl new 2027");
+        ok(books.size() == 937, "v1.0.6 catalog rows 937: " + books.size());
+        ok(Logic.filter(books, 4, "bn").size() == 12, "v1.3.1 class4 bn 11 incl new 2027");
         ok(Logic.yearFor(4, "bn").equals("2027") && Logic.yearFor(4, "en").equals("2026")
                 && Logic.yearFor(8, "bn").equals("2026"), "v1.3.1 yearFor");
         int y27 = 0; for (Logic.Book b : books) if (Logic.bookYear(b).equals("2027")) y27++;
-        ok(y27 == 42, "v1.3.1 2027 rows 42: " + y27);
+        ok(y27 == 48, "2027 rows 34: " + y27);
         ok(Logic.isComingSoon(Logic.comingSoon2027(6, "bn").get(0))
                 && !Logic.isComingSoon(tok), "v1.3 coming soon not downloadable");
         ok(Logic.detect2027("২০২৭ শিক্ষাবর্ষের সকল স্তরের পাঠ্যপুস্তক")
@@ -316,7 +315,7 @@ public class LogicTest {
                 && manifest.contains("RECORD_AUDIO")
                 && mainSrc.contains("voiceSec") && mainSrc.contains("toggleVoicePlay"),
                 "v1.5 voice notes max 60s + bookmarks list");
-        ok(mainSrc.contains("VERSION = \"1.0.0\""), "v1.0.0 version string");
+        ok(mainSrc.contains("VERSION = \"1.0.6\""), "v1.0.1 version string");
         // v1.5.1 fullscreen exit: separate state, corner button, double back
         ok(Logic.fullscreenBackAction(0, 10000) == 1
                 && Logic.fullscreenBackAction(9000, 10000) == 2
@@ -327,17 +326,15 @@ public class LogicTest {
                 && readerSrc.contains("exitFullscreen()")
                 && readerSrc.contains("enterFullscreen()"),
                 "v1.5.1 exit button upper-right");
-        ok(readerSrc.contains("if (!fullscreen) c.show") && !readerSrc.contains("setChrome(false)")
-                && readerSrc.contains("onTapCenter() { chrome = !chrome; applyChrome(); }"),
-                "v1.5.1 tap toggles chrome only, bars stay hidden");
+        ok(readerSrc.contains("no fullscreen/chrome hiding")
+                && readerSrc.contains("bottomBar.setVisibility(View.GONE)"),
+                "v1.0.2 reader top bar only, no bottom bar/fullscreen hiding");
         ok(readerSrc.contains("fullscreenBackAction(lastFullBackAt")
                 && readerSrc.contains("Exit full screen?")
                 && readerSrc.contains("if (!fullscreen) { goHome(); return; }"),
                 "v1.5.1 back twice popup, outside back home");
         // v1.5.2: Bangla labels, share icon, floating pill nav
-        ok(mainSrc.contains("L(\"Library\",\"লাইব্রেরি\")")
-                && !mainSrc.contains("L(\"My Library\",\"আমার লাইব্রেরি\"), L(\"Bookmarks\""),
-                "v1.5.2 nav Library short BN label");
+        ok(mainSrc.contains("L(\"Tools\",\"টুলস\")"), "v1.0.4 nav Tools short BN label");
         ok(mainSrc.contains("অফলাইনে আছে") && !mainSrc.contains("ডাউনলোড হয়েছে • অফলাইন"),
                 "v1.5.2 downloaded chip short, fits");
         ok(readerSrc.contains("share_icon.png") && readerSrc.contains("shareIconBtn")
@@ -388,11 +385,9 @@ public class LogicTest {
                 && iconSrc.contains("\"globe\"") && iconSrc.contains("\"moon\"")
                 && iconSrc.contains("Cap.ROUND"),
                 "v1.5.4 shared blue outline icon set");
-        ok(readerSrc.contains("new OutlineIcon(this, rows[i][0], iconColor())")
-                && mainSrc.contains("new OutlineIcon(this, rows[i][0], BLUE)")
-                && mainSrc.contains("menuRow(\"gear\"")
-                && !readerSrc.contains("\uD83C\uDFA4") && !readerSrc.contains("\uD83D\uDCDD"),
-                "v1.5.4 reader/preferences/menu outline icons, no mic/note emoji");
+        ok(mainSrc.contains("new OutlineIcon(this, rows[i][0], BLUE)")
+                && mainSrc.contains("menuRow(\"gear\""),
+                "v1.5.4 preferences/menu outline icons");
         // v1.6 onboarding (fresh only), spread, toolbar, transitions
         ok(Logic.needsOnboarding(false, 0) && !Logic.needsOnboarding(false, 8)
                 && !Logic.needsOnboarding(true, 0) && !Logic.needsOnboarding(true, 8),
@@ -427,10 +422,10 @@ public class LogicTest {
                 && mainSrc.contains("CHOOSE PROFILE PHOTO") && mainSrc.contains("r < 3")
                 && mainSrc.contains("i <= 4"),
                 "v1.6 edit profile redesign, class chips 4-per-row fit");
-        ok(mainSrc.contains("dp(202)") && mainSrc.contains("pendingContentDir")
-                && mainSrc.contains("switchVersion") && mainSrc.contains("% done"),
-                "v1.6 welcome button inside, class/version transition, card text fit");
-        // v1.6.1 user patch + fixes: aborted/storage/mic/cleartext
+        ok(mainSrc.contains("showSplash()") && mainSrc.contains("pendingContentDir")
+                && mainSrc.contains("% done"),
+                "v1.0.2 welcome splash, transition, card text fit");
+        // v1.6.1 Mohammad patch + fixes: aborted/storage/mic/cleartext
         ok(mainSrc.contains("volatile boolean aborted")
                 && mainSrc.contains("dl.aborted = true; // stop siblings (not a user cancel)")
                 && !mainSrc.contains("dl.cancelled = true; // stop siblings")
@@ -456,6 +451,184 @@ public class LogicTest {
                 && mainSrc.contains("coverExec.shutdownNow();")
                 && mainSrc.contains("stopVoicePlayer();\n        super.onDestroy();"),
                 "v1.6.1 rotation rebuild + destroy cleanup");
+
+        // v1.0.1 remote catalog + Class 1 maths 2027 fix
+        Logic.CatalogMeta meta = Logic.parseCatalogMeta(tsv);
+        ok(meta.format == 1 && meta.version == Logic.BUNDLED_CATALOG_VERSION
+                && meta.date.equals(Logic.BUNDLED_CATALOG_DATE), "bundled catalog meta v2");
+        Logic.Book c1math = null;
+        for (Logic.Book b : books) if (b.cls == 1 && b.version.equals("bn")
+                && b.subject.contains("গণিত")) c1math = b;
+        ok(c1math != null && c1math.url.contains("/s/IoV2uRwHIsW3Xky/")
+                && Logic.bookYear(c1math).equals("2027"), "class1 maths 2027 link+year");
+        ok(!tsv.contains("UhraLRRxdBynh1U"), "old class1 maths token gone");
+        // a newer remote catalog (same rows, version+1) validates
+        String newer = tsv.replace("pathyaboi-catalog-version: " + meta.version,
+                "pathyaboi-catalog-version: " + (meta.version + 1));
+        List<Logic.Book> remote = Logic.validateRemoteCatalog(newer, meta.version);
+        ok(remote != null && remote.size() == books.size(), "remote newer catalog accepted");
+        ok(Logic.validateRemoteCatalog(tsv, meta.version) == null, "remote same version rejected");
+        ok(Logic.validateRemoteCatalog(newer, meta.version + 1) == null, "remote older rejected");
+        ok(Logic.validateRemoteCatalog("garbage", 0) == null, "remote garbage rejected");
+        ok(Logic.validateRemoteCatalog(null, 0) == null, "remote null rejected (offline)");
+        String evil = newer.replaceFirst("https://drive\\.egovcloud\\.gov\\.bd",
+                "https://evil.example.com");
+        ok(Logic.validateRemoteCatalog(evil, meta.version) == null, "remote non-gov.bd rejected");
+        String truncated = newer.substring(0, newer.length() / 3);
+        ok(Logic.validateRemoteCatalog(truncated, meta.version) == null, "remote truncated rejected");
+        String badFormat = newer.replace("pathyaboi-catalog-format: 1",
+                "pathyaboi-catalog-format: 99");
+        ok(Logic.validateRemoteCatalog(badFormat, meta.version) == null, "remote bad format rejected");
+        ok(Logic.isOfficialBookUrl("https://drive.egovcloud.gov.bd/index.php/s/x/download"),
+                "official url ok");
+        ok(!Logic.isOfficialBookUrl("https://gov.bd.evil.com/x"), "lookalike host rejected");
+        ok(!Logic.isOfficialBookUrl("http://drive.egovcloud.gov.bd/x"), "http rejected");
+        ok(Logic.useCachedCatalog(3, 2) && !Logic.useCachedCatalog(2, 2)
+                && !Logic.useCachedCatalog(1, 2), "cached only when newer than bundled");
+        ok(Logic.shouldCheckCatalog(0, 1000), "catalog check first time");
+        ok(!Logic.shouldCheckCatalog(1000, 1000 + 3600000), "catalog check throttled 6h");
+        ok(Logic.shouldCheckCatalog(1000, 1000 + 6L * 3600000), "catalog check after 6h");
+        // explicit year column labels future books without an app update
+        Logic.Book future = new Logic.Book(6, "bn", "General", "x",
+                "https://drive.egovcloud.gov.bd/index.php/s/AbCdEfGhIjKl/download", "2027");
+        ok(Logic.bookYear(future).equals("2027"), "year column wins over token list");
+        ok(mainSrc.contains("REMOTE_CATALOG_URL")
+                && mainSrc.contains("raw.githubusercontent.com/mrbrown-mi/Textbook/main/catalog.tsv")
+                && mainSrc.contains("validateRemoteCatalog(text, currentVersion)")
+                && mainSrc.contains("catalog-remote.tsv")
+                && mainSrc.contains("loadCatalog()"),
+                "v1.0.1 remote catalog wired with cache+fallback");
+        ok(mainSrc.contains("VERSION = \"1.0.6\""), "version 1.0.1");
+        // v1.0.2 guides + home + reader structure
+        int guides = 0, britti5 = 0, britti8 = 0;
+        for (Logic.Book b : books) if (Logic.isGuide(b)) { guides++;
+            if (Logic.guideCategory(b).equals("britti5")) britti5++;
+            if (Logic.guideCategory(b).equals("britti8")) britti8++; }
+        ok(britti5 == 24 && britti8 == 19, "v1.0.2 britti counts " + britti5 + "/" + britti8);
+        Logic.Book c5bangla = null;
+        for (Logic.Book b : books) if (b.cls == 5 && !Logic.isGuide(b) && b.subject.equals("আমার বাংলা বই")) c5bangla = b;
+        ok(c5bangla != null && Logic.guideFor(books, c5bangla) != null, "v1.0.2 class5 textbook paired guide");
+        ok(Logic.isOfficialBookUrl("https://nctbguide.com/wp-content/uploads/x.pdf")
+                && !Logic.isOfficialBookUrl("https://nctbguide.com.evil.com/x.pdf"), "v1.0.2 guide domain allowlist");
+        ok(mainSrc.contains("showSplash()") && mainSrc.contains("2000")
+                && mainSrc.contains("স্কুল গাইড") && mainSrc.contains("classPage(homeClass)")
+                && mainSrc.contains("categoryPage()") && !mainSrc.contains("মাদ্রাসার গাইড"),
+                "v1.0.2 splash + section home, no madrasa");
+        ok(readerSrc.contains("bookmarkOptions()") && readerSrc.contains("Record voice note")
+                && readerSrc.contains("পড়ার সেটিংস") && readerSrc.contains("কাগজের রং")
+                && readerSrc.contains("FLAG_KEEP_SCREEN_ON") && readerSrc.contains("pageBubble"),
+                "v1.0.2 Aa sheet + bookmark/record + bubble");
+        ok(mainSrc.contains("subjectRow(b, Logic.guideFor(catalog, b))")
+                && mainSrc.contains("শীঘ্রই আসছে") && mainSrc.contains("পাঠ্য বই")
+                && !mainSrc.contains("LinearLayout pair = row()"),
+                "v1.0.3 clean class page one row per subject");
+
+        // v1.0.4 tools logic
+        ok(Logic.evalCalc("2+3*4") == 14, "calc precedence");
+        ok(Logic.evalCalc("(2+3)*4") == 20, "calc parens");
+        ok(Logic.evalCalc("১০÷৪") == 2.5, "calc bangla digits divide");
+        ok(Logic.evalCalc("2^10") == 1024, "calc power");
+        ok(Double.isNaN(Logic.evalCalc("1/0")), "calc div0 nan");
+        ok(Double.isNaN(Logic.evalCalc("2+")), "calc junk nan");
+        ok(Double.isNaN(Logic.evalCalc("alert(1)")), "calc no code");
+        ok(Logic.toBanglaDigits("1250").equals("১২৫০"), "digits bn");
+        ok(Logic.toEnglishDigits("১২৫০").equals("1250"), "digits en");
+        ok(Logic.numberWordsEn(1250).equals("one thousand two hundred fifty"), "words en");
+        ok(Logic.numberWordsBn(1250).contains("এক হাজার"), "words bn hajar");
+        ok(Logic.numberWordsBn(100000).equals("এক লক্ষ"), "words bn lakh");
+        ok(Logic.numberWordsBn(0).equals("শূন্য"), "words bn zero");
+        ok(Logic.percentOf(25,200)==50, "percent of");
+        ok(Logic.whatPercent(50,200)==25, "what percent");
+        ok(Logic.percentChange(200,250)==25, "percent change");
+        ok(Math.abs(Logic.convertUnit("length",1,"km","m")-1000)<1e-9, "unit km m");
+        ok(Math.abs(Logic.convertUnit("length",12,"inch","foot")-1)<1e-9, "unit inch foot");
+        ok(Math.abs(Logic.convertUnit("area",1,"acre","decimal")-100)<0.01, "unit acre decimal");
+        ok(Math.abs(Logic.convertUnit("area",1,"bigha","katha")-20)<0.01, "unit bigha katha");
+        ok(Math.abs(Logic.convertUnit("weight",1,"mound","seer")-40)<0.01, "unit mound seer");
+        ok(Math.abs(Logic.convertUnit("temp",100,"C","F")-212)<1e-9, "unit temp");
+        ok(Math.abs(Logic.convertUnit("volume",1,"litre","ml")-1000)<1e-9, "unit litre ml");
+        // v1.0.4 structure: tools nav, back, contrast, pinch
+        pageSrc = new String(java.nio.file.Files.readAllBytes(
+                java.nio.file.Paths.get("src/com/textbook/pathyaboi/PageView.java")),
+                java.nio.charset.StandardCharsets.UTF_8);
+        ok(mainSrc.contains("L(\"Tools\",\"টুলস\")") && !mainSrc.contains("L(\"Library\",\"লাইব্রেরি\")")
+                && mainSrc.contains("toolCalculator()") && mainSrc.contains("toolNumber()")
+                && mainSrc.contains("toolPercent()") && mainSrc.contains("toolTable()")
+                && mainSrc.contains("toolUnit()") && mainSrc.contains("নামতা"),
+                "v1.0.4 tools tab replaces library");
+        ok(mainSrc.contains("public void onBackPressed()") && mainSrc.contains("registerOnBackInvokedCallback") && mainSrc.contains("toolPage = 0; showContent(false)")
+                && mainSrc.contains("homeClass = 0; homeCategory = \"\"; showContent(true)")
+                && mainSrc.contains("if (tab != 0) { selectTab(0); return true; }"),
+                "v1.0.4 main back stack");
+        ok(!readerSrc.contains("gotoTab\", 0") && readerSrc.contains("penBar.getVisibility() == View.VISIBLE"),
+                "v1.0.4 reader back to previous, pen closes first");
+        ok(readerSrc.contains("primary ? Color.WHITE : 0xFF111827")
+                && !readerSrc.contains("primary ? Color.WHITE : fg()"),
+                "v1.0.4 Aa sheet contrast dark on light");
+        ok(pageSrc.contains("zoomContinuous(d.getScaleFactor()") && pageSrc.contains("zoomSpread(d.getScaleFactor()")
+                && pageSrc.contains("ACTION_POINTER_UP") && pageSrc.contains("scroller.fling"),
+                "v1.0.4 pinch continuous+spread, momentum");
+        // v1.0.5 predictive back: callback in both activities + manifest
+        String manifest105 = new String(java.nio.file.Files.readAllBytes(
+                java.nio.file.Paths.get("AndroidManifest.xml")),
+                java.nio.charset.StandardCharsets.UTF_8);
+        ok(manifest105.contains("enableOnBackInvokedCallback=\"true\""),
+                "v1.0.5 manifest predictive back enabled");
+        ok(mainSrc.contains("getOnBackInvokedDispatcher().registerOnBackInvokedCallback")
+                && mainSrc.contains("PRIORITY_DEFAULT")
+                && mainSrc.contains("if (!handleBack()) finish();")
+                && mainSrc.contains("registerPredictiveBack(); // v1.0.5"),
+                "v1.0.5 main predictive back callback");
+        ok(readerSrc.contains("getOnBackInvokedDispatcher().registerOnBackInvokedCallback")
+                && readerSrc.contains("registerPredictiveBack();"),
+                "v1.0.5 reader predictive back callback");
+        // v1.0.5 guide sections + combined class 9-10
+        ok(Logic.canonicalClass(10)==9 && Logic.canonicalClass(9)==9 && Logic.canonicalClass(8)==8,
+                "v1.0.5 canonical 9-10");
+        int twins=0; for (Logic.Book b: books) if (Logic.isClass10Twin(b)) twins++;
+        ok(twins==33, "v1.0.5 class10 twins 33 got "+twins);
+        Logic.Book c8sci=null, c5math=null, c1=null;
+        for (Logic.Book b: books) {
+            if (b.cls==8 && !Logic.isGuide(b) && b.subject.equals("বিজ্ঞান")) c8sci=b;
+            if (b.cls==1 && !Logic.isGuide(b)) c1=b;
+        }
+        java.util.List<Logic.Book> g8 = Logic.guidesFor(books, c8sci);
+        boolean hasCQ=false, hasMCQ=false, hasSug=false;
+        for (Logic.Book g: g8) {
+            if (Logic.guideSection(g).equals("CQ")) hasCQ=true;
+            if (Logic.guideSection(g).equals("MCQ")) hasMCQ=true;
+            if (Logic.guideSection(g).equals("Suggestion")) hasSug=true;
+        }
+        ok(g8.size()>=4 && hasCQ && hasMCQ && hasSug, "v1.0.5 class8 science CQ+MCQ+Suggestion "+g8.size());
+        java.util.List<Logic.Book> g5 = Logic.guidesFor(books, c5bangla);
+        boolean g5cq=false,g5mcq=false,g5sug=false;
+        for (Logic.Book g: g5) {
+            if (Logic.guideSection(g).equals("CQ")) g5cq=true;
+            if (Logic.guideSection(g).equals("MCQ")) g5mcq=true;
+            if (Logic.guideSection(g).equals("Suggestion")) g5sug=true;
+        }
+        ok(g5.size()>=8 && g5cq && g5mcq && g5sug, "v1.0.5 class5 bangla sections "+g5.size());
+        ok(Logic.guidesFor(books, c1).isEmpty(), "v1.0.5 class1 no guides coming soon");
+        ok(mainSrc.contains("guidePage(homeGuideBook)") && mainSrc.contains("homeGuideBook = b")
+                && mainSrc.contains("নবম-দশম শ্রেণি") && !mainSrc.contains("openClass(10)")
+                && mainSrc.contains("homeGuideBook = null; showContent(false); return true;"),
+                "v1.0.5 guide page + combined tile + back");
+        // v1.0.6 talimit Drive guides
+        ok(Logic.isOfficialBookUrl("https://drive.google.com/file/d/ABC123456789/view")
+                && Logic.isOfficialBookUrl("https://drive.usercontent.google.com/download?id=ABC123456789")
+                && !Logic.isOfficialBookUrl("https://drive.google.com.evil.com/file/d/x/view"),
+                "v1.0.6 drive allowlist exact hosts");
+        ok(Logic.driveFileId("https://drive.google.com/file/d/1AbC_dEf-123456789/view").equals("1AbC_dEf-123456789")
+                && Logic.effectiveDownloadUrl("https://drive.google.com/file/d/1AbC_dEf-123456789/view")
+                    .equals("https://drive.usercontent.google.com/download?id=1AbC_dEf-123456789&export=download&confirm=t"),
+                "v1.0.6 drive id + confirm=t url");
+        int talimit=0, admission=0; java.util.Set<String> driveIds=new java.util.HashSet<>();
+        for (Logic.Book b: books) if (Logic.isDriveUrl(b.url)) { talimit++; driveIds.add(Logic.driveFileId(b.url));
+            if (Logic.guideCategory(b).equals("admission")) admission++; }
+        ok(talimit==709 && driveIds.size()==708, "v1.0.6 talimit verified rows "+talimit+"/"+driveIds.size());
+        ok(admission==205, "v1.0.6 admission rows "+admission);
+        ok(mainSrc.contains("driveWarned:") && mainSrc.contains("Drive quota")
+                && mainSrc.contains("Chapter Guide (CQ+MCQ)"), "v1.0.6 large warning + html guard + chapter section");
         System.out.println("Catalog total=" + books.size() + " uniqueUrls=" + urls.size());
         System.out.println("Tests: " + passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);

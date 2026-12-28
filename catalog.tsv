@@ -1,0 +1,944 @@
+# পাঠ্য বই • Textbook book catalog — NCTB gov.bd textbooks + nctbguide.com + talimit.net guides (Drive).
+# Edit this file on GitHub to fix book links; the app picks up a newer
+# catalog-version automatically, no app update needed.
+# pathyaboi-catalog-format: 1
+# pathyaboi-catalog-version: 4
+# pathyaboi-catalog-date: 2026-12-28
+# columns: class, version(bn), group, subject, url, year, section, guideKey
+1	bn	General	আমার বাংলা বই	https://drive.egovcloud.gov.bd/index.php/s/p0B26toBhry5qoV/download	2027
+1	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/6ujIm4nXNxnCy4C/download	2027
+1	bn	General	প্রাথমিক গণিত	https://drive.egovcloud.gov.bd/index.php/s/IoV2uRwHIsW3Xky/download	2027
+2	bn	General	আমার বাংলা বই	https://drive.egovcloud.gov.bd/index.php/s/sU50m3DezBzvDG3/download	2027
+2	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/3kSl35Sf3de2lBz/download	2027
+2	bn	General	প্রাথমিক গণিত	https://drive.egovcloud.gov.bd/index.php/s/NsvYCgwZe00kSFI/download	2027
+3	bn	General	আমার বাংলা বই	https://drive.egovcloud.gov.bd/index.php/s/KTHfhsmONFfg0qa/download	2027
+3	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/z6wuc4MY2ZtXOQK/download	2027
+3	bn	General	প্রাথমিক গণিত	https://drive.egovcloud.gov.bd/index.php/s/hZESsJa2E31uSld/download	2027
+3	bn	General	প্রাথমিক বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/ISyM8TLkvlnLbwE/download	2027
+3	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/PWWhrEX4OFvRysl/download	2027
+3	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/XaCea7jS2XgvUK0/download	2027
+3	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/diLZNqQ3tXHyS4o/download	2027
+3	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/MCGYiUxrIx1a6S2/download	2027
+3	bn	Religion	খ্রিষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/6gXex7W4RmtnBdf/download	2027
+4	bn	General	আমার বাংলা বই	https://drive.egovcloud.gov.bd/index.php/s/fqo2S6csgGWsYKp/download	2027
+4	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/9xsDpDN0RIFaBYU/download	2027
+4	bn	General	প্রাথমিক গণিত	https://drive.egovcloud.gov.bd/index.php/s/oW1941uaQemlRqd/download	2027
+4	bn	General	প্রাথমিক বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/GXNreEhTX04G7eu/download	2027
+4	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/SZ0gxEV66uujVod/download	2027
+4	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/uqPxMysWNgsy5vv/download	2027
+4	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/yH48laFC7UcA40B/download	2027
+4	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/054LZTgWIbqhxYP/download	2027
+4	bn	Religion	খ্রিষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/hD5YmIPykGYAO04/download	2027
+5	bn	General	আমার বাংলা বই	https://drive.egovcloud.gov.bd/index.php/s/uqBs8YWrK62KKiM/download	2027
+5	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/rOVIdpFOa2DA8AT/download	2026
+5	bn	General	প্রাথমিক গণিত	https://drive.egovcloud.gov.bd/index.php/s/w1LaMCER0crl7V6/download	2027
+5	bn	General	প্রাথমিক বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/4HJY5bYE9hi10ks/download	2027
+5	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/WHLZqDgcBSmFWK0/download	2027
+5	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/hk19tsMKeSaj0wh/download	2027
+5	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/sbUhK3dw6ZPM6KE/download	2027
+5	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/NvwjL2qwVto6PFX/download	2027
+5	bn	Religion	খ্রিষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/gxkn43A5AFez21Z/download	2027
+6	bn	General	চারুপাঠ	https://drive.egovcloud.gov.bd/index.php/s/WZ2FQlnIXv7NfZW/download	2026
+6	bn	General	আনন্দপাঠ	https://drive.egovcloud.gov.bd/index.php/s/Jm5nOcbFhMspLrB/download	2026
+6	bn	General	বাংলা ব্যাকরণ ও নির্মিতি	https://drive.egovcloud.gov.bd/index.php/s/72udd7yiI8ZE32J/download	2026
+6	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/00PDZJDuOCv9ttL/download	2026
+6	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/oqujd6cAV44N5xM/download	2026
+6	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/8DLCm943XS8vu3L/download	2026
+6	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/u4g6PEmgrVjWqys/download	2026
+6	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/lCmgQketjBzgGWD/download	2026
+6	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/5JjvBBFtHh0inIe/download	2026
+6	bn	General	শারীরিক শিক্ষা ও স্বাস্থ্য	https://drive.egovcloud.gov.bd/index.php/s/23sSWMnOKJFgbn1/download	2026
+6	bn	General	কর্ম ও জীবনমুখী শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/jAIC3mgk2JrzDn1/download	2026
+6	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/J8CA97UXlVzuHtj/download	2026
+6	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/THoU8CHhhNUz7Jr/download	2026
+6	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/TaxrDKRaoajaBt2/download	2026
+6	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/NOp6JPqoDa0OJss/download	2026
+6	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/O7yKFhapgVf80C2/download	2026
+6	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/XUn6vo03Kf4n2hR/download	2026
+6	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/QPPSUTBkTNZbRkU/download	2026
+6	bn	General	সচিত্র আরবি পাঠ	https://drive.egovcloud.gov.bd/index.php/s/RpYB68BI9Vz8D24/download	2026
+6	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/3cnILGxDh25rewK/download	2026
+6	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/UuTGj68tQ3XULvD/download	2026
+6	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/xmfxFlpYISgdzXC/download	2026
+7	bn	General	সপ্তবর্ণা	https://drive.egovcloud.gov.bd/index.php/s/6OfwhgP4Vhr6sox/download	2026
+7	bn	General	আনন্দপাঠ	https://drive.egovcloud.gov.bd/index.php/s/VivwIJDEF5Ya80t/download	2026
+7	bn	General	বাংলা ব্যাকরণ ও নির্মিতি	https://drive.egovcloud.gov.bd/index.php/s/zP5FdWFMzzgLb7A/download	2026
+7	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/gL2i3wNhvieyZbQ/download	2026
+7	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/li2wmtWuUyc0qRP/download	2026
+7	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/oMoHb1etKy5MuwX/download	2026
+7	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/1d7G3kmriLA53JV/download	2026
+7	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/AsEhiVkv4WoDdZO/download	2026
+7	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/wwDdbxHoVkBRpPA/download	2026
+7	bn	General	শারীরিক শিক্ষা ও স্বাস্থ্য	https://drive.egovcloud.gov.bd/index.php/s/MO4fQogVipZulcH/download	2026
+7	bn	General	কর্ম ও জীবনমুখী শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/FHPs9uqDhcvbh9I/download	2026
+7	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/qPNzZeHVVv5eYIE/download	2026
+7	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/rCEaBHcm7mx2gUA/download	2026
+7	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/g6yDII9IsdEMS1U/download	2026
+7	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/5u3mqVAhhFSF9JC/download	2026
+7	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/eVZ684ZmyNBGcaQ/download	2026
+7	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/gzLkPFL6OiqlIsl/download	2026
+7	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/tWxn0zZXtdc9vDc/download	2026
+7	bn	General	সহজ আরবি পাঠ	https://drive.egovcloud.gov.bd/index.php/s/4FMDRZQyGEPcpI7/download	2026
+7	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/xRgmGxWxI2VLw2F/download	2026
+7	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/HjIjv0lM02ZfHv7/download	2026
+7	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/W2EBd373JnnaWur/download	2026
+8	bn	General	সাহিত্য-কণিকা	https://drive.egovcloud.gov.bd/index.php/s/YBnK8nxVuF8YHaD/download	2026
+8	bn	General	আনন্দপাঠ	https://drive.egovcloud.gov.bd/index.php/s/lsz7WPFLAZv7gmo/download	2026
+8	bn	General	বাংলা ব্যাকরণ ও নির্মিতি	https://drive.egovcloud.gov.bd/index.php/s/c0BButuHGZRxugA/download	2026
+8	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/gnSVZ8LoHftPSdo/download	2026
+8	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/D8FEJJlaJYtzSr8/download	2026
+8	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/h4caIbfzbyxWmNc/download	2026
+8	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/ipadnjIh0hQ7xMR/download	2026
+8	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/yc5DKo4i94aicwV/download	2026
+8	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/0bOss47EGDKxsPp/download	2026
+8	bn	General	শারীরিক শিক্ষা ও স্বাস্থ্য	https://drive.egovcloud.gov.bd/index.php/s/SeHGIgAF9wJylfZ/download	2026
+8	bn	General	কর্ম ও জীবনমুখী শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/1yqIKwAbGVaUBMj/download	2026
+8	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/G8XM3DjCVIrktFz/download	2026
+8	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/hDyguWiCdqUZhXc/download	2026
+8	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/76rDU0nVtLuMIBv/download	2026
+8	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/TbhAtkiy9TtrVTb/download	2026
+8	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/AVA2KOxQhhuspiR/download	2026
+8	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/9aijQTcvhjXEjFr/download	2026
+8	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/1SSLyfkUK63ieDC/download	2026
+8	bn	General	সহজ আরবি পাঠ	https://drive.egovcloud.gov.bd/index.php/s/laWSuTFzbLZnTEy/download	2026
+8	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/70Dyt02BVIJVVh7/download	2026
+8	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/tVQFsoeuE22iciA/download	2026
+8	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/UUMT4sbS1Wzjovk/download	2026
+9	bn	General	বাংলা ১ম পত্র (বাংলা সাহিত্য)	https://drive.egovcloud.gov.bd/index.php/s/bspYlB4Rwd4VFUM/download	2026
+9	bn	General	বাংলা ১ম পত্র (বাংলা সহপাঠ)	https://drive.egovcloud.gov.bd/index.php/s/DJ6TEuMohVdTuht/download	2026
+9	bn	General	বাংলা ২য় পত্র (বাংলা ভাষার ব্যাকরণ ও নির্মিতি)	https://drive.egovcloud.gov.bd/index.php/s/z7CNJUJAw9UuPv5/download	2026
+9	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/CobRtJNoc1ISrGv/download	2026
+9	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/6cNd5kYL7lbK62r/download	2026
+9	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/HwrCrAtDhb9K484/download	2026
+9	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/PjriLZ5LTTdrkDc/download	2026
+9	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/NupFtnqI21e6svU/download	2026
+9	bn	Science	পদার্থবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download	2026
+9	bn	Science	রসায়ন	https://drive.egovcloud.gov.bd/index.php/s/sDHVsdQgt7dVQzO/download	2026
+9	bn	Science	জীববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/MCyVlYL9pnrc5gy/download	2026
+9	bn	Science	উচ্চতর গণিত	https://drive.egovcloud.gov.bd/index.php/s/iSz6xhjfGbQnu4G/download	2026
+9	bn	Humanities	ভূগোল ও পরিবেশ	https://drive.egovcloud.gov.bd/index.php/s/4KF6LH72lUYwYBB/download	2026
+9	bn	Humanities	অর্থনীতি	https://drive.egovcloud.gov.bd/index.php/s/1IRiTMSIe5NfWHt/download	2026
+9	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/WlPU0WZt9GuN5mR/download	2026
+9	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/aEU87jLhPFgokSM/download	2026
+9	bn	Humanities	পৌরনীতি ও নাগরিকতা	https://drive.egovcloud.gov.bd/index.php/s/SqDKm7Un96QkeFB/download	2026
+9	bn	Commerce	হিসাববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/IxTLwFRfjGP6AO4/download	2026
+9	bn	Commerce	ফিন্যান্স ও ব্যাংকিং	https://drive.egovcloud.gov.bd/index.php/s/hMQenv7qpYI7A9k/download	2026
+9	bn	Commerce	ব্যবসায় উদ্যোগ	https://drive.egovcloud.gov.bd/index.php/s/ZSSo3l4WrIIuMZW/download	2026
+9	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/P4DQEn2UadaVBjS/download	2026
+9	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/GegidKtMYGxrD08/download	2026
+9	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/Fl8XtU8s05CV4Xp/download	2026
+9	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/U23mxNCkIksJgdh/download	2026
+9	bn	General	ক্যারিয়ার শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/BbG1MTVu3u4ZHa8/download	2026
+9	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/beRqNxgYNDPUhUL/download	2026
+9	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/kfTOv4FVmvrUlLC/download	2026
+9	bn	Humanities	বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা	https://drive.egovcloud.gov.bd/index.php/s/VHN7XYl6J4N6fUy/download	2026
+9	bn	General	শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা	https://drive.egovcloud.gov.bd/index.php/s/jTHGfZtNd1cMYng/download	2026
+9	bn	General	আরবি	https://drive.egovcloud.gov.bd/index.php/s/0v8bCt3jzChsHjp/download	2026
+9	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/ZxVzQJFjzUrdID6/download	2026
+9	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/CU1Qb8KtLq2B2nd/download	2026
+9	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/J59kxcDvR2Op2yH/download	2026
+10	bn	General	বাংলা ১ম পত্র (বাংলা সাহিত্য)	https://drive.egovcloud.gov.bd/index.php/s/bspYlB4Rwd4VFUM/download	2026
+10	bn	General	বাংলা ১ম পত্র (বাংলা সহপাঠ)	https://drive.egovcloud.gov.bd/index.php/s/DJ6TEuMohVdTuht/download	2026
+10	bn	General	বাংলা ২য় পত্র (বাংলা ভাষার ব্যাকরণ ও নির্মিতি)	https://drive.egovcloud.gov.bd/index.php/s/z7CNJUJAw9UuPv5/download	2026
+10	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/CobRtJNoc1ISrGv/download	2026
+10	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/6cNd5kYL7lbK62r/download	2026
+10	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/HwrCrAtDhb9K484/download	2026
+10	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/PjriLZ5LTTdrkDc/download	2026
+10	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/NupFtnqI21e6svU/download	2026
+10	bn	Science	পদার্থবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download	2026
+10	bn	Science	রসায়ন	https://drive.egovcloud.gov.bd/index.php/s/sDHVsdQgt7dVQzO/download	2026
+10	bn	Science	জীববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/MCyVlYL9pnrc5gy/download	2026
+10	bn	Science	উচ্চতর গণিত	https://drive.egovcloud.gov.bd/index.php/s/iSz6xhjfGbQnu4G/download	2026
+10	bn	Humanities	ভূগোল ও পরিবেশ	https://drive.egovcloud.gov.bd/index.php/s/4KF6LH72lUYwYBB/download	2026
+10	bn	Humanities	অর্থনীতি	https://drive.egovcloud.gov.bd/index.php/s/1IRiTMSIe5NfWHt/download	2026
+10	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/WlPU0WZt9GuN5mR/download	2026
+10	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/aEU87jLhPFgokSM/download	2026
+10	bn	Humanities	পৌরনীতি ও নাগরিকতা	https://drive.egovcloud.gov.bd/index.php/s/SqDKm7Un96QkeFB/download	2026
+10	bn	Commerce	হিসাববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/IxTLwFRfjGP6AO4/download	2026
+10	bn	Commerce	ফিন্যান্স ও ব্যাংকিং	https://drive.egovcloud.gov.bd/index.php/s/hMQenv7qpYI7A9k/download	2026
+10	bn	Commerce	ব্যবসায় উদ্যোগ	https://drive.egovcloud.gov.bd/index.php/s/ZSSo3l4WrIIuMZW/download	2026
+10	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/P4DQEn2UadaVBjS/download	2026
+10	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/GegidKtMYGxrD08/download	2026
+10	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/Fl8XtU8s05CV4Xp/download	2026
+10	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/U23mxNCkIksJgdh/download	2026
+10	bn	General	ক্যারিয়ার শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/BbG1MTVu3u4ZHa8/download	2026
+10	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/beRqNxgYNDPUhUL/download	2026
+10	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/kfTOv4FVmvrUlLC/download	2026
+10	bn	Humanities	বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা	https://drive.egovcloud.gov.bd/index.php/s/VHN7XYl6J4N6fUy/download	2026
+10	bn	General	শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা	https://drive.egovcloud.gov.bd/index.php/s/jTHGfZtNd1cMYng/download	2026
+10	bn	General	আরবি	https://drive.egovcloud.gov.bd/index.php/s/0v8bCt3jzChsHjp/download	2026
+10	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/ZxVzQJFjzUrdID6/download	2026
+10	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/CU1Qb8KtLq2B2nd/download	2026
+10	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/J59kxcDvR2Op2yH/download	2026
+11	bn	General	সাহিত্যপাঠ	https://drive.egovcloud.gov.bd/index.php/s/U7e30Ou8ftha0MQ/download	2026
+11	bn	General	সহপাঠ	https://drive.egovcloud.gov.bd/index.php/s/6HZ1Sxjng3JbLWX/download	2026
+11	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/kWFtjEaSVKP8biY/download	2026
+11	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/ZsvSVxyvPlKjwTS/download	2026
+12	bn	General	সাহিত্যপাঠ	https://drive.egovcloud.gov.bd/index.php/s/U7e30Ou8ftha0MQ/download	2026
+12	bn	General	সহপাঠ	https://drive.egovcloud.gov.bd/index.php/s/6HZ1Sxjng3JbLWX/download	2026
+12	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/kWFtjEaSVKP8biY/download	2026
+12	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/ZsvSVxyvPlKjwTS/download	2026
+4	bn	2027	খেলাধুলা	https://drive.egovcloud.gov.bd/index.php/s/euO5nFKVjCpkwVe/download	2027
+4	bn	2027	বাংলাদেশের সংস্কৃতি	https://drive.egovcloud.gov.bd/index.php/s/x4WvS529tIBH0H2/download	2027
+5	bn	Guide:britti5	বাংলা – 1. Chapter Wise	https://nctbguide.com/wp-content/uploads/2026/10/class5_1__Bangla_1._Chapter_Wise.pdf	2026
+5	bn	Guide:britti5	বাংলা – 2. BQ	https://nctbguide.com/wp-content/uploads/2026/10/class5_1__Bangla_2._BQ.pdf	2026
+5	bn	Guide:britti5	বাংলা – 2. SAQ	https://nctbguide.com/wp-content/uploads/2026/10/class5_1__Bangla_2._SAQ.pdf	2026
+5	bn	Guide:britti5	বাংলা – 3. MCQ	https://nctbguide.com/wp-content/uploads/2026/10/class5_1__Bangla_3._MCQ.pdf	2026
+5	bn	Guide:britti5	বাংলা – 4. Gap Filling	https://nctbguide.com/wp-content/uploads/2026/10/class5_1__Bangla_4._Gap_Filling.pdf	2026
+5	bn	Guide:britti5	বাংলা – 5. Writing Part	https://nctbguide.com/wp-content/uploads/2026/10/class5_1__Bangla_5._Writing_Part.pdf	2026
+5	bn	Guide:britti5	বাংলা – 6. Model Test	https://nctbguide.com/wp-content/uploads/2026/10/class5_1__Bangla_6._Model_Test.pdf	2026
+5	bn	Guide:britti5	বাংলা – model question	https://nctbguide.com/wp-content/uploads/2026/10/class5_1__Bangla_model_question.pdf	2026
+5	bn	Guide:britti5	বাংলাদেশ ও বিশ্বপরিচয় – Chapter Wise	https://nctbguide.com/wp-content/uploads/2026/10/class5_2_BGS_Chapter_Wise.pdf	2026
+5	bn	Guide:britti5	বাংলাদেশ ও বিশ্বপরিচয় – model question	https://nctbguide.com/wp-content/uploads/2026/10/class5_2_BGS_model_question.pdf	2026
+5	bn	Guide:britti5	প্রাথমিক বিজ্ঞান – Chapter Wise	https://nctbguide.com/wp-content/uploads/2026/10/class5_3_Biggan_Chapter_Wise.pdf	2026
+5	bn	Guide:britti5	প্রাথমিক বিজ্ঞান – bq	https://nctbguide.com/wp-content/uploads/2026/10/class5_3_Biggan_bq.pdf	2026
+5	bn	Guide:britti5	প্রাথমিক বিজ্ঞান – mcq	https://nctbguide.com/wp-content/uploads/2026/10/class5_3_Biggan_mcq.pdf	2026
+5	bn	Guide:britti5	প্রাথমিক বিজ্ঞান – model question	https://nctbguide.com/wp-content/uploads/2026/10/class5_3_Biggan_model_question.pdf	2026
+5	bn	Guide:britti5	প্রাথমিক বিজ্ঞান – model	https://nctbguide.com/wp-content/uploads/2026/10/class5_3_Biggan_model.pdf	2026
+5	bn	Guide:britti5	প্রাথমিক বিজ্ঞান – saq	https://nctbguide.com/wp-content/uploads/2026/10/class5_3_Biggan_saq.pdf	2026
+5	bn	Guide:britti5	English – Chapter Wise	https://nctbguide.com/wp-content/uploads/2026/10/class5_4_English_Chapter_Wise.pdf	2026
+5	bn	Guide:britti5	English – Model Test	https://nctbguide.com/wp-content/uploads/2026/10/class5_4_English_Model_Test.pdf	2026
+5	bn	Guide:britti5	English – Practice Sheet	https://nctbguide.com/wp-content/uploads/2026/10/class5_4_English_Practice_Sheet.pdf	2026
+5	bn	Guide:britti5	English – Writing Part	https://nctbguide.com/wp-content/uploads/2026/10/class5_4_English_Writing_Part.pdf	2026
+5	bn	Guide:britti5	English – grammar	https://nctbguide.com/wp-content/uploads/2026/10/class5_4_English_grammar.pdf	2026
+5	bn	Guide:britti5	English – model question	https://nctbguide.com/wp-content/uploads/2026/10/class5_4_English_model_question.pdf	2026
+5	bn	Guide:britti5	ইসলাম ও নৈতিক শিক্ষা – Chapter Wise	https://nctbguide.com/wp-content/uploads/2026/10/class5_5_Islam_Chapter_Wise.pdf	2026
+5	bn	Guide:britti5	ইসলাম ও নৈতিক শিক্ষা – model	https://nctbguide.com/wp-content/uploads/2026/10/class5_5_Islam_model.pdf	2026
+8	bn	Guide:britti8	বাংলা – 1. CQ SUGGESTION – Bangla	https://nctbguide.com/wp-content/uploads/2026/10/1.-CQ-SUGGESTION-Bangla.pdf	2026
+8	bn	Guide:britti8	বাংলা – 2. MCQ SUGGESTION – Bangla	https://nctbguide.com/wp-content/uploads/2026/10/2.-MCQ-SUGGESTION-Bangla.pdf	2026
+8	bn	Guide:britti8	বাংলা – 3. MCQ BEYAKORON SUGGESTION – Bangla	https://nctbguide.com/wp-content/uploads/2026/10/3.-MCQ-BEYAKORON-SUGGESTION-Bangla.pdf	2026
+8	bn	Guide:britti8	বাংলা – 4. BQ SUGGESTION – Bangla	https://nctbguide.com/wp-content/uploads/2026/10/4.-BQ-SUGGESTION-Bangla.pdf	2026
+8	bn	Guide:britti8	বাংলা – 5. Writing SUGGESTION – Bangla	https://nctbguide.com/wp-content/uploads/2026/10/5.-Writing-SUGGESTION-Bangla.pdf	2026
+8	bn	Guide:britti8	বাংলা – 6. Model Test – Bangla	https://nctbguide.com/wp-content/uploads/2026/10/6.-Model-Test-Bangla.pdf	2026
+8	bn	Guide:britti8	বিজ্ঞান – 1. CQ SUGGESTION – Biggan	https://nctbguide.com/wp-content/uploads/2026/10/1.-CQ-SUGGESTION-Biggan.pdf	2026
+8	bn	Guide:britti8	বিজ্ঞান – 2. MCQ SUGGESTION – Biggan	https://nctbguide.com/wp-content/uploads/2026/10/2.-MCQ-SUGGESTION-Biggan.pdf	2026
+8	bn	Guide:britti8	বিজ্ঞান – 3. SAQ SUGGESTION – Biggan	https://nctbguide.com/wp-content/uploads/2026/10/3.-SAQ-SUGGESTION-Biggan.pdf	2026
+8	bn	Guide:britti8	বিজ্ঞান – 4. Model Test – Biggan	https://nctbguide.com/wp-content/uploads/2026/10/4.-Model-Test-Biggan.pdf	2026
+8	bn	Guide:britti8	বাংলাদেশ ও বিশ্বপরিচয় – 1. CQ SUGGESTION – BGS	https://nctbguide.com/wp-content/uploads/2026/10/1.-CQ-SUGGESTION-BGS.pdf	2026
+8	bn	Guide:britti8	বাংলাদেশ ও বিশ্বপরিচয় – 2 MCQ SUGGESTION – BGS	https://nctbguide.com/wp-content/uploads/2026/10/2-MCQ-SUGGESTION-BGS.pdf	2026
+8	bn	Guide:britti8	বাংলাদেশ ও বিশ্বপরিচয় – 3. SAQ SUGGESTION – BGS	https://nctbguide.com/wp-content/uploads/2026/10/3.-SAQ-SUGGESTION-BGS.pdf	2026
+8	bn	Guide:britti8	বাংলাদেশ ও বিশ্বপরিচয় – 4. Model Test – BGS	https://nctbguide.com/wp-content/uploads/2026/10/4.-Model-Test-BGS.pdf	2026
+8	bn	Guide:britti8	গণিত – Model – Math	https://nctbguide.com/wp-content/uploads/2026/10/Model-Math.pdf	2026
+8	bn	Guide:britti8	গণিত – Chapterwise Practice & Suggestions – Math	https://nctbguide.com/wp-content/uploads/2026/10/Chapterwise-Practice-Suggestions-Math.pdf	2026
+8	bn	Guide:britti8	English – Suggestion – English	https://nctbguide.com/wp-content/uploads/2026/10/Suggestion-English.pdf	2026
+8	bn	Guide:britti8	English – Model Test – English	https://nctbguide.com/wp-content/uploads/2026/10/Model-Test-English.pdf	2026
+8	bn	Guide:britti8	English – Writing Suggestion – English	https://nctbguide.com/wp-content/uploads/2026/10/Writing-Suggestion-English.pdf	2026
+5	bn	Guide:guide	আমার বাংলা বই গাইড (বৃত্তি)	https://nctbguide.com/wp-content/uploads/2026/10/class5_1__Bangla_1._Chapter_Wise.pdf	2026
+5	bn	Guide:guide	বাংলাদেশ ও বিশ্বপরিচয় গাইড (বৃত্তি)	https://nctbguide.com/wp-content/uploads/2026/10/class5_2_BGS_Chapter_Wise.pdf	2026
+5	bn	Guide:guide	প্রাথমিক বিজ্ঞান গাইড (বৃত্তি)	https://nctbguide.com/wp-content/uploads/2026/10/class5_3_Biggan_Chapter_Wise.pdf	2026
+5	bn	Guide:guide	English for Today গাইড (বৃত্তি)	https://nctbguide.com/wp-content/uploads/2026/10/class5_4_English_Chapter_Wise.pdf	2026
+5	bn	Guide:guide	ইসলাম শিক্ষা গাইড (বৃত্তি)	https://nctbguide.com/wp-content/uploads/2026/10/class5_5_Islam_Chapter_Wise.pdf	2026
+8	bn	Guide:guide	সাহিত্য-কণিকা গাইড (বৃত্তি)	https://nctbguide.com/wp-content/uploads/2026/10/1.-CQ-SUGGESTION-Bangla.pdf	2026
+8	bn	Guide:guide	বিজ্ঞান গাইড (বৃত্তি)	https://nctbguide.com/wp-content/uploads/2026/10/1.-CQ-SUGGESTION-Biggan.pdf	2026
+8	bn	Guide:guide	বাংলাদেশ ও বিশ্বপরিচয় গাইড (বৃত্তি)	https://nctbguide.com/wp-content/uploads/2026/10/1.-CQ-SUGGESTION-BGS.pdf	2026
+8	bn	Guide:guide	গণিত গাইড (বৃত্তি)	https://nctbguide.com/wp-content/uploads/2026/10/Model-Math.pdf	2026
+8	bn	Guide:guide	English for Today গাইড (বৃত্তি)	https://nctbguide.com/wp-content/uploads/2026/10/Suggestion-English.pdf	2026
+2	bn	Guide:talimit	English – ১ Unit-1: Greetings, Introductions, and Farewells	https://drive.google.com/file/d/1GS5YIY7a-0Mq2jtPOYwsdQ00Q3OgIJgk/view	2026	Chapter	English for Today
+2	bn	Guide:talimit	English – ১০ Unit-10: Story Time	https://drive.google.com/file/d/1Gvu3ZbO5NAsICNlgefndAhS_gjJpEEd8/view	2026	Chapter	English for Today
+2	bn	Guide:talimit	English – ১১ মডেল টেস্ট ও উত্তরমালা	https://drive.google.com/file/d/1GcIKn4AESvCOIPVBeoE5V-WHRV1akKHZ/view	2026	Chapter	English for Today
+2	bn	Guide:talimit	English – ২ Unit-2: The Alphabet, Words and Numbers	https://drive.google.com/file/d/1GUbeAVWMWJ3eo8ENnLFc3JVoDE1MVxVr/view	2026	Chapter	English for Today
+2	bn	Guide:talimit	English – ৩ Unit-3: Commands, Instructions, and Requests	https://drive.google.com/file/d/1H4XqFgd69ajyxciLuyv3xhvTdThkWo9J/view	2026	Chapter	English for Today
+2	bn	Guide:talimit	English – ৪ Unit-4: Asking and Answering Questions	https://drive.google.com/file/d/1GUC8ehheyLI-OWuj_f4DOu_ntUKok599/view	2026	Chapter	English for Today
+2	bn	Guide:talimit	English – ৫ Unit-5: Days of The Week	https://drive.google.com/file/d/1HQjvYG0lf-3svLS4wOQ1zHP2HkhUtt6Q/view	2026	Chapter	English for Today
+2	bn	Guide:talimit	English – ৬ Unit-6: Let's Play with Sounds	https://drive.google.com/file/d/1Gt2s0bJIyHaIICN3nQFtS3yT5L9JlktJ/view	2026	Chapter	English for Today
+2	bn	Guide:talimit	English – ৭ Unit-7: Colours, Shapes, and Signs	https://drive.google.com/file/d/1H7cwHuPQTwOsSEtF2EHe5sYfmQaSaYVd/view	2026	Chapter	English for Today
+2	bn	Guide:talimit	English – ৮ Unit-8: My Family, friends and I	https://drive.google.com/file/d/1Goa6KbU9WZUe1MbHsXvL3jIQrFHQjKcf/view	2026	Chapter	English for Today
+2	bn	Guide:talimit	English – ৯ Unit-9: Animals and Birds	https://drive.google.com/file/d/1Ggg-8_k-pjIkHgP6WnNaivrMocqy2AsZ/view	2026	Chapter	English for Today
+2	bn	Guide:talimit	প্রাথমিক গণিত – ১ ১ম অধ্যায়: সংখ্যা ও স্থানীয় মান (Numbers and Place Values)	https://drive.google.com/file/d/1F_EgcMG9dIhFmi9Xp-Tps7BDWlW-ybHz/view	2026	Chapter	প্রাথমিক গণিত
+2	bn	Guide:talimit	প্রাথমিক গণিত – ২ ২য় অধ্যায়: যোগ ও বিয়োগ (Addition and Subtraction)	https://drive.google.com/file/d/1FlqvvCI-v_ZRm7ISG4YFoU0waEP0PiW0/view	2026	Chapter	প্রাথমিক গণিত
+2	bn	Guide:talimit	প্রাথমিক গণিত – ৩ ৩য় অধ্যায়: গুণ (Multiplication)	https://drive.google.com/file/d/1FY7IgGMka_je6tsNZ4cxiL0ovk2Myuv_/view	2026	Chapter	প্রাথমিক গণিত
+2	bn	Guide:talimit	প্রাথমিক গণিত – ৪ ৪র্থ অধ্যায়: জ্যামিতিক আকৃতি ও প্যাটার্নক (Geomagnetic Shapes and Patterns)	https://drive.google.com/file/d/1FbmWN5uYGQvDqDPuT6sq4d2KBMyTusBw/view	2026	Chapter	প্রাথমিক গণিত
+2	bn	Guide:talimit	প্রাথমিক গণিত – ৫ ৫ম অধ্যায়: পরিমাণ (Measurement)	https://drive.google.com/file/d/1Ff8NuJbUm5IC4ArrlL0Xy2qgkcKbfWLz/view	2026	Chapter	প্রাথমিক গণিত
+2	bn	Guide:talimit	প্রাথমিক গণিত – ৬ ৬ষ্ঠ অধ্যায়: মুদ্রা (Currency)	https://drive.google.com/file/d/1Fd5M9hFHTrA34ng8tNGheg9jW1Dnflco/view	2026	Chapter	প্রাথমিক গণিত
+2	bn	Guide:talimit	প্রাথমিক গণিত – ৭ ৭ম অধ্যায়: উপাত্ত (Data)	https://drive.google.com/file/d/1Fby7SHyDeW1BYE22rhyK7nqgt_EfL5ao/view	2026	Chapter	প্রাথমিক গণিত
+2	bn	Guide:talimit	প্রাথমিক গণিত – ৮ মডেল টেস্ট ও উত্তর	https://drive.google.com/file/d/1FQ2zwJtqEvO3qxgMVXUuep53mwk43KMO/view	2026	Chapter	প্রাথমিক গণিত
+2	bn	Guide:talimit	বাংলা – ১ পাঠ-১: আমার পরিচয়	https://drive.google.com/file/d/1HpCNHw5CAIZyNaULnxKPXKDiHjLl9p8C/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ১০ পাঠ-১০: যুক্তবর্ণ শিখি	https://drive.google.com/file/d/1HcQZv4j_LkxCyXh9CNhYjZLA8pzTSW6w/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ১১ পাঠ-১১: একুশের গান	https://drive.google.com/file/d/1IVR4l9OiqUo3A0vsO6zRrN7DwBzEt4Ip/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ১২ পাঠ-১২: ফলাচিহ্ন শিখি	https://drive.google.com/file/d/1IJqX2RVZlymua3KtjaLG9wHezf_P5-7E/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ১৩ পাঠ-১৩: রেফ চিনি	https://drive.google.com/file/d/1HgNeYfBJ3dkjYlzIurwnP3SNAHCUzL34/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ১৪ পাঠ-১৪: নানা রকম লেখা	https://drive.google.com/file/d/1Icj-IHVuSJJ-Uzi-_EVx3k4iJdTLHepQ/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ১৫ পাঠ-১৫: কাজের আনন্দ	https://drive.google.com/file/d/1IKVu8EJnub0doMtfHUESe8bClY23B2er/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ১৬ পাঠ-১৬: বাক্য লিখি	https://drive.google.com/file/d/1Jd8ITPZ0TaG-Fg99_a1rOIowcXwm5awM/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ১৭ পাঠ-১৭: রাজুর আঁকা ছবি	https://drive.google.com/file/d/1I5RSPl_3Sutiv8ozXHPn3avM5wdf_0Bw/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ১৮ পাঠ-১৮: গ্রাম ও শহর	https://drive.google.com/file/d/1JeIuo_OHaB_xM_T10csP6yqxOtamdw2p/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ১৯ পাঠ-১৯: প্রজাপতি	https://drive.google.com/file/d/1JYV7sVpj0iiZUuwSEkG6ZxwDtAmq7jsq/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ২ পাঠ-২: স্কুলে কেমন লাগছে	https://drive.google.com/file/d/1IiaabzKgiZ8l9LWDuwqfBw2lAVpjyUZy/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ২০ পাঠ-২০: বিড়াল ছানা	https://drive.google.com/file/d/1I6dWpoArL60Bv9TCNU4Q2OyRR2shUTt9/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ২১ পাঠ-২১: ছয় ঋতু	https://drive.google.com/file/d/1JNHhP56mKzxmHjqx3lChjQjn6zATevlY/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ২২ পাঠ-২২: নববর্ষ	https://drive.google.com/file/d/1HrZTqH1daqAlHbbZ0pcwjkzuWNP4TSDY/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ২৩ পাঠ-২৩: আমাদের ছোটো নদী	https://drive.google.com/file/d/1HwSS1oSnXjI6vtEiPDRbP3ZHqLIJXeQA/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ২৪ পাঠ-২৪: নিজের মতো লিখি	https://drive.google.com/file/d/1JQb0hK76aNI5f9WlF2gsU4OHWa0IXfIY/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ২৫ পাঠ-২৫: সবাই মিলে কাজ করি	https://drive.google.com/file/d/1IAMFyULYWPj0eaqdMP6ixbWDbN2jF1Fd/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ২৬ পাঠ-২৬: মুক্তিসেনা	https://drive.google.com/file/d/1J4W2DdH9CBAst7WD3K-nz1BB3JmDdRIn/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ২৭ পাঠ-২৭: দুখু মিয়ার জীবন	https://drive.google.com/file/d/1IujZn8PIn_aeb5iG-CDJgkCEmAMOqW4a/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ২৮ পাঠ-২৮: স্কুলের মাঠে	https://drive.google.com/file/d/1J9nMx8nC85d0w3OFvmXKSeCRsi0vEdKy/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ২৯ পাঠ-২৯: বাক্য নিয়ে খেলা	https://drive.google.com/file/d/1JAEB1Zy-xE6_ScEmjXCFr2t8K2LhQRol/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ৩ পাঠ-৩: আমার বাড়ি আমার কাজ	https://drive.google.com/file/d/1In4PENZsgPJmLyNTju7TYePhfss2nHJp/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ৩০ মডেল টেস্ট ও উত্তরমালা	https://drive.google.com/file/d/1JE8Psqg7y05hhRHNcd9beQItde7e_0wn/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ৪ পাঠ-৪: ডালিমকুমার ও কঙ্কাবতী	https://drive.google.com/file/d/1HZ_prdxtPK0K123fz37b2Dfwnv-TLKLB/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ৫ পাঠ-৫: আবার পড়ি বর্ণমালা	https://drive.google.com/file/d/1HogPhWxrVSTX_Wt0BwOXO0PwKHpZKZW_/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ৬ পাঠ-৬: আয় দেখে যা নাচ	https://drive.google.com/file/d/1IGTpyre2F41axe7U5U735o02vrG1dA8E/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ৭ পাঠ-৭: কারচিহ্ন দিয়ে শব্দ বানাই	https://drive.google.com/file/d/1IWy-xDtc2blZaFWjG9PpjjKORaGG_R2A/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ৮ পাঠ-৮: সিংহ আর ইঁদুরের গল্প	https://drive.google.com/file/d/1IOpsRg1HPJ3MOdQcAdiFPHKtUVN-n5l-/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	বাংলা – ৯ পাঠ-৯: দেখে বুঝে কাজ করি	https://drive.google.com/file/d/1IgzIwP7ElXlFMK1G6zhAUEaF8ebgMYU5/view	2026	Chapter	আমার বাংলা বই
+2	bn	Guide:talimit	সকল বিষয় – ০২ ২য় শ্রেণির ৩য় প্রান্তিক মডেল টেস্ট প্রশ্নপত্র বিষয়: গণিত (গুণ, সমস্যামূলক সমাধান, দিন ও মাসের নাম)	https://drive.google.com/file/d/1FR99eRDkADvu1sx5tYREmGIPSMcvlmgr/view	2026	Suggestion	
+3	bn	Guide:talimit	English – ১ Unit-1: Greetings, Farewells, Introductions and Numbers	https://drive.google.com/file/d/1oOCdl0DZOETZa0vZwbNH75gHEC3-mIYW/view	2026	Chapter	English for Today
+3	bn	Guide:talimit	English – ১০ মডেল টেস্ট ও উত্তরমালা	https://drive.google.com/file/d/1JmndWvJ8koGx6OarigvbG5faI8ffhBVe/view	2026	Chapter	English for Today
+3	bn	Guide:talimit	English – ২ Unit-2: My Family Friends and Numbers	https://drive.google.com/file/d/1oU4Va794ngLAcD8kmIy-q7Yz7J46zYDX/view	2026	Chapter	English for Today
+3	bn	Guide:talimit	English – ৩ Unit-3: Commands, Instructions, Requests and Numbers	https://drive.google.com/file/d/1oVfO5Ujd16K60ThPZcm1wD5-rgoBsyw4/view	2026	Chapter	English for Today
+3	bn	Guide:talimit	English – ৪ Unit-4: Let's Play with Sounds, and Numbers	https://drive.google.com/file/d/1JzSCuNMcDWW86jjUQBg5G8vDi_EApUtu/view	2026	Chapter	English for Today
+3	bn	Guide:talimit	English – ৫ Unit-5: Their Days	https://drive.google.com/file/d/1JmP_3-FFHyQvH8in5tozXeGLFHYQ8QC_/view	2026	Chapter	English for Today
+3	bn	Guide:talimit	English – ৬ Unit-6: Cleanliness	https://drive.google.com/file/d/1Jxyk7zRInjsWspCKqexqfrmd4m6FJVXf/view	2026	Chapter	English for Today
+3	bn	Guide:talimit	English – ৭ Unit-7: Save Our Planet	https://drive.google.com/file/d/1Jxe-I2gcqYS4lNjVESc9kRknlJflIEqq/view	2026	Chapter	English for Today
+3	bn	Guide:talimit	English – ৮ Unit-8: Facts and Fables	https://drive.google.com/file/d/1JtLgh7h_XSrMkuRqOVssL4kEsLEy5dnc/view	2026	Chapter	English for Today
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ১ প্রথম অধ্যায়: উদ্ভিদ পরিচিতি (Introduction to Plants)	https://drive.google.com/file/d/1K0ACkqZs5a1KVKuNoci3YRNM3gS9dTrw/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ১০ দশম অধ্যায়: প্রযুক্তির সঙ্গে পরিচয় (Introduction to Technology)	https://drive.google.com/file/d/1Ka_-Ph3Ns5RzzI75SXc1CKbOU0xVtTUE/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ১১ একাদশ অধ্যায়: তথ্য ও যোগাযোগ (Information and Communication)	https://drive.google.com/file/d/1KZe9SH60gCynTrJDjqp0Ugh4tjLP97zA/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ১২ মডেল টেস্ট ও উত্তরমালা	https://drive.google.com/file/d/1KgsDSC2jR9s1cGK5jRAOwfaCeLOnl_rZ/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ২ দ্বিতীয় অধ্যায়: প্রাণী পরিচিতি (Introduction to Animals)	https://drive.google.com/file/d/1K2ilS9PB0qT-1qxhzzJUC4VoxKIid1Ci/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ৩ তৃতীয় অধ্যায়: সুস্বাস্থ্যের জন্য খাদ্য (Food for Good Health)	https://drive.google.com/file/d/1K1PtD7KeueZsGWjJPQjm4Dc_4yMTCEQ0/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ৪ চতুর্থ অধ্যায়: পদার্থ (Matter)	https://drive.google.com/file/d/1KCZR27Yjj70H1JGGcFGgyEYvTGquedzR/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ৫ পঞ্চম অধ্যায়: শক্তি (Energy)	https://drive.google.com/file/d/1KBVyHpniwhf5R5Tp0yCql7wg6sCi-2OT/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ৬ ষষ্ঠ অধ্যায়: বস্তুর উপর বলের প্রভাব (Effects of Force on Objects)	https://drive.google.com/file/d/1KF_KovM5205sxzwzHyQhOf1wwZxq6Reu/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ৭ সপ্তম অধ্যায়: পানি (Water)	https://drive.google.com/file/d/1KMDeK2RPk7783PXdZqJHV7lifll5kKnm/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ৮ অষ্টম অধ্যায়: মাটি (Soil)	https://drive.google.com/file/d/1KY7KjfYRtkVNcLOeV9uynbBBnzGRprSR/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	প্রাথমিক বিজ্ঞান – ৯ নবম অধ্যায়: জীবনের জন্য সূর্য (The Sun for Life)	https://drive.google.com/file/d/1KQmcwINA9eBvO1n3bpPj8sMkZv2KdnmZ/view	2026	Chapter	প্রাথমিক বিজ্ঞান
+3	bn	Guide:talimit	বাংলা – ১ পাঠ-১: আমাদের কথা	https://drive.google.com/file/d/1V1lLKf61mBdX_jRSwmOxkolFbbqMoREX/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ১০ পাঠ-১০: বাক্য পড়ি ও লিখি	https://drive.google.com/file/d/1VG-du3MhO2iQcAeiPuQrRzUVOKJYH2l6/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ১৩ পাঠ-১৩: আমাদের গ্রাম	https://drive.google.com/file/d/1eSaXSBE89-HpmSsdU_d3XaFoe2qu9gnR/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ১৪ পাঠ-১৪: নদীর দেশ	https://drive.google.com/file/d/1ejju2sp8OhxVZU2MFhU3LRk2zdinMsB3/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ১৬ পাঠ-১৬: হাসি	https://drive.google.com/file/d/1eZzSsIRvm3MH9HTrLDd0F-Gc9X4LLGhh/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ১৭ পাঠ-১৭: আমাদের উৎসব	https://drive.google.com/file/d/1kv9gWaUWt5HrSX5ZbBz-dxPDAcl4maY8/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ১৮ পাঠ-১৮: রাষ্ট্রভাষা বাংলা চাই	https://drive.google.com/file/d/1ktsJDMaZmY8nUYvztPMj3GK2CCDdjsZu/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ১৯ পাঠ-১৯: আজিকার শিশু	https://drive.google.com/file/d/1kuEhXRwTC94KalfkVQN_NvAEsZMmMkYq/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ২ পাঠ-২: আমাদের পরিবার ও আমাদের প্রতিবেশী	https://drive.google.com/file/d/1Uttut7rdENy_HFGrR7pzZzDRyeN9FH18/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ২০ পাঠ-২০: ঢাকাই মসলিন	https://drive.google.com/file/d/1kgFnI9hSkSLhusB4HE0fnjHom0XiOXk8/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ২১ পাঠ-২১: হজরত আবু বকর (রা)	https://drive.google.com/file/d/1lRN74HaEHtN3KezcNsvyyfD747PBbSZI/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ২২ পাঠ-২২: আমার পণ	https://drive.google.com/file/d/1lUUUZ7TqN3yfD9zjv4T-3PpyAs00ZEfP/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ২৩ পাঠ-২৩: মানব জয়ের গল্প	https://drive.google.com/file/d/1lAERk6yE1fr6stxCkJJuKseK4X2F0G30/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ২৪ পাঠ-২৪: তালগাছ	https://drive.google.com/file/d/1lE9V9R_K7f-cGUA2v936av49gWcsWsHt/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ২৫ পাঠ-২৫:পাঠ ২৫ - রবীন্দ্রনাথ ঠাকুরের ছেলেবেলা	https://drive.google.com/file/d/1l92rNV8zJHSMxPIF4F2VN8ncYWj5-A5G/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ২৬ পাঠ-২৬: আদর্শ ছেলে	https://drive.google.com/file/d/1loHVTbTum8CW5zltuFjSbu_ztUWnj7uk/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ২৭ পাঠ-২৭: মুক্তিযুদ্ধে রাজারবাগ	https://drive.google.com/file/d/1l6gWYJvU5Wf-G0JgCr1hac_OTka57Uxb/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ২৮ পাঠ-২৮: নিজের মতো লিখি	https://drive.google.com/file/d/1kcZP4qpwEu-FDtd4MYcBvBa3e5i_rp4n/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ২৯ পাঠ-২৯: প্রতিযোগিতায় নাম লিখি	https://drive.google.com/file/d/1l0WuaLzN0MfVdXAHfvucGFBrsPY-n_Yc/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ৩ পাঠ-৩: ময়লার বাক্স	https://drive.google.com/file/d/1V4vLfoIqsRivMD69m4eCKk5JJf-JQsL8/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ৩১ মডেলটেস্ট ও উত্তরমালা	https://drive.google.com/file/d/1l-Cg-pdXpzuN41NamoTW8B9b9ZGzco8F/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ৩২ শব্দ শিখি	https://drive.google.com/file/d/1kzueopzx02v66i7jPEW5l3y-zKYUjVxI/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ৪ পাঠ-৪: আবার পড়ি কারচিহ্ন	https://drive.google.com/file/d/1V0aoDJgLsN5vKJA_FeiTvinw7LD7rPCv/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ৫ পাঠ-৫: আবার পড়ি ফলাচিহ্ন	https://drive.google.com/file/d/1VGTjJ0t__HVWXa4AjYhzvLwZc3-f2HoY/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ৬ পাঠ-৬: দেখে বুঝে কাজ করি	https://drive.google.com/file/d/1VJQbKyqxcAa5GZN48rIQ5XatnnK2utAL/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ৭ পাঠ-৭: ঘাসফড়িং আর পিপড়ার গল্প	https://drive.google.com/file/d/1VBPG3CILnNbK3K__s8QbdtEnKwpTUadM/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ৮ পাঠ-৮: আমি হব	https://drive.google.com/file/d/1V9PBTlWNBakAdVZe0cbiKNM-1YPSPNq-/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলা – ৯ পাঠ-৯: ব্যাঙের সাজা	https://drive.google.com/file/d/1VOmFxxbBuUb8_LwFKd6VPBV0rrw-piBl/view	2026	Chapter	আমার বাংলা বই
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১ প্রথম অধ্যায়: আমাদের পরিবেশ	https://drive.google.com/file/d/1LVTS9yLAJCO1yK57N75A6SENWkcIDTwj/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১০ দশম অধ্যায়: আমাদের দেশ	https://drive.google.com/file/d/1LsUqurEMC6BUAirDivQfVpGQ214mhg-t/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১১ একাদশ অধ্যায়: বিভিন্ন পেশা	https://drive.google.com/file/d/1LuIx6o2hmkX6rzRBsCKnqdo9W98vf2Bz/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১২ দ্বাদশ অধ্যায়: টাকার ব্যবহার	https://drive.google.com/file/d/1LYEAdE-RDMRtFum8YAtc5rx1WJkJ-ClZ/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১৩ ক্রোদশ অধ্যায়: জরুরি পরিস্থিতি মোকাবিলা	https://drive.google.com/file/d/1LVj9ssUvN-CG8sac8eFO5HEMHreVAI4p/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১৪ শব্দভান্ডার, মডেল টেস্ট ও উত্তরমালা	https://drive.google.com/file/d/1LO05rkE19GaCONWXCIqn4ys-lYXkWgpa/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ২ দ্বিতীয় অধ্যায়: আমরা সবাই মানুষ	https://drive.google.com/file/d/1LSQcXFjf9fiJyyEP9kY0WvBOHv5Xzlqh/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৩ তৃতীয় অধ্যায়: আমাদের চার নেতা	https://drive.google.com/file/d/1L5QYrfScNK6mQ_2Llx76cTUL3MsgHLy_/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৪ চতুর্থ অধ্যায়: আমাদের ইতিহাস	https://drive.google.com/file/d/1LJ4xjmYL5oWNIRvecnQK_M01Nn3o2_NC/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৫ পঞ্চম অধ্যায়: আমাদের সংস্কৃতি	https://drive.google.com/file/d/1LJ4ATj91Fum2uUSOWgd34Gr4T2PL4cxT/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৬ ষষ্ঠ অধ্যায়: মহাদেশ ও মহাসাগর	https://drive.google.com/file/d/1L2fxaryowcuDKbWdgNuo3KM7NsNNC5Ap/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৭ সপ্তম অধ্যায়: পরিবার ও বিদ্যালয়ে শিশুর ভূমিকা	https://drive.google.com/file/d/1LvqDJWrDSRSKkn47VUCe0ZkXKtHV5kqW/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৮ অষ্টম অধ্যায়: শিশু অধিকার ও নিরাপত্তা	https://drive.google.com/file/d/1LcA04f0gISVF7AYjRLpxkqNzDhg6BT8m/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৯ নবম অধ্যায়: নৈতিক ও মানবিক গুণ	https://drive.google.com/file/d/1KmHatNE_Ykzhi1S3Cl-hUik3fwe4YQ8d/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+3	bn	Guide:talimit	সকল বিষয় – ০৩ ৩য় শ্রেণির ৩য় প্রান্তিক মডেল টেস্ট প্রশ্নপত্র বিষয়: প্রাথমিক বিজ্ঞান, বাংলা, ইংরেজি, গণিত, বাবিপ ও ধর্ম	https://drive.google.com/file/d/18i8uMFHJBbj5uX-7JmW_AU9boDkwo5up/view	2026	Suggestion	
+4	bn	Guide:talimit	সকল বিষয় – ০৪ ৪র্থ শ্রেণির ৩য় প্রান্তিক মডেল টেস্ট প্রশ্নপত্র বিষয়: সকল বিষয়ের পূর্ণাঙ্গ প্রশ্ন ব্যাংক ও কাঠামোবদ্ধ মডেল সেট	https://drive.google.com/file/d/1wszCKzh7tJJqTczFNQqmu_q5j53O7nTZ/view	2026	Suggestion	
+5	bn	Guide:talimit	সকল বিষয় – ০৫ ৫ম শ্রেণির ৩য় প্রান্তিক মডেল টেস্ট প্রশ্নপত্র বিষয়: প্রাথমিক সমাপনী স্তরের সকল বিষয়ের ৩য় প্রান্তিক মডেল প্রশ্ন	https://drive.google.com/file/d/1SQ6SUV8CioGPQjGFMgiTA4mtl8SG5_va/view	2026	Suggestion	
+5	bn	Guide:talimit	সকল বিষয় – ০১ ৫ম শ্রেণির ভর্তি পরীক্ষার মডেল টেস্ট ২০২৭ (বাংলা, ইংরেজি ও গণিত — ৫ সেট উত্তরসহ PDF, ৫.৪১ MB) পিডিএফ দেখুন	https://drive.google.com/file/d/1GvI45GdFiNSR2SLFFLJGyq4fqp2xf8R0/view	2026	Test	
+6	bn	Guide:talimit	English 1st & 2nd Paper	https://drive.google.com/file/d/1QVVvBOnfbTo0IYlrpCcj1R2zExoN-EmY/view	2026	Suggestion	
+6	bn	Guide:talimit	English 1st & 2nd Paper – English 1st & 2nd Paper | 2nd Link PDF	https://drive.google.com/file/d/1YMiQ9KPP1WBNzBl9WoE6iMqCfz2NIy4v/view	2026	Suggestion	
+6	bn	Guide:talimit	English 1st Paper – ০৩ | ইংরেজি ১ম পত্র (English 1st Paper) Seen/Unseen Passage, Matching, Dialogue ও Writing Part	https://drive.google.com/file/d/1m2m0QYrrYnrbaEWv-N3_avpQZoSMDjTa/view	2026	Suggestion	English for Today
+6	bn	Guide:talimit	English 1st Paper – ইংরেজি ১ম পত্র	https://drive.google.com/file/d/10QWo2SiytVy0dMlOjFElczYKQi5a-LSK/view	2026	Suggestion	English for Today
+6	bn	Guide:talimit	English 2nd Paper – ০৪ | ইংরেজি ২য় পত্র (English 2nd Paper) Grammar Rules, Articles, Preposition ও Composition	https://drive.google.com/file/d/1-XzGqdj1hQ4YpVrkTVNTyVJrC1bLc7e5/view	2026	Suggestion	English Grammar and Composition
+6	bn	Guide:talimit	English 2nd Paper – ইংরেজি ২য় পত্র	https://drive.google.com/file/d/1UeQO92XyGqNvQ-i6zwWT9E8HPR7cfa36/view	2026	Suggestion	English Grammar and Composition
+6	bn	Guide:talimit	গণিত – ০৫ | গণিত (Mathematics) পাটিগণিত, বীজগণিত ও জ্যামিতির অধ্যায়ভিত্তিক MCQ, CQ ও SQ সমাধান	https://drive.google.com/file/d/1DTEcUnjmRKmMJkY7-vj10uCGUZhl61J_/view	2026	Suggestion	গণিত
+6	bn	Guide:talimit	গণিত	https://drive.google.com/file/d/1wPuI8MMHAVhdmz2Bld_u_DSMnEQWMLbR/view	2026	Suggestion	গণিত
+6	bn	Guide:talimit	গণিত (2)	https://drive.google.com/file/d/18_dXrN9POvzLLI4O5yDQ0C4nXLS6jngK/view	2026	Suggestion	গণিত
+6	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ০৮ | তথ্য ও যোগাযোগ প্রযুক্তি (ICT) কম্পিউটার ও আইসিটি যন্ত্রপাতির অধ্যায়ভিত্তিক MCQ ও সংক্ষিপ্ত প্রশ্নোত্তর	https://drive.google.com/file/d/1xEP2l5l91XwdxXj2UT3Pj1M8rNUrCRPg/view	2026	Suggestion	তথ্য ও যোগাযোগ প্রযুক্তি
+6	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – তথ্য ও যোগাযোগ প্রযুক্তি (ICT)	https://drive.google.com/file/d/1vm2uF7speGnpwpqW0R396aI7kAviY0Lm/view	2026	Suggestion	তথ্য ও যোগাযোগ প্রযুক্তি
+6	bn	Guide:talimit	বাংলা ১ম ও ২য় পত্র – বাংলা ১ম ও ২য় পত্র	https://drive.google.com/file/d/1JywTt6A7EIoJOAxwEPv_WdcVWFfIYzpj/view	2026	Suggestion	
+6	bn	Guide:talimit	বাংলা ১ম পত্র – ০১ | বাংলা ১ম পত্র (Part-1) গদ্য ও পদ্যের গুরুত্বপূর্ণ MCQ, সৃজনশীল প্রশ্ন (CQ) ও উত্তর	https://drive.google.com/file/d/17zIS2n3bIQfbEPefT9jrH9Wt3tPIa4fD/view	2026	Suggestion	আনন্দপাঠ
+6	bn	Guide:talimit	বাংলা ১ম পত্র	https://drive.google.com/file/d/18MB3d-nZ1UNM-aDqwFrvVY5SfBrotYNl/view	2026	Suggestion	আনন্দপাঠ
+6	bn	Guide:talimit	বাংলা ২য় পত্র – ০২ | বাংলা ২য় পত্র (Part-1) ব্যাকরণ অংশ, নির্মিতি, অনুচ্ছেদ, ভাবসম্প্রসারণ ও চিঠি	https://drive.google.com/file/d/10tWlXwRed8-NQFFrJBC-V8xuChVrTG72/view	2026	Suggestion	বাংলা ব্যাকরণ ও নির্মিতি
+6	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ০৭ | বাংলাদেশ ও বিশ্বপরিচয় (BGS) ইতিহাস, ভৌগোলিক পরিচয় ও সামাজিক অধ্যায়ের গুরুত্বপূর্ণ CQ ও MCQ	https://drive.google.com/file/d/19cgEMubPywz080OmlLy9-D91iRpClm-q/view	2026	Suggestion	বাংলাদেশ ও বিশ্বপরিচয়
+6	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – বাংলাদেশ ও বিশ্বপরিচয়	https://drive.google.com/file/d/1W2QKw1fs5Ft0W0Q4jFwnIFRORttf021N/view	2026	Suggestion	বাংলাদেশ ও বিশ্বপরিচয়
+6	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় + তথ্য ও যোগাযোগ প্রযুক্তি – বাংলাদেশ ও বিশ্বপরিচয়, তথ্য ও যোগাযোগ প্রযুক্তি (ICT)	https://drive.google.com/file/d/16LntXfQ62C0vjidgePPWJFXvxFkqSzeP/view	2026	Suggestion	
+6	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় + তথ্য ও যোগাযোগ প্রযুক্তি – বাংলাদেশ ও বিশ্বপরিচয়, তথ্য ও যোগাযোগ প্রযুক্তি (ICT) | 2nd Link PDF	https://drive.google.com/file/d/1s6JyGGflq1LmlrnFcpDgMnZa_W6bNsG3/view	2026	Suggestion	
+6	bn	Guide:talimit	বিজ্ঞান – ০৬ | সাধারণ বিজ্ঞান (Science) অধ্যায়ভিত্তিক গুরুত্বপূর্ণ সৃজনশীল, চিত্রভিত্তিক ব্যাখ্যা ও বহুনির্বাচনি	https://drive.google.com/file/d/1bFr1CblYK2NLYDaeZ1eNG2Bvqk6uN-Un/view	2026	Suggestion	বিজ্ঞান
+6	bn	Guide:talimit	বিজ্ঞান	https://drive.google.com/file/d/1tIloqLft0sJ1ODOJ7Ep8WHIe2pQyIs-d/view	2026	Suggestion	বিজ্ঞান
+6	bn	Guide:talimit	বিজ্ঞান (2)	https://drive.google.com/file/d/1MIGIh4vLWeIOQNFQw_7As2FzZd9vhhRF/view	2026	Suggestion	বিজ্ঞান
+6	bn	Guide:talimit	বাংলা, English ও গণিত – ০১ | ষষ্ঠ শ্রেণির ভর্তি পরীক্ষার মডেল টেস্ট ২০২৭ (বাংলা, ইংরেজি ও গণিত — ৫ সেট উত্তরসহ PDF, ২.৯৮ MB)	https://drive.google.com/file/d/1c_RFg2edMPyKzIJCVcjFYyxp_mBaPHoZ/view	2026	Test	
+7	bn	Guide:talimit	English 1st Paper – ১ | Unit-01: Attention, Please (দৃষ্টি আকর্ষণ করছি)	https://drive.google.com/file/d/10zaK8E-lsCf3XRx08IrfKVh9M4wgsE_V/view	2026	Chapter	English for Today
+7	bn	Guide:talimit	English 1st Paper – ২ | Unit-02: My Study Guide (আমার পাঠ সহায়িকা)	https://drive.google.com/file/d/14fLG5hUCeUSf8tl9Gp2rvJ3CMG5ZW9Ob/view	2026	Chapter	English for Today
+7	bn	Guide:talimit	English 1st Paper – ৩ | Unit-03: What are Friends for? (বন্ধুরা কিসের জন্য)	https://drive.google.com/file/d/1ZI5OnTIYgepIaQgdrKMRnTfziWB-iJCX/view	2026	Chapter	English for Today
+7	bn	Guide:talimit	English 1st Paper – ৬ | Unit-06: Leisure (অবসর)	https://drive.google.com/file/d/1m0czWLizG14f4CmDz2sZmARGJ8D7PIZs/view	2026	Chapter	English for Today
+7	bn	Guide:talimit	English 1st Paper – ৭ | Unit-07: Games and Sports (ক্রীড়া ও খেলাধুলা)	https://drive.google.com/file/d/19zs0lj6ZhnX4KVVKZc37Q3woCNBMnhCV/view	2026	Chapter	English for Today
+7	bn	Guide:talimit	English 1st Paper – ৮ | Unit-08: Likes and Dislikes (পছন্দ ও অপছন্দসমূহ)	https://drive.google.com/file/d/1SLg95ag68jsvAY1Yc-7x411iCq54biBF/view	2026	Chapter	English for Today
+7	bn	Guide:talimit	English 1st Paper – ৯ | Unit-09: Climate Change (জলবায়ু পরিবর্তন)	https://drive.google.com/file/d/1J4MDRehe0NLf7HQ-qvdWXaVzyevVCBlI/view	2026	Chapter	English for Today
+7	bn	Guide:talimit	English 1st Paper – ১০ | Sample Question For Grade 7	https://drive.google.com/file/d/1dX34gucqW7I9wBreGkUUUtXbxh-K-dUz/view	2026	Chapter	English for Today
+7	bn	Guide:talimit	English 2nd Paper – ১ | Part 01: Grammar	https://drive.google.com/file/d/119xnDiN25IoBaCXACw6lPacvRzthohOB/view	2026	Chapter	English Grammar and Composition
+7	bn	Guide:talimit	English 2nd Paper – ২ | Lesson 01: Paragraph Writing	https://drive.google.com/file/d/1G86NhgPzfJqqfZ0gq_WqRzTFxYtNTOBe/view	2026	Chapter	English Grammar and Composition
+7	bn	Guide:talimit	English 2nd Paper – ৪ | Lesson 3: Completing Story Writing	https://drive.google.com/file/d/1SDYojtHwrnXKY7UhMt-R5DLpahSOhRNS/view	2026	Chapter	English Grammar and Composition
+7	bn	Guide:talimit	English 2nd Paper – ৫ | Lesson 4: Diloge Writing	https://drive.google.com/file/d/1wnYGNaTraRpIlkAZFrOuF42Zu1HZ2bh8/view	2026	Chapter	English Grammar and Composition
+7	bn	Guide:talimit	English 2nd Paper – ৬ | Lesson 5: Letter Writing	https://drive.google.com/file/d/1yjD90AYH8xUoED8eiY-SCw6mIFUsE5t6/view	2026	Chapter	English Grammar and Composition
+7	bn	Guide:talimit	English 2nd Paper – ৭ | Lesson 6: E-mail & Formal E-mail	https://drive.google.com/file/d/1_kIQ-d4N_VQ_VSJojtHQrQ7FH9Uem6PD/view	2026	Chapter	English Grammar and Composition
+7	bn	Guide:talimit	English 2nd Paper – ৮ | Lesson 7: Cv Writing	https://drive.google.com/file/d/1Tdv26s4-etqzRjSLlXQXQNJrqhN9WRid/view	2026	Chapter	English Grammar and Composition
+7	bn	Guide:talimit	English 2nd Paper – ১০ | Part 03: Board Book Exercise & Solution	https://drive.google.com/file/d/1BQDJJuJIBVRUsW-6NIaApGfAMLp__Jgc/view	2026	Chapter	English Grammar and Composition
+7	bn	Guide:talimit	English 2nd Paper – ১১ | Part 4: Reading Test	https://drive.google.com/file/d/12sNOOq9I9uW9zt3jrs-8xMBUXDzNxsi5/view	2026	Chapter	English Grammar and Composition
+7	bn	Guide:talimit	ইসলাম শিক্ষা – ১ | Chapter-01: Aqai'd	https://drive.google.com/file/d/1zKhmjznEmDdUD0PV_6AKASTpowQuWRji/view	2026	Chapter	ইসলাম শিক্ষা
+7	bn	Guide:talimit	ইসলাম শিক্ষা – ২ | Chapter-02: Ibadat	https://drive.google.com/file/d/1Uf8GowaMzVx5v2WR-aRL688vUIDm-lLM/view	2026	Chapter	ইসলাম শিক্ষা
+7	bn	Guide:talimit	ইসলাম শিক্ষা – ৩ | Chapter-03: Al-Quran and Hadith Studies	https://drive.google.com/file/d/1Yfst-0eCYi518Przp251Tc55p0fW8wbe/view	2026	Chapter	ইসলাম শিক্ষা
+7	bn	Guide:talimit	ইসলাম শিক্ষা – ৪ | Chapter-04: Akhlaq	https://drive.google.com/file/d/1oYPEigT7oPHQSG3LbTTAWp6Lzjvu22LJ/view	2026	Chapter	ইসলাম শিক্ষা
+7	bn	Guide:talimit	ইসলাম শিক্ষা – ৫ | Chapter-05: Characteristics of an Ideal Life	https://drive.google.com/file/d/1225CDRcbzkbIhtIRzgRnb4CcoySW_F-8/view	2026	Chapter	ইসলাম শিক্ষা
+7	bn	Guide:talimit	কর্ম ও জীবনমুখী শিক্ষা – ১ | ১ম অধ্যায়: কর্ম ও মানবিকতা (Work and Humanity)	https://drive.google.com/file/d/1GT5CIJuGeJNryd6LGK8nBZqG3zP1DfRd/view	2026	Chapter	কর্ম ও জীবনমুখী শিক্ষা
+7	bn	Guide:talimit	কর্ম ও জীবনমুখী শিক্ষা – ২ | ২য় অধ্যায়: পারিবারিক কাজ ও পেশা (Domestic Work and Profession)	https://drive.google.com/file/d/1DSZV3qIJ4HYlT1rCnwqmRlPTaklxueHP/view	2026	Chapter	কর্ম ও জীবনমুখী শিক্ষা
+7	bn	Guide:talimit	কর্ম ও জীবনমুখী শিক্ষা – ৩ | ৩য় অধ্যায়: শিক্ষা পরিকল্পনা ও কর্মক্ষেত্রে সফলতা (Educational Planning and Success at Work)	https://drive.google.com/file/d/1ymoWKt_4k7e91GGgLueX6PXmEF0JYwp_/view	2026	Chapter	কর্ম ও জীবনমুখী শিক্ষা
+7	bn	Guide:talimit	কর্ম ও জীবনমুখী শিক্ষা – ৪ | ব্যবহারিক অংশ	https://drive.google.com/file/d/1M4dP8e7RG6ne6hVOrP4ymAuJvHLgnz5e/view	2026	Chapter	কর্ম ও জীবনমুখী শিক্ষা
+7	bn	Guide:talimit	কৃষিশিক্ষা – ১ | ১ম অধ্যায়: কৃষি এবং আমাদের সংস্কৃতি (Agriculture and Our Culture)	https://drive.google.com/file/d/11c6VVMe8wDuKqf_qURECmBfl5PuTuiLc/view	2026	Chapter	কৃষিশিক্ষা
+7	bn	Guide:talimit	কৃষিশিক্ষা – ২ | ২য় অধ্যায়: কৃষি প্রযুক্তি (Agricultural Technology)	https://drive.google.com/file/d/1wkul_5Jwso0d85Rmt7D7gSfKOrUe1WeA/view	2026	Chapter	কৃষিশিক্ষা
+7	bn	Guide:talimit	কৃষিশিক্ষা – ৩ | ৩য় অধ্যায়: কৃষি উপকরণ (Agricultural Equipments)	https://drive.google.com/file/d/12uYWx5Pc_JWYzQkfsfxop03qumETuyro/view	2026	Chapter	কৃষিশিক্ষা
+7	bn	Guide:talimit	কৃষিশিক্ষা – ৪ | ৪র্থ অধ্যায়: কৃষি ও জলবায়ু (Agriculture and Climate)	https://drive.google.com/file/d/1qOnohanvVi0wmcTKHp--0GCGfLrvxUaQ/view	2026	Chapter	কৃষিশিক্ষা
+7	bn	Guide:talimit	কৃষিশিক্ষা – ৫ | ৫ম অধ্যায়: কৃষিজ উৎপাদন (Agricultural Production)	https://drive.google.com/file/d/1kEgmDpzjwUVmDdUKt7vsToMiEzmFqQZ-/view	2026	Chapter	কৃষিশিক্ষা
+7	bn	Guide:talimit	কৃষিশিক্ষা – ৬ | ৬ষ্ঠ অধ্যায়: বনায়ন (Afforestation)	https://drive.google.com/file/d/1ThOsY7RZI_F_rKqoFs6q9xb9Sy0QvtqQ/view	2026	Chapter	কৃষিশিক্ষা
+7	bn	Guide:talimit	গণিত – ১ | ১ম অধ্যায়: মূলদ ও অমূলদ সংখ্যা (Rational and Irrational Numbers)	https://drive.google.com/file/d/1SQBqoPn0xNaSpCLdBkUwkm59U2OHXcmM/view	2026	Chapter	গণিত
+7	bn	Guide:talimit	গণিত – ২ | ২য় অধ্যায়: সমানুপাত ও লাভ-ক্ষতি (Proportion, Profit and Loss)	https://drive.google.com/file/d/12apJIC94hrAXhgGvMKXsxIL6QfHwcrKi/view	2026	Chapter	গণিত
+7	bn	Guide:talimit	গণিত – ৩ | ৩য় অধ্যায়: পরিমাপ (Measurement)	https://drive.google.com/file/d/1m-aNwb_uOmD2nebcqb7cDxGt5u8A0Fbb/view	2026	Chapter	গণিত
+7	bn	Guide:talimit	গণিত – ৪ | ৪র্থ অধ্যায়: বীজগণিতীয় রাশির গুণ ও ভাগ (Multiplication and Division of Algebraic Expressions)	https://drive.google.com/file/d/1Iy2I0UuDyiDyg4UfsAnOqyvG0gy1_ed8/view	2026	Chapter	গণিত
+7	bn	Guide:talimit	গণিত – ৫ | ৫ম অধ্যায়: বীজগণিতীয় সূত্রাবলি ও প্রয়োগ (Algebraic Formulae and Applications)	https://drive.google.com/file/d/1RAncZ9TqhVY6mHWF1YA2NqEN04he_M-3/view	2026	Chapter	গণিত
+7	bn	Guide:talimit	গণিত – ৬ | ৬ষ্ঠ অধ্যায়: বীজগণিতীয় ভগ্নাংশ (Algebraic Fractions)	https://drive.google.com/file/d/1P2FOGwkqQHFQCdaaDKTN_5BMT5ZCH2Mm/view	2026	Chapter	গণিত
+7	bn	Guide:talimit	গণিত – ৭ | ৭ম অধ্যায়: সরল সমীকরণ (Simple Equations)	https://drive.google.com/file/d/14-wPCFPyt6AJEswTIwyMhfEVHjnBXok5/view	2026	Chapter	গণিত
+7	bn	Guide:talimit	গণিত – ৮ | ৮ম অধ্যায়: সমান্তরাল সরলরেখা (Parallel Straight Lines)	https://drive.google.com/file/d/18EyUSPMCaElfbkOFSX_m9jsJ2M0FgYyj/view	2026	Chapter	গণিত
+7	bn	Guide:talimit	গণিত – ৯ | ৯ম অধ্যায়: ত্রিভুজ (Triangles)	https://drive.google.com/file/d/1Cp7aXzugjuHbus7dNdzWJTh9iDm46JRj/view	2026	Chapter	গণিত
+7	bn	Guide:talimit	গণিত – ১১ | ১১শ অধ্যায়: তথ্য ও উপাত্ত (Information and Data)	https://drive.google.com/file/d/17qj8wpkB3yootwkACjBiprs7Raf7rEig/view	2026	Chapter	গণিত
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১ | ১ম অধ্যায়: গৃহ ব্যবস্থাপনার স্তর ও গৃহসম্পদ (Steps of Home Management and Household Resources)	https://drive.google.com/file/d/1R05iNgrIeYr6uVKDGzSXzkxYWodpvdTk/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৪ | ৪র্থ অধ্যায়: পরিবার ও সমাজের সদস্য হিসেবে শিশু (Child as a Member of Family and Society)	https://drive.google.com/file/d/1M0kpr6lWVitVGf2p_9IndMOnvXqfGikF/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৫ | ৫ম অধ্যায়: শিশুর বিকাশে খেলাধুলা (Role of Playing Games in the Development of Children)	https://drive.google.com/file/d/1y5JX-CqOr-f3cYoDrmgP8tFwqJldQjXf/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৬ | ৬ষ্ঠ অধ্যায়: প্রতিবন্ধী শিশু (Disabled Children)	https://drive.google.com/file/d/120kPuc2SFVL9rE_VlmETXQ8s7YFcb0JG/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৭ | ৭ম অধ্যায়: জাতিসংঘ সনদ অনুযায়ী শিশুর অধিকার (Child's Rights According to the Declaration of United Nations 'UN')	https://drive.google.com/file/d/17zBnncSaF-DK51lmSykxZIJ_ddc-un2F/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৮ | ৮ম অধ্যায়: খাদ্য উপাদান, পরিপাক ও শোষণ (Nutrients of Food, Digestion and Absorption)	https://drive.google.com/file/d/1H914UgrSSzdJbQZgz1GBUgcZlKd6bcgX/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৯ | ৯ম অধ্যায়: মৌলিক খাদ্যগোষ্ঠী (Basic Food Groups)	https://drive.google.com/file/d/1uheCpf6cVg4gi5iTIdwfD683KA9l8M6p/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১০ | ১০ম অধ্যায়: রোগীর পথ্য ও পথ্য পরিকল্পনা (Patient's Diet and Plan for the Diet)	https://drive.google.com/file/d/1UJ2U634oo1RdIigiNqtr_MM-foB8wZ25/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১১ | ১১শ অধ্যায়: খাদ্য সংরক্ষণ (Preservation of Foods)	https://drive.google.com/file/d/1c4x3WPlxgosIkXbbx-hXLwDNZUcpEU_j/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১২ | ১২শ অধ্যায়: বয়ন তন্তুর গুণাগুণ (Qualities of Textile Fibres)	https://drive.google.com/file/d/1L7CMmnxYRvHeyZyCY5CnxWK9xdVj91Fj/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১৩ | ১৩শ অধ্যায়: বসত্র অলংকরণ (Decorating the Clothes)	https://drive.google.com/file/d/1I80Pc8rq5jEompDXxubR43LprE_gx80N/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১৪ | ১৪শ অধ্যায়: পোশাকের পারিপাট্য ও ব্যক্তিত্ব (Orderliness in Clothing and Personality)	https://drive.google.com/file/d/1KSPXFR7baWGKIcR8upfJfBTm23FUAGhS/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১৫ | ১৫শ অধ্যায়: পোশাকের পরিচ্ছন্নতা (Cleanliness of Clothes)	https://drive.google.com/file/d/1DekxE3-y1KwiIJsIP9ULnE4ZRuNTgd9P/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – *** | ব্যবহারিক অংশ	https://drive.google.com/file/d/1DBMNF5VVlkFsyyzzbyr03GUkwmdJjyf9/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+7	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ১ | ১ম অধ্যায়: প্রাত্যহিক জীবনে তথ্য ও যোগাযোগ প্রযুক্তি (Information and Communication Technology in daily life)	https://drive.google.com/file/d/1FVJqoKQvuLNxYreeZt0vKmXPOG36aCuc/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+7	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ২ | ২য় অধ্যায়: কম্পিউটার-সংশ্লিষ্ট যন্ত্রপাতি (Computer Oriented Devices)	https://drive.google.com/file/d/1WIEEnVHxvR_BbSJXLUhZ5jvgXIXv4YKS/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+7	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ৩ | ৩য় অধ্যায়: নিরাপদ ও নৈতিক ব্যবহার (Safe and Ethical Use)	https://drive.google.com/file/d/10tSrmkjdRmPlF48O-5d7ASyov1lZmoPv/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+7	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ৪ | ৪র্থ অধ্যায়: ওয়ার্ড প্রসেসিং (Word Processing)	https://drive.google.com/file/d/1eNofgDz0NkcofEnBGRQe4t3YLiCs5KJ0/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+7	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – *** | দক্ষতা যাচাই	https://drive.google.com/file/d/1GDRfwG5CIm_ztwjg0ZJgXwe3eKvXSxEj/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+7	bn	Guide:talimit	বাংলা ১ম পত্র – ১ | গদ্য-১: কাবুলিওয়ালা - রবীন্দ্রনাথ ঠাকুর	https://drive.google.com/file/d/1elNceF449y54rCqq1CIOezVpm8_Nfo5Z/view	2026	Chapter	আনন্দপাঠ
+7	bn	Guide:talimit	বাংলা ১ম পত্র – ২ | গদ্য-২: লখার একুশে - আবুবকর সিদ্দিক	https://drive.google.com/file/d/1eWnijwyXCfOSCCTHshRLhmcp-g1hr_Bi/view	2026	Chapter	আনন্দপাঠ
+7	bn	Guide:talimit	বাংলা ১ম পত্র – ৪ | গদ্য-৪: শব্দ থেকে কবিতা - হুমায়ুন আজাদ	https://drive.google.com/file/d/1ekt3-xMgjBtQI8Y_5FrbIiFUVf6SCaGh/view	2026	Chapter	আনন্দপাঠ
+7	bn	Guide:talimit	বাংলা ১ম পত্র – ৬ | গদ্য-৬: পিতৃপুরুষের গল্প - হারুন হাবীব	https://drive.google.com/file/d/1eQZLWXpCVSTEe43Z4OFaFAuTQvEsAuI_/view	2026	Chapter	আনন্দপাঠ
+7	bn	Guide:talimit	বাংলা ১ম পত্র – ৭ | গদ্য-৭: ছবির রং - হাশেম খান	https://drive.google.com/file/d/1eFZhHgnKpO4Gmb4El4f2AO_fZkWfb47f/view	2026	Chapter	আনন্দপাঠ
+7	bn	Guide:talimit	বাংলা ১ম পত্র – ৮ | গদ্য-৮: সেই ছেলেটি - মামুনুর রশীদ	https://drive.google.com/file/d/1eWEQu3qzhTIwMF0x1S1NGxC39t4HdsZM/view	2026	Chapter	আনন্দপাঠ
+7	bn	Guide:talimit	বাংলা ১ম পত্র – ৯ | গদ্য-৯: বহু জাতিসত্তার দেশ - বাংলাদেশ - এ.কে. শেরাম	https://drive.google.com/file/d/1eV38l9od2jSlsDiyjDsHZNblW1qq2khN/view	2026	Chapter	আনন্দপাঠ
+7	bn	Guide:talimit	বাংলা ১ম পত্র – ২ | পদ্য-২: কুলি-মজুর - কাজী নজরুল ইসলাম	https://drive.google.com/file/d/18d-NrU4F-MZwDR6KyVKk3tZJQo9qUHeW/view	2026	Chapter	আনন্দপাঠ
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ১ | ১ম অধ্যায়- ভাষা ও ব্যাকরণ	https://drive.google.com/file/d/12MDJ0pY-Xb2NyvU-G7L0hZaLJMelR_9L/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ২ | ২য় অধ্যায়- ধ্বনিত্ত্ব	https://drive.google.com/file/d/1Ptx3CmNIYXZmR4dBvXAb8QZU7ZbiY43F/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ৪ | ৪র্থ অধ্যায়: পদ প্রকরণ	https://drive.google.com/file/d/1nVhR0mW0F_alXo-D1o0IbsdTwH21JZyR/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ৫ | ৫ম অধ্যায়: বাক্য প্রকরণ	https://drive.google.com/file/d/13AqwmcioMkBSLbuLKtmt320dxNVqvl_a/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ৬ | ৬ষ্ঠ অধ্যায়: বিরামচিহ্ন	https://drive.google.com/file/d/1cY6nGM6RXnSzrBeEy3284zwXKmn-bpCU/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ৭ | ৭ম অধ্যায়: শব্দার্থ	https://drive.google.com/file/d/1ERizXAlJfzdUFlJc8ufWW_3OF_o7oMEF/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ৮ | ৮ম অধ্যায়: অভিধান	https://drive.google.com/file/d/1r2MdBqmU4yWjz-z32sTJGxjAUA-PZ2pG/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ৯ | ১ম অধ্যায়: অনুচ্ছেদ রচনা	https://drive.google.com/file/d/1WBgS4MlY06TwQFOo53iNLqcv_BmWZwMj/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ১১ | ৩য় অধ্যায়: সারাংশ ও সারমর্ম লিখন	https://drive.google.com/file/d/1DcYqHQ3OyNrsNfWWUy1ZFzw0191Pil3w/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ১২ | ৪র্থ অধ্যায়: ভাব-সম্প্রসারণ লিখন	https://drive.google.com/file/d/1sVp76QI8YIr3Luijd98jZvMHY9JpS73I/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ১৪ | ৬ষ্ঠ অধ্যায়: অনুবাদ	https://drive.google.com/file/d/1bOcY8l2JwTEItaIOt1Y0G2G9zewamKV8/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ১৫ | ৭ম অধ্যায়: প্রবন্ধ রচনা	https://drive.google.com/file/d/1TZJqtCLQ_kxHLedptEoIZuC-hBT_-tKG/view	2026	Chapter	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১ | ১ম অধ্যায়: বাংলাদেশের মুক্তিসংগ্রাম (Liberation Movement of Bangladesh)	https://drive.google.com/file/d/1wbOEaV3xKAKsW98lEyuByJBqE3Yty6MD/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ২ | ২য় অধ্যায়: বাংলাদেশের সংস্কৃতি ও সাংস্কৃতিক বৈচিত্র্য (Culture and Cultural Diversity of Bangladesh)	https://drive.google.com/file/d/1kHorQxitBCYGXcqYKIqOpj7QJOAaKYZT/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৩ | ৩য় অধ্যায়: পরিবারে শিশুর বেড়ে ওঠা (Growth of Child in a Family)	https://drive.google.com/file/d/1GnGYOXdJiz5TEaU78BVanMPG16iGtHEH/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৪ | ৪র্থ অধ্যায়: বাংলাদেশের অর্থনীতি (Economy of Bangladesh)	https://drive.google.com/file/d/1TLkjS9b94THFqK0XZIBYpu1Hp_vRYU6f/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৫ | ৫ম অধ্যায়: বাংলাদেশ ও বাংলাদেশের নাগরিক (Bangladesh and Citizen of Bangladesh)	https://drive.google.com/file/d/15sOO6uBJdjw6eWgnzv-3y9J5igpY_IMB/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৬ | ৬ষ্ঠ অধ্যায়: বাংলাদেশের জলবায়ু (Climate of Bangladesh)	https://drive.google.com/file/d/1BB87Mr8Te3hCG9Yp3MIPVd_LbEBtqSvt/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৭ | ৭ম অধ্যায়: বাংলাদেশের জনসংখ্যা পরিচিতি (Introduction to Population of Bangladesh)	https://drive.google.com/file/d/16lpduVPSpFGAVG47_7sWLAEvwplZ1_Bx/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৯ | ৯ম অধ্যায়: বাংলাদেশে প্রবীণ ব্যক্তি ও নারীর অধিকার (Rights of Senior Citizens and Women in Bangladesh)	https://drive.google.com/file/d/1mAqVlzxUVM1bEG8upH6lYJbIZB5Go8IX/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১০ | ১০ম অধ্যায়: এশিয়ার কয়েকটি দেশ (Some Countries in Asia)	https://drive.google.com/file/d/1aR_pJ4WVr3VEo7KHbTJTxBoGvLIMHg4r/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১১ | ১১শ অধ্যায়: বাংলাদেশ ও আন্তর্জাতিক সহযোগিতা (Bangladesh and International Cooperation)	https://drive.google.com/file/d/1-wcf9OI5NUw6TOyojqeXKFFAlo8GJwv6/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – *** | দক্ষতা যাচাই	https://drive.google.com/file/d/1edSCogSBSxzyf9-xehCA6qf45ZTJXWFC/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বিজ্ঞান – ১ | ১ম অধ্যায়: নিম্নশ্রেণির জীব (Lower Organisms)	https://drive.google.com/file/d/1vffdEY0OESdl-MGX3UBf5KVVyaZdS-C4/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ২ | ২য় অধ্যায়: উদ্ভিদ ও প্রাণীর কোষীয় সংগঠন (Cellular Organisation of Plants and Animals)	https://drive.google.com/file/d/14JcTKsuMshU51ho5jriSkftsEVqzm49b/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ৩ | ৩য় অধ্যায়: উদ্ভিদের বাহ্যিক বৈশিষ্ট্য (External Morphology of Plants)	https://drive.google.com/file/d/1FXifPKZxuF6Kk80Ua62bhq1xLV9PPjCD/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ৪ | ৪র্থ অধ্যায়: শ্বসন (Respiration)	https://drive.google.com/file/d/1v7o61qpe0KVmMU5uVkUVPcQ9HpUmKmqS/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ৫ | ৫ম অধ্যায়: পরিপাকতন্ত্র এবং রক্ত সংবহনতন্ত্র (Digestive System and Blood Circulation System)	https://drive.google.com/file/d/1RDJFKmSv_cLaRguy9RpbFBh5wArGkOy9/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ৬ | ৬ষ্ঠ অধ্যায়: পদার্থের গঠন (Structure of Matter)	https://drive.google.com/file/d/1x0zRL99PmGqObhdcAypesXGr6RbEThEY/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ৭ | ৭ম অধ্যায়: শক্তির ব্যবহার (The Use of Energy)	https://drive.google.com/file/d/1zFwWQFkfjyLX_UOh2b4IYUJoQNevwemU/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ৮ | ৮ম অধ্যায়: শব্দের কথা (About Sound)	https://drive.google.com/file/d/1cXnhOD2sjdj0LglN6TPzvd359ikhXiGN/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ৯ | ৯ম অধ্যায়: তাপ ও তাপমাত্রা (Heat and Temperature)	https://drive.google.com/file/d/1w3IU9uWitwbnQvP6fR-QKGz5lRysXGFR/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ১০ | ১০ম অধ্যায়: বিদ্যুৎ ও চুম্বকের ঘটনা (Phenomena of Electricity and Magnet)	https://drive.google.com/file/d/1kblZRxbi3x_jKmkddRIyzWzfqF5DC89m/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ১১ | ১১শ অধ্যায়: পারিপার্শ্বিক পরিবর্তন ও বিভিন্ন ঘটনা (Change in Surrounding and Various Incidents)	https://drive.google.com/file/d/1SxqO_vQcqTF3wTrCmGBYCYTx_hF_1qtn/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ১২ | ১২শ অধ্যায়: সৌরজগৎ ও আমাদের পৃথিবী (The Solar System and Our Earth)	https://drive.google.com/file/d/1DygPKaPKiXMNMzU4t0ocyekNfwOcvwEc/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ১৩ | ১৩শ অধ্যায়: প্রাকৃতিক পরিবেশ এবং দূষণ (Environment and Pollution)	https://drive.google.com/file/d/1c2RltORAtkAIeG77d4kL9C0gbSA_kYG6/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – ১৪ | ১৪শ অধ্যায়: জলবায়ু পরিবর্তন (Change of Climate)	https://drive.google.com/file/d/1LSvhjLGca3jY-fNIJHzBD2XZrbH3XeC9/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান – *** | দক্ষতা যাচাই	https://drive.google.com/file/d/1z7R3denYuOwZHRzWLziEtbbq82WIlEgP/view	2026	Chapter	বিজ্ঞান
+7	bn	Guide:talimit	শারীরিক শিক্ষা ও স্বাস্থ্য – ১ | ১ম অধ্যায়: শরীরচর্চা ও সুস্থজীবন (Physical Exercise and Healthy Life)	https://drive.google.com/file/d/1OGi89doP3wDh5hxHl2j5wXFrKVGLxiiP/view	2026	Chapter	শারীরিক শিক্ষা ও স্বাস্থ্য
+7	bn	Guide:talimit	শারীরিক শিক্ষা ও স্বাস্থ্য – ২ | ২য় অধ্যায়: স্কাউটিং ও গার্ল গাইডিং (Scouting and Girl Guiding)	https://drive.google.com/file/d/12POZB5h5CDeGhQkEnCKVjv38vjIIYAP3/view	2026	Chapter	শারীরিক শিক্ষা ও স্বাস্থ্য
+7	bn	Guide:talimit	শারীরিক শিক্ষা ও স্বাস্থ্য – ৩ | ৩য় অধ্যায়: স্বাস্থ্যবিজ্ঞান পরিচিতি ও স্বাস্থ্যসেবা (Introduction to Health Science and Health Service)	https://drive.google.com/file/d/1vL_HHKmUbujUrYxnstz_-MDQ7NV5i_fk/view	2026	Chapter	শারীরিক শিক্ষা ও স্বাস্থ্য
+7	bn	Guide:talimit	শারীরিক শিক্ষা ও স্বাস্থ্য – ৫ | ৫ম অধ্যায়: জীবনের জন্য খেলাধুলা (Sports for life)	https://drive.google.com/file/d/1G9Gc5YSoV5IfojkWdF3H6E3EyWT1EDKP/view	2026	Chapter	শারীরিক শিক্ষা ও স্বাস্থ্য
+7	bn	Guide:talimit	English 1st & 2nd Paper	https://drive.google.com/file/d/1sr5oyvql4iw7tWh1iWn6brrR8gh66sjU/view	2026	Suggestion	
+7	bn	Guide:talimit	English 1st & 2nd Paper – English 1st & 2nd Paper | 2nd Link PDF	https://drive.google.com/file/d/19kWECuSVgKxKzm6IuE16-NlJbchQzYGu/view	2026	Suggestion	
+7	bn	Guide:talimit	English 1st Paper – ০৩ | ইংরেজি ১ম পত্র (English 1st Paper) Seen/Unseen Passage, Matching, Dialogue ও Writing Part	https://drive.google.com/file/d/1-XANyBi_E4Es6pWeXurlU86s_7WWwYNG/view	2026	Suggestion	English for Today
+7	bn	Guide:talimit	English 1st Paper – ইংরেজি ১ম পত্র	https://drive.google.com/file/d/1HF2zm1f2Xj2Z-iyGJLDvdyvu5gxtp_Gf/view	2026	Suggestion	English for Today
+7	bn	Guide:talimit	English 2nd Paper – ইংরেজি ২য় পত্র	https://drive.google.com/file/d/1zHkH2heF_l8DRiQ43AE-0tYf-icr5x_-/view	2026	Suggestion	English Grammar and Composition
+7	bn	Guide:talimit	গণিত – ০৫ | গণিত (Mathematics) পাটিগণিত, বীজগণিত ও জ্যামিতির অধ্যায়ভিত্তিক MCQ, CQ ও SQ সমাধান	https://drive.google.com/file/d/1sYfEBJp7sjMCMWwxfjUtz1QMXmVfS10S/view	2026	Suggestion	গণিত
+7	bn	Guide:talimit	গণিত	https://drive.google.com/file/d/1ONRhYCjC54TeRFoy2jL7NzOoIR7nvy7D/view	2026	Suggestion	গণিত
+7	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ০৮ | তথ্য ও যোগাযোগ প্রযুক্তি (ICT) কম্পিউটার ও আইসিটি যন্ত্রপাতির অধ্যায়ভিত্তিক MCQ ও সংক্ষিপ্ত প্রশ্নোত্তর	https://drive.google.com/file/d/1FXLheF2pjXrPqbqaF9mfhZymU5FEm1U2/view	2026	Suggestion	তথ্য ও যোগাযোগ প্রযুক্তি
+7	bn	Guide:talimit	বাংলা ১ম ও ২য় পত্র – বাংলা ১ম ও ২য় পত্র	https://drive.google.com/file/d/1wsm8AROSNcnWr1fryHPhs13mkcDVDNSz/view	2026	Suggestion	
+7	bn	Guide:talimit	বাংলা ১ম ও ২য় পত্র – বাংলা ১ম ও ২য় পত্র | 2nd Link PDF	https://drive.google.com/file/d/17dtQmRS6Y3gJ6jOUh76NPpKvNnuChCmB/view	2026	Suggestion	
+7	bn	Guide:talimit	বাংলা ১ম পত্র – ০১ | বাংলা ১ম পত্র (Part-1) গদ্য ও পদ্যের গুরুত্বপূর্ণ MCQ, সৃজনশীল প্রশ্ন (CQ) ও উত্তর	https://drive.google.com/file/d/1vZs7JmpJ9WHmFo_lq9tKA7tJ41Z5j21d/view	2026	Suggestion	আনন্দপাঠ
+7	bn	Guide:talimit	বাংলা ১ম পত্র	https://drive.google.com/file/d/1koRCYs4mDxKDABUVF6yQwGm7Cjpg8ldX/view	2026	Suggestion	আনন্দপাঠ
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ০২ | বাংলা ২য় পত্র ব্যাকরণ অংশ, নির্মিতি, অনুচ্ছেদ, ভাবসম্প্রসারণ ও সারাংশ	https://drive.google.com/file/d/1BNPFuDAVRHj2W1JsIuwb_TvqDF1-6tik/view	2026	Suggestion	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা ২য় পত্র – বাংলা ২য় পত্র	https://drive.google.com/file/d/1m9DUrXdTDs5Ex8kas5MiocHAU9MmAzAz/view	2026	Suggestion	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ০৭ | বাংলাদেশ ও বিশ্বপরিচয় (BGS) অধ্যায়ভিত্তিক গুরুত্বপূর্ণ সৃজনশীল (CQ) ও বহুনির্বাচনি (MCQ) গাইড	https://drive.google.com/file/d/1GcepypamfiklXDnv4cn11gYIRH6lTsQP/view	2026	Suggestion	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – বাংলাদেশ ও বিশ্বপরিচয়	https://drive.google.com/file/d/1PczR3G5Ho1KdrEDlWttqqg1i5ZsGgGbj/view	2026	Suggestion	বাংলাদেশ ও বিশ্বপরিচয়
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় + তথ্য ও যোগাযোগ প্রযুক্তি – বাংলাদেশ ও বিশ্বপরিচয়, তথ্য ও যোগাযোগ প্রযুক্তি (ICT)	https://drive.google.com/file/d/10pf9JwreG1dNvkdgo8KDtD6ttT8Nt75Z/view	2026	Suggestion	
+7	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় + তথ্য ও যোগাযোগ প্রযুক্তি – বাংলাদেশ ও বিশ্বপরিচয়, তথ্য ও যোগাযোগ প্রযুক্তি (ICT) | 2nd Link PDF	https://drive.google.com/file/d/1TLedP6KjapO4gIjAyJs4R_iJUz7QAkCP/view	2026	Suggestion	
+7	bn	Guide:talimit	বিজ্ঞান – ০৬ | সাধারণ বিজ্ঞান (Science) অধ্যায়ভিত্তিক গুরুত্বপূর্ণ সৃজনশীল, চিত্রভিত্তিক সমাধান ও বহুনির্বাচনি	https://drive.google.com/file/d/17IKDwjNIzhXR4I3tpX8EgRH4S3uz47ri/view	2026	Suggestion	বিজ্ঞান
+7	bn	Guide:talimit	বিজ্ঞান	https://drive.google.com/file/d/1tEGgDW74lZdXVLQy5FASetmJ6rgJJZ5x/view	2026	Suggestion	বিজ্ঞান
+7	bn	Guide:talimit	English 1st Paper – ১১ | মডেল টেস্ট	https://drive.google.com/file/d/1QRrdqBj-c6xxJbgV3Zzi-sz2KRjxaxXs/view	2026	Test	English for Today
+7	bn	Guide:talimit	English 2nd Paper – ১২ | Part 05: Model Test	https://drive.google.com/file/d/1-ROlZRSbL0SgdAri2ZngXpNiyKeEPR5k/view	2026	Test	English Grammar and Composition
+7	bn	Guide:talimit	ইসলাম শিক্ষা – ৬ | Model Tests	https://drive.google.com/file/d/1CJ-9LEthwDdcoPtVWXwXr5mZ2pKn-Bcj/view	2026	Test	ইসলাম শিক্ষা
+7	bn	Guide:talimit	গণিত – ১২ | মডেল টেস্ট	https://drive.google.com/file/d/1YaBDFnezL8vVmHYWm2sl_VlBjK_EzG_s/view	2026	Test	গণিত
+7	bn	Guide:talimit	বাংলা ২য় পত্র – ১৬ | মডেল টেস্ট	https://drive.google.com/file/d/10I8fVJQZ806Bj62YyKHJhzWpgjn5byya/view	2026	Test	বাংলা ব্যাকরণ ও নির্মিতি
+7	bn	Guide:talimit	বাংলা, English ও গণিত – ০১ | সপ্তম শ্রেণির ভর্তি পরীক্ষার মডেল টেস্ট ২০২৭ (বাংলা, ইংরেজি ও গণিত — ৫ সেট উত্তরসহ PDF, ৭.৫৩ MB)	https://drive.google.com/file/d/1LMVXvTuxlArpKxHdX37HDybWCz8CjMq5/view	2026	Test	
+8	bn	Guide:talimit	English 1st Paper – ১ | Unit-1: A Glimpse of Our Culture	https://drive.google.com/file/d/1UX5X_FY4QNkoIoY7RMitOtM9AMwpYwR_/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	English 1st Paper – ২ | Unit-2: Food and Nutrition	https://drive.google.com/file/d/1UjqYBJEDvJgBffEfdqKlnPGPwz3VOnfk/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	English 1st Paper – ৩ | Unit-3: Health and Hygiene	https://drive.google.com/file/d/1Un0aHeJzd2ER-SliNJB8VRB-I3E1bTCR/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	English 1st Paper – ৪ | Unit-4: Check Your Reference	https://drive.google.com/file/d/1UWlJcoTIt3n4M15a_DaqlzMdCjMlfetZ/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	English 1st Paper – ৫ | Unit-5: Humans and Environment	https://drive.google.com/file/d/1V5j-Oox9lBw-jvdvRI__RE-_fB-E5Tkc/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	English 1st Paper – ৬ | Unit-6: Going on a Trip	https://drive.google.com/file/d/1V7ip_BtcNExxaucx5xe13kLyeNyCH6PE/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	English 1st Paper – ৭ | Unit-7: People and Occupations	https://drive.google.com/file/d/1VHi-Q21RLbBRDTi1TMEkJQOtGW2GlxXR/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	English 1st Paper – ৮ | Unit-8: News! News! News!	https://drive.google.com/file/d/1VcomLZsm-WnJKIQ7F2EGAs_fiBfpEU7K/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	English 1st Paper – ৯ | Unit-9: Things that Have Changed Our Life	https://drive.google.com/file/d/1Vfgf3QGNPVnUAdqd8DIdBzpZE-srAxcb/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	English 1st Paper – ১০ | Unit-10: Fables	https://drive.google.com/file/d/1VEzKhRQuv4m_F5Dexrg0PrOv77hWHPjz/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	English 1st Paper – ১১ | Unit-11: Women's Role in Uprisings	https://drive.google.com/file/d/1UbbmqM2rJkG8RM3TPSrdJslxI26dp2Jk/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	English 1st Paper – *** | দক্ষতা যাচাই	https://drive.google.com/file/d/1V4TGd4u4Pz1bUADH-gQePVYMM1stO7Yj/view	2026	Chapter	English for Today
+8	bn	Guide:talimit	কর্ম ও জীবনমুখী শিক্ষা – ১ | ১ম অধ্যায়: মেধা, কায়িকশ্রম ও আত্ম-অনুসন্ধান (Intellectual Labour, Physical Labour and Self-exploration)	https://drive.google.com/file/d/1ScyJ_i6jQNDU2tY4yCPdmKkNs_b-1ZMl/view	2026	Chapter	কর্ম ও জীবনমুখী শিক্ষা
+8	bn	Guide:talimit	কর্ম ও জীবনমুখী শিক্ষা – ২ | ২য় অধ্যায়: আমাদের কাজ: যেগুলো অন্যেরা করে (Our Work: Done by Others)	https://drive.google.com/file/d/1SYT_5er6HvgAfgFaPL5bFhM8HxxvQ_ac/view	2026	Chapter	কর্ম ও জীবনমুখী শিক্ষা
+8	bn	Guide:talimit	কর্ম ও জীবনমুখী শিক্ষা – ৩ | ৩য় অধ্যায়: আমাদের শিক্ষা ও কর্ম (Our Education and Work)	https://drive.google.com/file/d/1Sau6yEQWrTVJiGiAxe3mPWhADA35XPA3/view	2026	Chapter	কর্ম ও জীবনমুখী শিক্ষা
+8	bn	Guide:talimit	কর্ম ও জীবনমুখী শিক্ষা – *** | ব্যবহারিক অংশ	https://drive.google.com/file/d/1SeXx_mJj90F1Gat_I9sy3qU9_we0xPKa/view	2026	Chapter	কর্ম ও জীবনমুখী শিক্ষা
+8	bn	Guide:talimit	কৃষিশিক্ষা – ১ | ১ম অধ্যায়: বাংলাদেশের কৃষি ও আন্তর্জাতিক প্রেক্ষাপট (Agriculture of Bangladesh and International Perspectives)	https://drive.google.com/file/d/1O9OYJUuFdsBq1GQGehD45jTedmQvCW3E/view	2026	Chapter	কৃষিশিক্ষা
+8	bn	Guide:talimit	কৃষিশিক্ষা – ২ | ২য় অধ্যায়: কৃষিপ্রযুক্তি (Agricultural Technology)	https://drive.google.com/file/d/1Nl5CkDjv6YPWVyZmVvercQN7e_fnuiyl/view	2026	Chapter	কৃষিশিক্ষা
+8	bn	Guide:talimit	কৃষিশিক্ষা – ৩ | ৩য় অধ্যায়: কৃষি উপকরণ (Agricultural Materials)	https://drive.google.com/file/d/1O3ThWM21HpWWEQIqiTJfJl1L0GmhOEDZ/view	2026	Chapter	কৃষিশিক্ষা
+8	bn	Guide:talimit	কৃষিশিক্ষা – ৪ | ৪র্থ অধ্যায়: কৃষি ও জলবায়ু (Agriculture and Climate)	https://drive.google.com/file/d/1NpImjYwUSvNAmg0ZajLcLV0GEIeEQK0-/view	2026	Chapter	কৃষিশিক্ষা
+8	bn	Guide:talimit	কৃষিশিক্ষা – ৫ | ৫ম অধ্যায়: কৃষিজ উৎপাদন (Agricultural Production)	https://drive.google.com/file/d/1O665lme19kjkO8g3U5jF4dTf9UmAVJXC/view	2026	Chapter	কৃষিশিক্ষা
+8	bn	Guide:talimit	কৃষিশিক্ষা – ৬ | ৬ষ্ঠ অধ্যায়: বনায়ন (Forestry)	https://drive.google.com/file/d/1OAJ4uoM8PMQpCSpGl2Z8t7PvwEePl2jT/view	2026	Chapter	কৃষিশিক্ষা
+8	bn	Guide:talimit	গণিত – ১ | ১ম অধ্যায়: প্যাটার্ন (Patterns)	https://drive.google.com/file/d/1SWBiuOKxgpyGm3V67FQgXEnSmfTHKcdk/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গণিত – ২ | ২য় অধ্যায়: মুনাফা (Profits)	https://drive.google.com/file/d/1SW5iIeooEeaM0CPJj8V3DX4anXyY3zV4/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গণিত – ৩ | ৩য় অধ্যায়: পরিমাপ (Measurement)	https://drive.google.com/file/d/1StFRqweqReOJq3X902US39Zo_sZs67Cu/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গণিত – ৪ | ৪র্থ অধ্যায়: বীজগণিতীয় সূত্রাবলি ও প্রয়োগ (Algebraic Formulae and Applications)	https://drive.google.com/file/d/1TE8ULdmE25WihOWFjAEaOiVB3O8X6aj4/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গণিত – ৫ | ৫ম অধ্যায়: বীজগণিতীয় ভগ্নাংশ (Algebraic Fractions)	https://drive.google.com/file/d/1T9E3_OY7tmtxsNeyAvllrrwTlMUtZExd/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গণিত – ৬ | ৬ষ্ঠ অধ্যায়: সরল সহসমীকরণ (Simple Simultaneous Equations)	https://drive.google.com/file/d/1Vl7gt8u2nA9rF26r4SziGOel6SwG1RKx/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গণিত – ৭ | ৭ম অধ্যায়: সেট (Set)	https://drive.google.com/file/d/1T2euSPf0dkY23XmqlUynW6rnz-YWGT_H/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গণিত – ৮ | ৮ম অধ্যায়: চতুর্ভুজ (Quadrilateral)	https://drive.google.com/file/d/1UWQLCPzAjcZKnZX0OVHU2QfSuWDpt1-q/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গণিত – ৯ | ৯ম অধ্যায়: পিথাগোরাসের উপপাদ্য (Pythagoras Theorem)	https://drive.google.com/file/d/1VrpZoQGUDn4hay2GJQaAbezza3kvYdQU/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গণিত – ১০ | ১০ম অধ্যায়: বৃত্ত (Circle)	https://drive.google.com/file/d/1Vv9Dh2BDPUu1cZ_7qQ4TAlwdXE6ShI59/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গণিত – ১১ | ১১শ অধ্যায়: তথ্য ও উপাত্ত (Information and Data)	https://drive.google.com/file/d/1VwHxd5ZQkxMdCzHH3laMxqArTf3D2Uw3/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গণিত – *** | দক্ষতা যাচাই	https://drive.google.com/file/d/1TCivBOhlXnGLshAYwn_kixXqLYpMCXaz/view	2026	Chapter	গণিত
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১ | ১ম অধ্যায়: গৃহ সম্পদের সুষ্ঠু ব্যবহার (Proper Use of Household Resources)	https://drive.google.com/file/d/1OXaFGSYiT9hPsp720DCRRqIKuMRmKTlX/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ২ | ২য় অধ্যায়: গৃহ পরিবেশে নিরাপত্তা (Home Security)	https://drive.google.com/file/d/1OGW-RYQ-l9KLjySCAaV2qCdUcMmTS7Rp/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৩ | ৩য় অধ্যায়: গৃহে রোগীর শুশ্রুষা (Nursing the Sick at Home)	https://drive.google.com/file/d/1OXkKntZgVPN-mBBFsW0Th42zNS7a1tzn/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৪ | ৪র্থ অধ্যায়: রোগ সম্পর্কে সতর্কতা (Awareness of Diseases)	https://drive.google.com/file/d/1OXfs0ihMp8VFR4QQc_5Zk5PYvihGPyiw/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৫ | ৫ম অধ্যায়: বিশেষ চাহিদাসম্পন্ন শিশু (Children with Special Needs)	https://drive.google.com/file/d/1P4c7gJ8GgBZodSZNL7mgs7IhqbF7M-SF/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৬ | ৬ষ্ঠ অধ্যায়: বিভিন্ন প্রতিকূল অবস্থা থেকে নিজেকে রক্ষা করা (Self Defence in Different Unfavourable Situations)	https://drive.google.com/file/d/1OYHuDbQmz_o_ANqWyB9_RVQYNJSkoXU6/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৭ | ৭ম অধ্যায়: খাদ্য পরিকল্পনা (Food Planning)	https://drive.google.com/file/d/1Ok1u3Nc3k3vJZWar3Rq1R2fP-1UKjA5o/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৮ | ৮ম অধ্যায়: অপুষ্টি (Malnutrition)	https://drive.google.com/file/d/1OfWoT1Y8RNsMyRdpqTl9VcLjHdrIK8g5/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ৯ | ৯ম অধ্যায়: পরিবারের জন্য খাদ্য নির্বাচন, ক্রয় ও প্রস্তুতে সতর্কতা (Carefulness in Selecting, Purchasing and Preparing Food for the Famil	https://drive.google.com/file/d/1P4NxgKJoXnk8kRAV7W2FdJtRH8e_am7i/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১০ | ১০ম অধ্যায়: খাদ্য রান্না (Cooking Food)	https://drive.google.com/file/d/1POUmmIs0fbvEecgb9iFIvG4jIXI2D1jv/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১১ | ১১শ অধ্যায়: সুতা তৈরি ও বুনন (Making of Yarn and Weaving)	https://drive.google.com/file/d/1P_H0vFwmd2MeX-6Hnlkhd7E8DDNvZWti/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১২ | ১২শ অধ্যায়: পোশাক নির্বাচনে বিবেচ্য বিষয় (Considerable Factors in Selecting Dress)	https://drive.google.com/file/d/1PZVjDXDLwnwPG83disNMVmCh3dBgFNEy/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১৩ | ১৩শ অধ্যায়: পোশাক ক্রয়ে বিবেচ্য বিষয় (Considerable Factors in Buying Dress)	https://drive.google.com/file/d/1PFCFuEiD13zMyEctu0GXZ2bIJ6FF-h2W/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – ১৪ | ১৪শ অধ্যায়: পোশাক তৈরি (Making Dress)	https://drive.google.com/file/d/1PF5ElroPd6xZvriyKLRNiRXDBbhdviuL/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	গার্হস্থ্যবিজ্ঞান – *** | ব্যবহারিক অংশ	https://drive.google.com/file/d/1P6E8RsqAtI0L36h2-hNT5jXu71aJt05l/view	2026	Chapter	গার্হস্থ্যবিজ্ঞান
+8	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ১ | ১ম অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তির গুরুত্ব (The Importance of Information & Communication Technology)	https://drive.google.com/file/d/1Vwylq3d5TNS4YiJk2Xk3x2EXOt56l-LL/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+8	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ২ | ২য় অধ্যায়: কম্পিউটার নেটওয়ার্ক (Computer Network)	https://drive.google.com/file/d/1WJUYxS4aPwt0c8Vw7sg7ZB7O4ng3hEum/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+8	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ৩ | ৩য় অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তির নিরাপদ ও নৈতিক ব্যবহার (Safe and Ethical Use of Information & Communication Technology)	https://drive.google.com/file/d/1WIkyPhky5O7lvF5c9Py2A7Ctak0rXskU/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+8	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ৪ | ৪র্থ অধ্যায়: স্প্রেডশিটের ব্যবহার (Use of Spreadsheet)	https://drive.google.com/file/d/1ViuZaXoUt0AI4lRh4K_J1CUyqWDb4E98/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+8	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ৫ | ৫ম অধ্যায়: শিক্ষা ও দৈনন্দিন জীবনে ইন্টারনেটের ব্যবহার (Use of the Internet in Education and in Daily Life)	https://drive.google.com/file/d/1WMeYODmwFwSKiJPTWT9o-ksy0gp0nshI/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+8	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – *** | দক্ষতা যাচাই	https://drive.google.com/file/d/1V_8w67UWleZ9D9r18ksO17PU9WLedwt4/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ১ | ১. অতিথির স্মৃতি	https://drive.google.com/file/d/1Ww4RcjXkl8BYPDBAnQxivfDBQpjcAo7J/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ২ | ২. ভাব ও কাজ	https://drive.google.com/file/d/1XAlcFaSnWlnV1ZJlmTmuMfWf9Z5JW2Zp/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৩ | ৩. পড়ে পাওয়া	https://drive.google.com/file/d/1XEBH4soeubWNjt2Us1fxGCMzkiMCN3XU/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৪ | 8. তৈলচিত্রের ভূত	https://drive.google.com/file/d/1WoxsPAicoaA0YUAjg4cXx-o9EW-GZ7ch/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৫ | ৫. এবারের সংগ্রাম স্বাধীনতার সংগ্রাম	https://drive.google.com/file/d/1WzzKlqQVHdwTWtLEPAh3kFDrAuDkaIok/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৬ | ৬. লাইব্রেরি	https://drive.google.com/file/d/1WxGf7Px7HiQDTSFdx-Uwz03AcA0SU5xZ/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৭ | ৭. সুখী মানুষ	https://drive.google.com/file/d/1XWD35qmzBdkHMNHn6AvWwoQ2_k-u_f_i/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৮ | ৮. শিল্পকলার নানা দিক	https://drive.google.com/file/d/1X-m0ScmoZmUYIyA_RPAIT0srEJPua7m5/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৯ | ৯. মদিনার পথে	https://drive.google.com/file/d/1XeQdDxLBATvEh2HSOOnmc4DoZth01LXa/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ১০ | ১০. বাংলা নববর্ষ	https://drive.google.com/file/d/1X3ccE5h1e9tHBrp47n4txGzPsuNLXynK/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ১১ | ১১. বাংলা ভাষার জন্মকথা	https://drive.google.com/file/d/1WkwXObDyrUYuxAUNQkulKA0AYXZrb7mA/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ১২ | ১২. গণঅত্যুথানের কথা	https://drive.google.com/file/d/1X-ct6oZSGl5n75kVIJlghHGAgdHw4pVw/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ১ | ১. বঙ্গভূমির প্রতি	https://drive.google.com/file/d/1YGyGSlsEn5Me2gaNg6Xtv3g_H53S7_Fy/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ২ | ২. দুই বিঘা জমি	https://drive.google.com/file/d/1Y5CKkIs5zyojyev-O8rwmX2l0WgH2FAP/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৩ | ৩. পাছে লোকে কিছু বলে	https://drive.google.com/file/d/1Y6wU02Cd7Z-JyEUBfMhK004ZMY_JhkEP/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৪ | 8. বাবুরের মহত্ব	https://drive.google.com/file/d/1YH6pIqRVWnWLisebGyILW1Rc1NkYFyM2/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৫ | ৫. আবার আসিব ফিয়ে	https://drive.google.com/file/d/1Y01xvLz1dyyi6_X6ekY61gQpAqkcfDA_/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৬ | ৬. রুপাই	https://drive.google.com/file/d/1YMe9sgcvWAhYSfcm2SH_vq2LidnP9iq8/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৭ | ৭. নদীর স্বপ্ন	https://drive.google.com/file/d/1XTSVZjmOGjtXuuJKpwi_9R0RJXflBZUc/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৮ | ৮. জাগো তবে অরণ্য কন্যারা	https://drive.google.com/file/d/1Y1vuyc9wSFDjEtNV-KeMMNeu6_NTn7IG/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ৯ | ৯. মাগো ওরা বলে	https://drive.google.com/file/d/1YBbgwAkJxoZp7CM00ITmiim9f_kyMz5T/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ১০ | ১০. একুশের গান	https://drive.google.com/file/d/1Y4NzhjjuKkuZ_f7W0VLMoiCjRoRCtJkc/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ১১ | ১১. নারী	https://drive.google.com/file/d/1Y6k2d6RfHOOy1KkizP4Kldqnp26HbdZe/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ১২ | ১২. প্রার্থী	https://drive.google.com/file/d/1Xup6CLngWISIuky0J-ZqEgXHvj00puMi/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – ১৩ | ১৩. প্রার্থনা	https://drive.google.com/file/d/1YFx-5nkR1x0cDHq7Rx95cEDS8ClFGxzt/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ১ম পত্র – *** | দক্ষতা যাচাই	https://drive.google.com/file/d/1XTvTuuAdFzhKczPtqRhDJN7O0z9vuGOS/view	2026	Chapter	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১ | ১ম অধ্যায়: ঔপনিবেশিক যুগ ও বাংলার স্বাধীনতা সংগ্রাম (Colonial Age and the Liberation War of Bengal)	https://drive.google.com/file/d/1WisoitVOn32zkKcY9abLddyUIieJ5JM2/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ২ | ২য় অধ্যায়: ঔপনিবেশিক যুগের প্রত্নতাত্ত্বিক ঐতিহ্য (Description of Archaeological Heritage of Colonial Age)	https://drive.google.com/file/d/1WMdJdHjbyDXun4DPLUKXVKAoiAUXkbCO/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৩ | ৩য় অধ্যায়: বাংলাদেশের মুক্তিযুদ্ধ (The Liberation War of Bangladesh)	https://drive.google.com/file/d/1YQWi2pA87kvt9cpsvdFkpbTO-POJCVyV/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৪ | ৪র্থ অধ্যায়: বাংলাদেশের অর্থনীতি (Economy of Bangladesh)	https://drive.google.com/file/d/1WeWq1hWJ8jTMrBr2sjEmROMeyKlsZQBK/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৫ | ৫ম অধ্যায়: বাংলাদেশ: রাষ্ট্র ও সরকার ব্যবস্থা (Bangladesh: State and Government System)	https://drive.google.com/file/d/1YSQw0YchAc08LM1wjtfu4o7LhX21kiWA/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৬ | ৬ষ্ঠ অধ্যায়: বাংলাদেশের সাংস্কৃতিক পরিবর্তন (Cultural Change of Bangladesh)	https://drive.google.com/file/d/1YVuS0Ay0dHgEGpPgLka9OmEG434uEhY3/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৭ | ৭ম অধ্যায়: সামাজিকীকরণ (Socialization)	https://drive.google.com/file/d/1YK_lwTVgkiPpQLqqsYsfZnD7yPoi3e7K/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৮ | ৮ম অধ্যায়: বাংলাদেশের বিভিন্ন নৃগোষ্ঠী (Ethnic Groups of Bangladesh)	https://drive.google.com/file/d/1YcpfjUZt0EwYzki4m-KPb75PRqkxW1fD/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ৯ | ৯ম অধ্যায়: বাংলাদেশের সামাজিক সমস্যা (Social Problems of Bangladesh)	https://drive.google.com/file/d/1YQPs1VoZsUq5HgZxc2cF8eyu2d-c28sK/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১০ | ১০ম অধ্যায়: বাংলাদেশের জনসংখ্যা ও উন্নয়ন (Population and Development of Bangladesh)	https://drive.google.com/file/d/1WJjbA6FdSD_3bFZsJK9YGV337s6JCKyx/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১১ | ১১শ অধ্যায়: বাংলাদেশে জলবায়ু ও দুর্যোগ মোকাবিলা (Climate and Natural Disasters in Bangladesh)	https://drive.google.com/file/d/1Yd4E3cAFJ4oLUvbKlmJdUIxqXx7pyFex/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১২ | ১২শ অধ্যায়: বাংলাদেশের প্রাকৃতিক সম্পদ (Natural Resources of Bangladesh)	https://drive.google.com/file/d/1YheuKj6dpAZTE0iMRH8eurq5LN67lIOQ/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১৩ | ১৩শ অধ্যায়: বাংলাদেশ এবং বিভিন্ন আঞ্চলিক ও আন্তর্জাতিক সহযোগী সংস্থা (Bangladesh and Various Regional and International Associate	https://drive.google.com/file/d/1YhwJ7lOs_34TTv1iwZ7IeLGTEui-WJkB/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – *** | দক্ষতা যাচাই	https://drive.google.com/file/d/1WE580VZO7EHoiYjU1FTc1jXi-BL7WHrO/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বিজ্ঞান – ১ | ১ম অধ্যায়: প্রাণিজগতের শ্রেণিবিন্যাস (Classification of Animal World)	https://drive.google.com/file/d/1YjdGp8u4rPU62ZpOoOXPEHYUXxRFNgxU/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ২ | ২য় অধ্যায়: জীবের বৃদ্ধি ও বংশগতি (Growth and Heredity of Living Organism)	https://drive.google.com/file/d/1Z3HMj_WDW_dwkF2FqCPuiF1pb3cyXPCe/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ৩ | ৩য় অধ্যায়: ব্যাপন, অভিস্রবণ ও প্রস্বেদন (Diffusion, Osmosis and Transpiration)	https://drive.google.com/file/d/1YnpUgpDT01-CqLepTq7U1-VYUmiRlCtE/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ৪ | ৪র্থ অধ্যায়: উদ্ভিদের বংশ বৃদ্ধি (Reproduction in Plants)	https://drive.google.com/file/d/1Z5AGupIUjM95nUKJ0S5m5wRLwqjmNJfm/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ৫ | ৫ম অধ্যায়: সমন্বয় ও নিঃসরণ (Co-ordination and Secretion)	https://drive.google.com/file/d/1ZBx_o4ebGIAcnCb_Amf0Cbt5lZgRdekb/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ৬ | ৬ষ্ঠ অধ্যায়: পরমাণুর গঠন (The Structure of Atoms)	https://drive.google.com/file/d/1Z2h0g2qNkuQYyNfKPciLDn7pZNmHydHu/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ৭ | ৭ম অধ্যায়: পৃথিবী ও মহাকর্ষ (The Earth and Gravitation)	https://drive.google.com/file/d/1Yh0GkJxcXKqtXbgeM8TJh6MzeoWzz0Sr/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ৮ | ৮ম অধ্যায়: রাসায়নিক বিক্রিয়া (Chemical Reaction)	https://drive.google.com/file/d/1ZI2IIZe042c7sX9Gqt5r6noPgD-vGczE/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ৯ | ৯ম অধ্যায়: বর্তনী ও চলবিদ্যুৎ (Electric Circuits and Current Electricity)	https://drive.google.com/file/d/1Zeok21juaRZkZBUck2EpiA0en_cz18Gj/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ১০ | ১০ম অধ্যায়: অম্ল, ক্ষারক ও লবণ (Acid, Base and Salt)	https://drive.google.com/file/d/1ZKEkfzDRHoQuF7IBeJ1cLq5OBYgEmAr4/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ১১ | ১১শ অধ্যায়: আলো (Light)	https://drive.google.com/file/d/1YhxH3d_cw2DH2mXNJz6ZEGBEG25pakDO/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ১২ | ১২শ অধ্যায়: মহাকাশ ও উপগ্রহ (The Outer Space and Satellites)	https://drive.google.com/file/d/1ZVHga_01Yb3JhgAzzr5ENRo6v1PCL31e/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ১৩ | ১৩শ অধ্যায়: খাদ্য ও পুষ্টি (Food and Nutrition)	https://drive.google.com/file/d/1ZXetBiV0P9E0sC-H-wo8XlVTFvfWpOJD/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – ১৪ | ১৪শ অধ্যায়: পরিবেশ এবং বাস্তুতন্ত্র (Environment and Ecosystem)	https://drive.google.com/file/d/1ZfuC3aBAcFFkujjCBWui5GDq_pSNSj8l/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান – *** | দক্ষতা যাচাই	https://drive.google.com/file/d/1YWE5C4CF7hGE4PUqufgo_B7B5dN4SASF/view	2026	Chapter	বিজ্ঞান
+8	bn	Guide:talimit	শারীরিক শিক্ষা ও স্বাস্থ্য – ১ | ১ম অধ্যায়: শরীরচর্চা ও সুস্থজীবন (Physical Exercise and Healthy Life)	https://drive.google.com/file/d/1ZHD5GIA2NoMS2FveAgPkRY1jcpwhRO2T/view	2026	Chapter	শারীরিক শিক্ষা ও স্বাস্থ্য
+8	bn	Guide:talimit	শারীরিক শিক্ষা ও স্বাস্থ্য – ২ | ২য় অধ্যায়: স্কাউটিং, গার্ল গাইডিং ও বাংলাদেশ রেড ক্রিসেন্ট সোসাইটি (Scouting, Girl Guiding and Bangladesh Red Crescent Society)	https://drive.google.com/file/d/1Zf7ageSWZBZ22NigKvvPw5IZAEtqulut/view	2026	Chapter	শারীরিক শিক্ষা ও স্বাস্থ্য
+8	bn	Guide:talimit	শারীরিক শিক্ষা ও স্বাস্থ্য – ৩ | ৩য় অধ্যায়: আমাদের জীবনে প্রজনন স্বাস্থ্য (Reproductive Health in our Life)	https://drive.google.com/file/d/1Z4H5dAmnezyTN74ERdGsSulD_UXJaY2i/view	2026	Chapter	শারীরিক শিক্ষা ও স্বাস্থ্য
+8	bn	Guide:talimit	শারীরিক শিক্ষা ও স্বাস্থ্য – ৪ | ৪র্থ অধ্যায়: জীবনের জন্য খেলাধুলা (Sports for Life)	https://drive.google.com/file/d/1Yt68ntmGB0-DouwqJ_iBc9RwuXGb78TN/view	2026	Chapter	শারীরিক শিক্ষা ও স্বাস্থ্য
+8	bn	Guide:talimit	শারীরিক শিক্ষা ও স্বাস্থ্য – *** | ব্যবহারিক অংশ	https://drive.google.com/file/d/1WcGHD1JnPme_CcTGEMtWaCAjmKyHOsHq/view	2026	Chapter	শারীরিক শিক্ষা ও স্বাস্থ্য
+8	bn	Guide:talimit	English 1st & 2nd Paper	https://drive.google.com/file/d/1bNK6ncHKWWt0bZYQR0-KWpXsZLZWaC5l/view	2026	Suggestion	
+8	bn	Guide:talimit	English 1st & 2nd Paper – English 1st & 2nd Paper | 2nd Link PDF	https://drive.google.com/file/d/14UrhUl5yU-KRAp85y1yrC_5Y2G2abcOD/view	2026	Suggestion	
+8	bn	Guide:talimit	English 1st Paper – ০৩ | ইংরেজি ১ম পত্র (English 1st Paper) Seen/Unseen Passage, Matching, Dialogue ও Writing Part	https://drive.google.com/file/d/1yO8sSnQ5lv09vfjTOPVv71lj6gMhj7or/view	2026	Suggestion	English for Today
+8	bn	Guide:talimit	English 1st Paper – ইংরেজি ১ম পত্র	https://drive.google.com/file/d/1yAS3lG-oB02f7PWarOsmJ0Ld426nBQu_/view	2026	Suggestion	English for Today
+8	bn	Guide:talimit	English 2nd Paper – ০৪ | ইংরেজি ২য় পত্র (English 2nd Paper) Grammar Rules, Articles, Preposition, Voice ও Composition	https://drive.google.com/file/d/1LAZVItDC12l7HmhHJTAfACCHv3b89A5P/view	2026	Suggestion	English Grammar and Composition
+8	bn	Guide:talimit	গণিত – ০৫ | গণিত (Mathematics) পাটিগণিত, বীজগণিত ও জ্যামিতির অধ্যায়ভিত্তিক MCQ, CQ ও SQ সমাধান	https://drive.google.com/file/d/1Brow07eRyK7tZEhavXECn0D6PYsHzOdE/view	2026	Suggestion	গণিত
+8	bn	Guide:talimit	গণিত	https://drive.google.com/file/d/1uW796gWqEmzU3e9wPrWXUxLPbsQg5bcO/view	2026	Suggestion	গণিত
+8	bn	Guide:talimit	গণিত (2)	https://drive.google.com/file/d/1ONRhYCjC54TeRFoy2jL7NzOoIR7nvy7D/view	2026	Suggestion	গণিত
+8	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ০৮ | তথ্য ও যোগাযোগ প্রযুক্তি (ICT) কম্পিউটার ও আইসিটি যন্ত্রপাতির অধ্যায়ভিত্তিক MCQ ও সংক্ষিপ্ত প্রশ্নোত্তর	https://drive.google.com/file/d/1D92g7Ns-jlYTib3jzHvXEZ27CGng9oJs/view	2026	Suggestion	তথ্য ও যোগাযোগ প্রযুক্তি
+8	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – তথ্য ও যোগাযোগ প্রযুক্তি (ICT)	https://drive.google.com/file/d/1Qt0squokGL38w8FQVDkOsm0sngaudOjZ/view	2026	Suggestion	তথ্য ও যোগাযোগ প্রযুক্তি
+8	bn	Guide:talimit	বাংলা ১ম ও ২য় পত্র – বাংলা ১ম ও ২য় পত্র	https://drive.google.com/file/d/1QPl1Uy8qNpGuXmJsZu-y32XUy9lEyU_f/view	2026	Suggestion	
+8	bn	Guide:talimit	বাংলা ১ম ও ২য় পত্র – বাংলা ১ম ও ২য় পত্র | 2nd Link PDF	https://drive.google.com/file/d/1tH9ZZBzyc0g8KkbTsyaacrP6HqAQGHbb/view	2026	Suggestion	
+8	bn	Guide:talimit	বাংলা ১ম পত্র	https://drive.google.com/file/d/17vHkkW93C0bNVzNfvGHLEx_O3ClCTzzO/view	2026	Suggestion	সাহিত্য-কণিকা
+8	bn	Guide:talimit	বাংলা ২য় পত্র – ০২ | বাংলা ২য় পত্র (Part-1) ব্যাকরণ অংশ, নির্মিতি, অনুচ্ছেদ, ভাবসম্প্রসারণ ও চিঠি	https://drive.google.com/file/d/1_c6-fc58MWYiCC4586uBs6kWLo9rq1ph/view	2026	Suggestion	বাংলা ব্যাকরণ ও নির্মিতি
+8	bn	Guide:talimit	বাংলা ২য় পত্র – বাংলা ২য় পত্র	https://drive.google.com/file/d/1DaNy-tR6uKwwlzBqLYwaAZ5H_2yNq_QH/view	2026	Suggestion	বাংলা ব্যাকরণ ও নির্মিতি
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ০৭ | বাংলাদেশ ও বিশ্বপরিচয় (BGS) ইতিহাস, ভৌগোলিক পরিচয় ও সামাজিক অধ্যায়ের গুরুত্বপূর্ণ CQ ও MCQ	https://drive.google.com/file/d/1WT9fud5hUsQdyOPaGOzWcuDACmUDqd8L/view	2026	Suggestion	বাংলাদেশ ও বিশ্বপরিচয়
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় + তথ্য ও যোগাযোগ প্রযুক্তি – বাংলাদেশ ও বিশ্বপরিচয়, তথ্য ও যোগাযোগ প্রযুক্তি (ICT)	https://drive.google.com/file/d/1L5dVHX6TJAv00670k1f2gwqPIIR5jYiB/view	2026	Suggestion	
+8	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় + তথ্য ও যোগাযোগ প্রযুক্তি – বাংলাদেশ ও বিশ্বপরিচয়, তথ্য ও যোগাযোগ প্রযুক্তি (ICT) | 2nd Link PDF	https://drive.google.com/file/d/1QN_lnQfOqMoOMr3HNXb8iFZSeaeMmTt2/view	2026	Suggestion	
+8	bn	Guide:talimit	বিজ্ঞান – ০৬ | সাধারণ বিজ্ঞান (Science) অধ্যায়ভিত্তিক গুরুত্বপূর্ণ সৃজনশীল, চিত্রভিত্তিক সমাধান ও বহুনির্বাচনি	https://drive.google.com/file/d/1UX1nYdebqhGLZ0l0L7mEYwACToPWlnez/view	2026	Suggestion	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান	https://drive.google.com/file/d/1718fmlZLZAeLGcHs4sRsGl0uwAYGxrJe/view	2026	Suggestion	বিজ্ঞান
+8	bn	Guide:talimit	বিজ্ঞান (2)	https://drive.google.com/file/d/1wBC00O4DSFpTQK-pmJIzse_4wK0kQliB/view	2026	Suggestion	বিজ্ঞান
+9	bn	Guide:talimit	English 1st Paper – সব বিষয় একত্রে — ০৫ ইংরেজি ১ম পত্র সহায়িকা	https://drive.google.com/file/d/1WRLfYGolKGsHlBPdKRq66E-VgSH6FbPX/view	2026	Chapter	English for Today
+9	bn	Guide:talimit	English 1st Paper – ২ ইংরেজি ১ম ও ২য় পত্র	https://drive.google.com/file/d/1ypEcz_KPHFi5NqgzDKa9BzAn6J22XjA6/view	2026	Chapter	English for Today
+9	bn	Guide:talimit	English 2nd Paper – 1 Topic-01: The Sentence	https://drive.google.com/file/d/1TOzmDSuUjT05iP7depAjDhPLeZft1kEv/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 10 Topic-10: The Preposition	https://drive.google.com/file/d/1UOzdKqIPFoQ-V4GE73QD7DIGceX7Tgp9/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 11 Topic-11: The Conjunction	https://drive.google.com/file/d/1bgucQESc6jArWYZv65zKltKrV7UgNl-b/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 12 Topic-12: Phrases and Clauses	https://drive.google.com/file/d/1oXdY5_ekvdZg9SF0yxuRGzU8eMxBIY-H/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 14 Topic-14: Changing Sentences	https://drive.google.com/file/d/1N-b7BnEJJoRnsj0CReJhS6fbgZYWw76x/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 16 Topic-16: Direct and Indirect Speeches & Narration	https://drive.google.com/file/d/1G2pKrgq0B5GIEg59GB79tWVdeQJztIoH/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 17 Topic-17: Punctuation and Capitalization	https://drive.google.com/file/d/1BZ8C6kF7UvBKB8obPAtI4x3gY7FBHOi4/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 18 Topic-18: Subject-Verb Agreement	https://drive.google.com/file/d/1RUiNdCquxQ6eHi6ObCgA9fOUwo2ImyXj/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 19 Topic-19: Uses of Suffix and Prefix	https://drive.google.com/file/d/13tvYOQC-oV4_AoKhq_7yh9YjXDaueKle/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 21 Topic-21: Completing Sentences	https://drive.google.com/file/d/1MArdyWDT5MEdNqOshdqDR4LmgNCW4y5H/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 23 Topic-23: Gap Filling with Clues	https://drive.google.com/file/d/1RspACvhB-a4b-sMa3b2WvKEGqt9pb1aZ/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 26 Topic-26: Completing a Story	https://drive.google.com/file/d/1pU3ioOFVyg57H1-pxgZB3eTRAvkfc8-Q/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 27 Topic-27: Writing Dialogue	https://drive.google.com/file/d/1Aj_E4qZHNZQnQO2n4dTE32sYsEO4nDTj/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 28 Topic-28: Paragraph Writing	https://drive.google.com/file/d/1Ll-JcbGUoiVsnt-4xdCWXBbdtDMnl1WS/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 29 Topic-29: Writing E-mail	https://drive.google.com/file/d/1r48jTl0_FNSIJknVJ0Ys-dxI0ijNfQU1/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 3 Topic-03: The Noun	https://drive.google.com/file/d/1x9j_wLp_NLUKvmdA-XDWvoDCASiT14He/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 33 Topic-33: Graphs & Charts	https://drive.google.com/file/d/1uIruyXn_yJaHoBZ2Ql183aREZTk7mDE8/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 34 Topic-34: Curriculum Vitae with Cover Letter	https://drive.google.com/file/d/1SO2HYQWAze95K1j2pNRbq9ktKqNMe5OV/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 4 Topic-04: The Pronoun	https://drive.google.com/file/d/1kJusBUlrXD5UOgacF-zsuLD5vzLfjNxU/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 5 Topic-05: The Adjective	https://drive.google.com/file/d/1nt6r1BLnOl2P9WvXsVj_tTOG4wZBtkYn/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 6 Topic-06: The Verb	https://drive.google.com/file/d/1RnG7Gkkbpcv50JBQHUc-JpEv3Lrzj5Dy/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 7 Topic-07: The Tense	https://drive.google.com/file/d/109ZfoQTf1B0MPdHOQCX6IJLuFs7dL9Mw/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – 8 Topic-08: The Voice	https://drive.google.com/file/d/1_hx0moq2G9j5lMICwmMLfH0Bbi49FwFT/view	2026	Chapter	English Grammar and Composition
+9	bn	Guide:talimit	ইসলাম ও নৈতিক শিক্ষা – সব বিষয় একত্রে — ০৮ ইসলাম শিক্ষা সহায়িকা	https://drive.google.com/file/d/1EFYrJno50uPGjIgx3qE4JalPqOkTKXb-/view	2026	Chapter	ইসলাম শিক্ষা
+9	bn	Guide:talimit	ইসলাম ও নৈতিক শিক্ষা – ১৩ ইসলাম ও নৈতিক শিক্ষা	https://drive.google.com/file/d/1eiV5PSHdH9dsdSv_bT9T3xkzWiYD0pdE/view	2026	Chapter	ইসলাম শিক্ষা
+9	bn	Guide:talimit	উচ্চতর গণিত – সব বিষয় একত্রে — ১২ উচ্চতর গণিত (নিউটন সহায়িকা)	https://drive.google.com/file/d/1cr9121jaQRwnk1IZnWgatbaxijXbTf02/view	2026	Chapter	উচ্চতর গণিত
+9	bn	Guide:talimit	উচ্চতর গণিত – সব বিষয় একত্রে — ১৩ উচ্চতর গণিত (পাঞ্জেরী সহায়িকা)	https://drive.google.com/file/d/1PfD_RR1J2zNwkaIBz9EF9m-KaJ1bmYnb/view	2026	Chapter	উচ্চতর গণিত
+9	bn	Guide:talimit	উচ্চতর গণিত – ৫ উচ্চতর গণিত	https://drive.google.com/file/d/1IUpsppAQCBT30B381A3XBPl412qRz_PX/view	2026	Chapter	উচ্চতর গণিত
+9	bn	Guide:talimit	কৃষি শিক্ষা – ১১ কৃষিশিক্ষা	https://drive.google.com/file/d/1s8-aWhxdlGwkyQRapeglik8PHfGxWByx/view	2026	Chapter	কৃষিশিক্ষা
+9	bn	Guide:talimit	ক্যারিয়ার শিক্ষা – ৯ ক্যারিয়ার শিক্ষা	https://drive.google.com/file/d/1NiuMaMjvsRcQ_sK2Puk_abGPuGMzCrUp/view	2026	Chapter	ক্যারিয়ার শিক্ষা
+9	bn	Guide:talimit	গণিত – সব বিষয় একত্রে — ০৬ সাধারণ গণিত সহায়িকা	https://drive.google.com/file/d/1vaALtCRcFPs2WMUnB1TGAJyCjYb8x_JO/view	2026	Chapter	গণিত
+9	bn	Guide:talimit	গণিত – ৪ সাধারণ গণিত	https://drive.google.com/file/d/1a_yyyKrHYXGv23F5CvpjxJNgQNVGTtaq/view	2026	Chapter	গণিত
+9	bn	Guide:talimit	জীববিজ্ঞান – সব বিষয় একত্রে — ১১ জীববিজ্ঞান সহায়িকা	https://drive.google.com/file/d/1r3rNWwQFMlWgg719R35Me26DeHnKdI4j/view	2026	Chapter	জীববিজ্ঞান
+9	bn	Guide:talimit	জীববিজ্ঞান – ৮ জীববিজ্ঞান	https://drive.google.com/file/d/1V_XJGESz89TyYKKN0NGIZGO8cYScJz1_/view	2026	Chapter	জীববিজ্ঞান
+9	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – সব বিষয় একত্রে — ০৭ তথ্য ও যোগাযোগ প্রযুক্তি (ICT)	https://drive.google.com/file/d/1OpmPZV2VylfxqZrR2QEuWc7QpbJrtNhC/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+9	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ৩ তথ্য ও যোগাযোগ প্রযুক্তি (ICT)	https://drive.google.com/file/d/1lZFfoaUqHzEvAvwklv6Ao-429DBDa-1a/view	2026	Chapter	তথ্য ও যোগাযোগ প্রযুক্তি
+9	bn	Guide:talimit	পদার্থবিজ্ঞান – সব বিষয় একত্রে — ০৯ পদার্থবিজ্ঞান সহায়িকা	https://drive.google.com/file/d/1bqTp4C8kvmPnevoGQT545tWxuDOrW2Ts/view	2026	Chapter	পদার্থবিজ্ঞান
+9	bn	Guide:talimit	পদার্থবিজ্ঞান – ৬ পদার্থবিজ্ঞান	https://drive.google.com/file/d/1sYdC9xs4S7_YunKYkN43V2UMdFAWND5h/view	2026	Chapter	পদার্থবিজ্ঞান
+9	bn	Guide:talimit	বাংলা ১ম পত্র – সব বিষয় একত্রে — ০১ বাংলা ১ম পত্র: গদ্য সহায়িকা	https://drive.google.com/file/d/1EVl6teSNb3NuCgexdxv5wNGCZaYx_xaw/view	2026	Chapter	বাংলা ১ম পত্র (বাংলা সাহিত্য)
+9	bn	Guide:talimit	বাংলা ১ম পত্র – সব বিষয় একত্রে — ০২ বাংলা ১ম পত্র: পদ্য সহায়িকা	https://drive.google.com/file/d/1qhyiLSAd3qoXuoJmhG0DU4xcQzcDHHDI/view	2026	Chapter	বাংলা ১ম পত্র (বাংলা সাহিত্য)
+9	bn	Guide:talimit	বাংলা ১ম পত্র – সব বিষয় একত্রে — ০৩ বাংলা ১ম পত্র: উপন্যাস সহায়িকা	https://drive.google.com/file/d/1uXOhkkM-VY4yNHPF2hfY_U3nHLIDi_dA/view	2026	Chapter	বাংলা ১ম পত্র (বাংলা সাহিত্য)
+9	bn	Guide:talimit	বাংলা ১ম পত্র – ১ বাংলা ১ম ও ২য় পত্র	https://drive.google.com/file/d/1tL5VR1O8EWzSd380FqnzNZyK-cv4nf-1/view	2026	Chapter	বাংলা ১ম পত্র (বাংলা সাহিত্য)
+9	bn	Guide:talimit	বাংলা ২য় পত্র – সব বিষয় একত্রে — ০৪ বাংলা ২য় পত্র সহায়িকা	https://drive.google.com/file/d/1KQ9UYlgupqXvpFyka5fzzVB4hg0oiKDe/view	2026	Chapter	বাংলা ২য় পত্র (বাংলা ভাষার ব্যাকরণ ও নির্মিতি)
+9	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – সব বিষয় একত্রে — ১৪ বাংলাদেশ ও বিশ্বপরিচয় (নিউটন)	https://drive.google.com/file/d/1zDB0oCLH7bQ4hO8Oz3V17uS7aMIdIEQm/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+9	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – সব বিষয় একত্রে — ১৫ বাংলাদেশ ও বিশ্বপরিচয় (পাঞ্জেরী)	https://drive.google.com/file/d/11sEcS3c4CCxIjFUS77TtdoBTrFHEnLXC/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+9	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ১২ বাংলাদেশ ও বিশ্ব পরিচয়	https://drive.google.com/file/d/1J-2UXBrhzmOvrRNyddG4IGuKsBMd-sck/view	2026	Chapter	বাংলাদেশ ও বিশ্বপরিচয়
+9	bn	Guide:talimit	বিজ্ঞান – ১০ শারীরিক শিক্ষা ও স্বাস্থ্য বিজ্ঞান	https://drive.google.com/file/d/19z4D2lm20vfUHOirz0-Oo2s7Wdir4jzv/view	2026	Chapter	বিজ্ঞান
+9	bn	Guide:talimit	রসায়ন – সব বিষয় একত্রে — ১০ রসায়ন সহায়িকা	https://drive.google.com/file/d/19uZEEyO2Drip-6UIWgcdVR9YJMrn8sAa/view	2026	Chapter	রসায়ন
+9	bn	Guide:talimit	English 1st Paper – ১. আবশ্যিক বিষয়সমূহের সাজেশন PDF (বাংলা, ইংরেজি ও আইসিটি) — ০৩ ইংরেজি ১ম পত্র (English 1st Paper) Seen/Unseen Passage, Summary, Graph & Writ	https://drive.google.com/file/d/1TVNh-raUFqjA-0OW0MalcVygEKmj2_m6/view	2026	Suggestion	English for Today
+9	bn	Guide:talimit	English 2nd Paper – ১. আবশ্যিক বিষয়সমূহের সাজেশন PDF (বাংলা, ইংরেজি ও আইসিটি) — ০৪ ইংরেজি ২য় পত্র (English 2nd Paper) Grammar Rules, Gap Filling, Right Form of	https://drive.google.com/file/d/1ulXdtX7nWsW0j_4d93Js4jNcD-XfqKOI/view	2026	Suggestion	English Grammar and Composition
+9	bn	Guide:talimit	English 2nd Paper – ৩ ইংরেজি ২য় পত্র (Full Grammar + Written)	https://drive.google.com/file/d/1xkAjWuOruhqcMvqdTdfglohglSVxLH8o/view	2026	Suggestion	English Grammar and Composition
+9	bn	Guide:talimit	অর্থনীতি – ১৪ অর্থনীতি (বাংলাদেশ সরকারের অর্থ ব্যবস্থা)	https://drive.google.com/file/d/1EeCzgtDwUiG87GYtzrS9N-AzpIomp-sL/view	2026	Suggestion	অর্থনীতি
+9	bn	Guide:talimit	উচ্চতর গণিত – ১০ উচ্চতর গণিত (Higher Math)	https://drive.google.com/file/d/1TDZ6i_wQLutsxXu7wMidMKphnKJS80y-/view	2026	Suggestion	উচ্চতর গণিত
+9	bn	Guide:talimit	উচ্চতর গণিত – ৩. বিজ্ঞান বিভাগের বিষয়সমূহ (Science Group) — ০৪ উচ্চতর গণিত (Higher Mathematics) সেট, ফাংশন, বীজগণিতীয় রাশি ও জ্যামিতির বিশেষ সমাধান গাইড করুন	https://drive.google.com/file/d/1MjH1cxladg9pNk3BlcOszvuxzQmFHdzM/view	2026	Suggestion	উচ্চতর গণিত
+9	bn	Guide:talimit	গণিত – ১১ সাধারণ গণিত (General Math)	https://drive.google.com/file/d/1dLTOGFDggP3f3OyANUtMJhkMj7_dqTau/view	2026	Suggestion	গণিত
+9	bn	Guide:talimit	গণিত – ২. সাধারণ গণিত, সাধারণ বিজ্ঞান ও বাংলাদেশ এবং বিশ্বপরিচয় — ০১ সাধারণ গণিত (General Mathematics) বীজগণিত, জ্যামিতি ও ত্রিকোণমিতির অধ্যায়ভিত্তিক CQ ও MCQ স	https://drive.google.com/file/d/1MDRpNZxkOZ4ykigr16AkE1F3agazX2Dl/view	2026	Suggestion	গণিত
+9	bn	Guide:talimit	জীববিজ্ঞান – ১২ জীববিজ্ঞান (Biology)	https://drive.google.com/file/d/1bunrN9rVnEiYKBiyvMk2ox3RYrmUmfeL/view	2026	Suggestion	জীববিজ্ঞান
+9	bn	Guide:talimit	জীববিজ্ঞান – ৩. বিজ্ঞান বিভাগের বিষয়সমূহ (Science Group) — ০৩ জীববিজ্ঞান (Biology) কোষ, কলা, খাদ্য ও পুষ্টির সচিত্র সৃজনশীল ও বহুনির্বাচনি প্রশ্ন করুন	https://drive.google.com/file/d/1GRQkbuzXTvzj_s0XAuC489bWUIqAwk72/view	2026	Suggestion	জীববিজ্ঞান
+9	bn	Guide:talimit	তথ্য ও যোগাযোগ প্রযুক্তি – ১. আবশ্যিক বিষয়সমূহের সাজেশন PDF (বাংলা, ইংরেজি ও আইসিটি) — ০৫ তথ্য ও যোগাযোগ প্রযুক্তি (ICT) আইসিটি যন্ত্র, প্রোগ্রামিং ও নেটওয়ার্কি	https://drive.google.com/file/d/111wUktm4HglqxLhbRsuxU9N3WxKUlb9t/view	2026	Suggestion	তথ্য ও যোগাযোগ প্রযুক্তি
+9	bn	Guide:talimit	পদার্থবিজ্ঞান – ৩. বিজ্ঞান বিভাগের বিষয়সমূহ (Science Group) — ০১ পদার্থবিজ্ঞান (Physics) গতি, বল, কাজ-শক্তি ও আলোর গুরুত্বপূর্ণ অধ্যায়ভিত্তিক CQ ও MCQ করুন	https://drive.google.com/file/d/1_W8eS-3OxirTgIgU81dwQ-7rz3Yd1-3w/view	2026	Suggestion	পদার্থবিজ্ঞান
+9	bn	Guide:talimit	পদার্থবিজ্ঞান – ৬ পদার্থবিজ্ঞান (Full Suggestion)	https://drive.google.com/file/d/1cV1BuOnRS1rEoTvrwpAHnVhBVVEW-Vxr/view	2026	Suggestion	পদার্থবিজ্ঞান
+9	bn	Guide:talimit	পদার্থবিজ্ঞান – ৭ পদার্থবিজ্ঞান (অধ্যায় ২, ৩ ও ৪)	https://drive.google.com/file/d/1CwRaszBtEPwC3MXL-HSKV2BnvTshOBBg/view	2026	Suggestion	পদার্থবিজ্ঞান
+9	bn	Guide:talimit	পদার্থবিজ্ঞান – ৮ পদার্থবিজ্ঞান (Board & Test Suggestion)	https://drive.google.com/file/d/1Ct0iJ7oFCCVAZUTm57WlNRByTU0fQw9W/view	2026	Suggestion	পদার্থবিজ্ঞান
+9	bn	Guide:talimit	পৌরনীতি ও নাগরিকতা – ২ পৌরনীতি (অধ্যায় ১ ও ২)	https://drive.google.com/file/d/13uklBLEhCvJ85WacKai1kCoYjJE-4VOd/view	2026	Suggestion	পৌরনীতি ও নাগরিকতা
+9	bn	Guide:talimit	ফিন্যান্স ও ব্যাংকিং – ৯ অর্থায়ন ও ব্যাংকিং	https://drive.google.com/file/d/14roqcXAKmwPcbgRjjM6j2i7OlwJE5_DU/view	2026	Suggestion	ফিন্যান্স ও ব্যাংকিং
+9	bn	Guide:talimit	বাংলা ১ম পত্র – ১. আবশ্যিক বিষয়সমূহের সাজেশন PDF (বাংলা, ইংরেজি ও আইসিটি) — ০১ বাংলা ১ম পত্র (Bangla 1st Paper) গদ্য ও পদ্যের গুরুত্বপূর্ণ MCQ, সৃজনশীল প্রশ্ন (	https://drive.google.com/file/d/1uw1ynPM3Tmx7la5kkQkR51VoLpkDUWJr/view	2026	Suggestion	বাংলা ১ম পত্র (বাংলা সাহিত্য)
+9	bn	Guide:talimit	বাংলা ২য় পত্র – ১ বাংলা ২য় পত্র (ব্যাকরণ – পরিচ্ছেদ ৪-১৩)	https://drive.google.com/file/d/1rTImi29seYG_UdKTo8IxTOv9uUrXlyRV/view	2026	Suggestion	বাংলা ২য় পত্র (বাংলা ভাষার ব্যাকরণ ও নির্মিতি)
+9	bn	Guide:talimit	বাংলা ২য় পত্র – ১. আবশ্যিক বিষয়সমূহের সাজেশন PDF (বাংলা, ইংরেজি ও আইসিটি) — ০২ বাংলা ২য় পত্র (Bangla 2nd Paper) ব্যাকরণ অংশ, নির্মিতি, অনুচ্ছেদ, ভাবসম্প্রসারণ	https://drive.google.com/file/d/1L8e_IVtdDRKjuhbC2EhTVjjo__ImR5Tz/view	2026	Suggestion	বাংলা ২য় পত্র (বাংলা ভাষার ব্যাকরণ ও নির্মিতি)
+9	bn	Guide:talimit	বাংলাদেশ ও বিশ্বপরিচয় – ২. সাধারণ গণিত, সাধারণ বিজ্ঞান ও বাংলাদেশ এবং বিশ্বপরিচয় — ০৩ বাংলাদেশ ও বিশ্বপরিচয় (BGS) অধ্যায়ভিত্তিক গুরুত্বপূর্ণ সৃজনশীল (CQ) ও বহু	https://drive.google.com/file/d/1RimVAMcMbDICEiw8tSDkWelXtaWF94GB/view	2026	Suggestion	বাংলাদেশ ও বিশ্বপরিচয়
+9	bn	Guide:talimit	বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা – ১৫ ইতিহাস (অধ্যায় ৯ ও ১০)	https://drive.google.com/file/d/1D2PYqk8Oj6r7cgbqLkDfYM_u5g_-U1cM/view	2026	Suggestion	বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা
+9	bn	Guide:talimit	বিজ্ঞান – ২. সাধারণ গণিত, সাধারণ বিজ্ঞান ও বাংলাদেশ এবং বিশ্বপরিচয় — ০২ সাধারণ বিজ্ঞান (General Science) মানবিক ও ব্যবসায় শিক্ষা বিভাগের জন্য অধ্যায়ভিত্তিক প্রশ	https://drive.google.com/file/d/11L9ny1arKGEb0VblxfxCSbE9HWkry2eJ/view	2026	Suggestion	বিজ্ঞান
+9	bn	Guide:talimit	রসায়ন – ৩. বিজ্ঞান বিভাগের বিষয়সমূহ (Science Group) — ০২ রসায়ন (Chemistry) পদার্থের গঠন, পর্যায় সারণি ও রাসায়নিক বন্ধনের সম্পূর্ণ সমাধান করুন	https://drive.google.com/file/d/19AgbtgboTwTdGmf8lBDNfqr1kWViVMtf/view	2026	Suggestion	রসায়ন
+9	bn	Guide:talimit	রসায়ন – ৪ রসায়ন (Set-1)	https://drive.google.com/file/d/1SDt20Ra_PUI3RbULlG5JexpWwYb43Hfb/view	2026	Suggestion	রসায়ন
+9	bn	Guide:talimit	রসায়ন – ৫ রসায়ন (Set-2)	https://drive.google.com/file/d/1ACQ4itp2lxvj3V7nWfLUFoDiGC9Kbq8_/view	2026	Suggestion	রসায়ন
+9	bn	Guide:talimit	হিসাববিজ্ঞান – ১৩ হিসাববিজ্ঞান (Accounting)	https://drive.google.com/file/d/11c1nmiqL6r6hVDpiNerL1_GYI6-jy7y9/view	2026	Suggestion	হিসাববিজ্ঞান
+12	bn	Guide:hscsupp	ICT – অধ্যায় ১ — তথ্য ও যোগাযোগ প্রযুক্তি : বিশ্ব ও বাংলাদেশ প্রেক্ষিত — ১৩-৭২ — অধ্যায় ১ দেখুন (PDF)	https://drive.google.com/file/d/1_UUx35Nh6mZIQL4W3MdNSjT7wjUDX0q0/view	2027	Supplement	তথ্য ও যোগাযোগ প্রযুক্তি
+12	bn	Guide:hscsupp	ICT – অধ্যায় ২ — কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং — ৭৩-১৪২ — অধ্যায় ২ দেখুন (PDF)	https://drive.google.com/file/d/1-kyztbIY34sJfrmsB6tfvB-56UpaJgqr/view	2027	Supplement	তথ্য ও যোগাযোগ প্রযুক্তি
+12	bn	Guide:hscsupp	ICT – অধ্যায় ৪ — ওয়েব ডিজাইন পরিচিতি এবং HTML — ২৩৯-২৯৬ — অধ্যায় ৪ দেখুন (PDF)	https://drive.google.com/file/d/1pBbQMET_Mf08w5UsVUHSs82DH6jp2BtM/view	2027	Supplement	তথ্য ও যোগাযোগ প্রযুক্তি
+12	bn	Guide:hscsupp	ICT – অধ্যায় ৫ — প্রোগ্রামিং ভাষা — ২৯৭-৩৬৬ — অধ্যায় ৫ দেখুন (PDF)	https://drive.google.com/file/d/13rwJ7LI63yMQ1I_ChgRN35Y5O-_9UwzE/view	2027	Supplement	তথ্য ও যোগাযোগ প্রযুক্তি
+12	bn	Guide:hscsupp	ICT – এইচএসসি পরীক্ষার প্রশ্নপত্র ও উত্তরমালা (বিগত সালের বোর্ড প্রশ্ন) — ৫১৭-৫৫৪ — বোর্ড প্রশ্ন ও উত্তর (PDF)	https://drive.google.com/file/d/13NhHWL9PB_EzcrWajjLIMTVjnoeHSWKU/view	2027	Supplement	তথ্য ও যোগাযোগ প্রযুক্তি
+12	bn	Guide:hscsupp	ICT – তথ্য-ব্যাখ্যা সংবলিত বহুনির্বাচনি অভীক্ষার নির্ভুল উত্তরমালা — ৫৫৫-৫৭৬ — MCQ নির্ভুল উত্তরমালা (PDF)	https://drive.google.com/file/d/1EnjuRPjqiSUdd6Nesop8ZIC7zx0tc9R2/view	2027	Supplement	তথ্য ও যোগাযোগ প্রযুক্তি
+12	bn	Guide:hscsupp	ICT – ব্যবহারিক — ব্যবহারিক ল্যাবওয়ার্ক ও মৌখিক অভীক্ষার প্রশ্নোত্তর — ৪১১-৪৪৬ — ব্যবহারিক গাইড দেখুন (PDF)	https://drive.google.com/file/d/1DB5ntIRnoZCM9LFO-kQuHFdsy8kaDLED/view	2027	Supplement	তথ্য ও যোগাযোগ প্রযুক্তি
+12	bn	Guide:hscsupp	ICT – শীর্ষস্থানীয় কলেজসমূহের টেস্ট পরীক্ষার প্রশ্নপত্র ও উত্তরমালা — ৪৪৯-৪৭৬ — কলেজ প্রশ্ন ও সমাধান (PDF)	https://drive.google.com/file/d/1WXS9o3ZN5j0ZlMipM46TOpmOzm5ekPma/view	2027	Supplement	তথ্য ও যোগাযোগ প্রযুক্তি
+12	bn	Guide:hscsupp	ICT – স্পেশাল মডেল টেস্ট ও উত্তরমালা — ৪৭৭-৫১৬ — স্পেশাল মডেল টেস্ট (PDF)	https://drive.google.com/file/d/1FWbu0gI5uFyKZEqY5Egm2hgzlH92Fe5R/view	2027	Supplement	তথ্য ও যোগাযোগ প্রযুক্তি
+12	bn	Guide:hscsupp	Islamic History & Culture 2nd Paper – ভারত উপমহাদেশে মুঘল শাসন (৩য় অধ্যায়)	https://drive.google.com/file/d/1D-7tdsTdKIwLk_hzCYp-QiE3BySxt-ng/view	2027	Supplement	
+12	bn	Guide:hscsupp	Islamic History & Culture 2nd Paper – ভারতে মুসলিম শাসন প্রতিষ্ঠা (১ম অধ্যায়)	https://drive.google.com/file/d/1orhXSLqcr39T1VOpPl-7YjKnGaXyWk9L/view	2027	Supplement	
+12	bn	Guide:hsctest	English – ইংরেজি (English Test Paper 2027) — ১ম পত্র	https://drive.google.com/file/d/1A7wFOJN08NxaZXX-Uhn5_Zx6XVJPZK3j/view	2027	Test	English for Today
+12	bn	Guide:hsccqmcq	Accounting – হিসাববিজ্ঞান (Accounting)	https://drive.google.com/file/d/19TJrXV6ZiFuid_kgJ8BaBRWWLuWxGz2D/view	2027	Suggestion	
+12	bn	Guide:hsccqmcq	Bangla – বাংলা (Bangla)	https://drive.google.com/file/d/1QJYyzlTneRMJfKUpWtIK6lBg1yr972ZY/view	2027	Suggestion	সাহিত্যপাঠ
+12	bn	Guide:admission	Admission – ছায়ামঞ্চ আইকিউ সামিট (Chayamancha IQ Summit) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১১৬.৫৩ MB)	https://drive.google.com/file/d/1rQuQ7sfsyLkfsF0xDVTOJmUhQNpq-C2P/view	2026	Admission	
+12	bn	Guide:admission	Admission – পদার্থবিজ্ঞান আলোকবিজ্ঞান (HSC + Admission ২০২৬) — সম্পূর্ণ পিডিএফ (২৭৮.১৩ MB)	https://drive.google.com/file/d/1zOA3-4qDi3OahkhAMBVYMuzaWW1__BKv/view	2026	Admission	
+12	bn	Guide:admission	Admission – রসায়ন পর্যায় সারণি (HSC ও Admission) — সম্পূর্ণ পিডিএফ (২৬৮.৯৮ MB)	https://drive.google.com/file/d/1M6zL-6KsBZTC5ZXa4987JJyDhQuIE_zt/view	2026	Admission	
+12	bn	Guide:admission	Admission (Joykoli) – জয়কলি মেডি মডেল টেস্ট (Joykoli Medi Model Test) ২০২৬-২৭ — ৫৩ সেট সম্পূর্ণ পিডিএফ (১৫৮.৪৭ MB)	https://drive.google.com/file/d/16l-bwblCXQzWPbYv4WoxjIBE1sxYONBC/view	2026	Admission	
+12	bn	Guide:admission	Admission Bichitra – জয়কলি গণিত বিচিত্রা ১ম ও ২য় পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (২৪৯.৭৭ MB)	https://drive.google.com/file/d/1PGpt3ySKzIuhXto50Dwg5vxO2yOQbXmA/view	2026	Admission	
+12	bn	Guide:admission	Admission Bichitra – জয়কলি পদার্থ বিচিত্রা ১ম ও ২য় পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৩০৭.৪৬ MB)	https://drive.google.com/file/d/1qGGgZvzhDarQa7oUT6gyzUP4Hi-2CxWB/view	2026	Admission	
+12	bn	Guide:admission	Admission Bichitra – জয়কলি বায়োলজি বিচিত্রা ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৩২৮.৫৩ MB)	https://drive.google.com/file/d/1dN25joKgEZ0INMRZCML9u_PPELb1arp_/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই উদ্ভিদবিজ্ঞান (আজিবুর রহমান স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১২৯.৮৪ MB)	https://drive.google.com/file/d/1y2b01sBDwyuFDC66glxBAGhGlEXXp8K8/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই উদ্ভিদবিজ্ঞান (আবুল হাসান স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৪২.৪৩ MB)	https://drive.google.com/file/d/1k9IZ5aWF8_pjgujMGUqllG5Tla7YIe8k/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই পদার্থবিজ্ঞান ১ম পত্র (তপন স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৯১.১৩ MB)	https://drive.google.com/file/d/1y1Tz_HO6lxE_cPLpEVPWuPhL-YXnEttE/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই পদার্থবিজ্ঞান ১ম পত্র (প্রামাণিক স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৩৫.৬০ MB)	https://drive.google.com/file/d/1U6YbxIenvrHnFGKB26QgmspOS1VHU62V/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই পদার্থবিজ্ঞান ২য় পত্র (ইসহাক স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৩২.৪৮ MB)	https://drive.google.com/file/d/1OpT6wqZi6PVRznJm86VyAklp8BvbJ_Zg/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই পদার্থবিজ্ঞান ২য় পত্র (তপন স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৯৪.৬২ MB)	https://drive.google.com/file/d/1Gssb8sks8xjNCxY7hjrL9kILxE_FrhLA/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই পদার্থবিজ্ঞান ২য় পত্র (প্রামাণিক স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৪২.২১ MB)	https://drive.google.com/file/d/1yuK2f_kAcHjuKFIIBLEN3sska88ZRgAU/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই প্রাণিবিজ্ঞান (আব্দুল আলীম স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৩৮.৪৩ MB)	https://drive.google.com/file/d/1LaMV6kUrJP_NRIo4zV4ZmJ6C7rIyy9GB/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই প্রাণিবিজ্ঞান (আশরাফ স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১০২.৪৬ MB)	https://drive.google.com/file/d/1Y7ibuTKI35OxChiQ1YGpmiJ91viP28j4/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই প্রাণিবিজ্ঞান (গাজী আজমল স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৪৯.১২ MB)	https://drive.google.com/file/d/1ZbSziBzrWq-sx8o-DB2pdRU93qWbDebS/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই প্রাণিবিজ্ঞান (মাজেদা ম্যাম) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৬৪.৩৪ MB)	https://drive.google.com/file/d/15P61lrIvUe_T4HrxNMsJunMrR9ta73eD/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই রসায়ন ১ম পত্র (কবির স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৩৯.০৫ MB)	https://drive.google.com/file/d/1SGL1IkEqTsXj4nuVc4wEMtrw6crGZuMz/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই রসায়ন ১ম পত্র (গুহ স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৫৪.২৪ MB)	https://drive.google.com/file/d/1z5CD6B7oRt034Ted7wipdFiKk3bLT-JN/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই রসায়ন ২য় পত্র (কবির স্যার) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৩১.০৯ MB)	https://drive.google.com/file/d/1FPG2i4gekwUD5MLKKpYCQrVVzAFV3C7J/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – উন্মেষ লাল-সবুজে দাগানো বই রসায়ন ২য় পত্র (হাজারী নাগ) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১২৭.৩৪ MB)	https://drive.google.com/file/d/1M6yB2fcCFxPYEU7Mm6lkUgGoZAom-ZXY/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – ১ম অধ্যায় — কোষ ও এর গঠন (Cell and its Structure) — ডাউনলোড করুন	https://drive.google.com/file/d/1nlt_hNpKrHfQF4cylPqsvaZI-czdUX2G/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – ১০ম অধ্যায় — উদ্ভিদ প্রজনন (Plant Reproduction) — ডাউনলোড করুন	https://drive.google.com/file/d/18IgsaJDIfXbk59H8zHYEJ-Ow-aWKvEus/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – ১১তম অধ্যায় — জৈবপ্রযুক্তি (Biotechnology - টিস্যু কালচার ও রিকম্বিনেন্ট DNA) — ডাউনলোড করুন	https://drive.google.com/file/d/11Q-toPhhBMcoFs2lJPnvLRk8XDIae8l5/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – ১২তম অধ্যায় — জীবের পরিবেশ, বিস্তার ও সংরক্ষণ (Ecology and Conservation) — ডাউনলোড করুন	https://drive.google.com/file/d/1ZujHj9bvazVQKPMQJUNJqW4F6uON4r_X/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – ২য় অধ্যায় — কোষ বিভাজন (Cell Division - মাইটোসিস ও মিয়োসিস) — ডাউনলোড করুন	https://drive.google.com/file/d/1VtkYcJaFvvmGPcLCY83HF0qWFbHkUgzB/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – ৩য় অধ্যায় — কোষ রসায়ন (Cell Chemistry - কার্বোহাইড্রেট, প্রোটিন, লিপিড) — ডাউনলোড করুন	https://drive.google.com/file/d/1SPImcAzpghvbbwMDaBPPEQj6vHIMnZ3Q/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – ৪র্থ অধ্যায় — অণুজীব (Microorganisms - ভাইরাস, ব্যাকটেরিয়া, ম্যালেরিয়া) — ডাউনলোড করুন	https://drive.google.com/file/d/1M0fleLO71zZ4oTKV3qEAJYs37QR41f73/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – ৫ম অধ্যায় — শৈবাল ও ছত্রাক (Algae and Fungi) — ডাউনলোড করুন	https://drive.google.com/file/d/1Cu7AO_NRYnTU67tVcUJePeTGE8TPXi8M/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – ৬ষ্ঠ অধ্যায় — ব্রায়োফাইটা ও টেরিডোফাইটা (Bryophyta and Pteridophyta) — ডাউনলোড করুন	https://drive.google.com/file/d/1_C6AsAH24pEA_hqkmwGkWNNz6_lOx4SL/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – ৭ম অধ্যায় — নগ্নবীজী ও আবৃতবীজী উদ্ভিদ (Gymnosperms and Angiosperms) — ডাউনলোড করুন	https://drive.google.com/file/d/1SX_6qpHSmfBcEOUgqlo8KiTqJW2Lp7dI/view	2026	Admission	
+12	bn	Guide:admission	Admission Dagano – ৯ম অধ্যায় — উদ্ভিদ শারীরতত্ত্ব (Plant Physiology - সালোকসংশ্লেষণ, শ্বসন) — ডাউনলোড করুন	https://drive.google.com/file/d/1Y4di8LKWv36it7-ua1RhwdqFsT0bhz9Q/view	2026	Admission	
+12	bn	Guide:admission	Admission English – Unlocking Vocabulary (3000+ Unique MCQ সংস্করণ) — সম্পূর্ণ পিডিএফ (১৫৯.৮১ MB)	https://drive.google.com/file/d/1Q-O9EGgyysoOb_G9WQy6WIM4FLVc0lyW/view	2026	Admission	
+12	bn	Guide:admission	Admission English – Unlocking Vocabulary (২য় সংস্করণ — মূল বই) — সম্পূর্ণ পিডিএফ (১৩১.১৩ MB)	https://drive.google.com/file/d/1QiApOLOeAIJWevp7EAxywC-aBRYh6pb6/view	2026	Admission	
+12	bn	Guide:admission	Admission English – উদ্ভাস এইচএসসি প্যারালাল টেক্সট ইংরেজি ২য় পত্র (পরীক্ষা ২০২৭) — সম্পূর্ণ পিডিএফ (১৭৭.০৬ MB)	https://drive.google.com/file/d/1s1ooqP5BrqXDg_0aMJI3gGc6sFSUtF4A/view	2026	Admission	
+12	bn	Guide:admission	Admission English – জয়কলি এক্সাম ইংলিশ ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৪৭৬.৩০ MB)	https://drive.google.com/file/d/1RRBaBIjytcVppVzcScVcrodXdpISpbEC/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – অর্ণব'স GK Special Model Test ২০২৬-২৭ (৬,০০০+ MCQ) — সম্পূর্ণ পিডিএফ (৬৪.০০ MB)	https://drive.google.com/file/d/1xSRrsRxS8kCc5P5LIGH9Cq3Eo5BfAs_o/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – আলাল'স জিকে ফাইনাল আওয়ার (Final Suggestion 2026) — সম্পূর্ণ পিডিএফ (১০০.৪০ MB)	https://drive.google.com/file/d/1kDNBBYGrYv-IRo3Y4j-svtnjJH_WThwE/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – আলাল'স সাম্প্রতিক Hour (জানুয়ারি ২০২৫–সেপ্টেম্বর ২০২৬) — সম্পূর্ণ পিডিএফ (৩২.২৪ MB)	https://drive.google.com/file/d/1PgE8zZRLQ66H5EgHGuIyVr90QqSnBPwU/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – আসপেক্ট সাম্প্রতিক নেটওয়ার্ক (বাংলাদেশ ও আন্তর্জাতিক ২০২৬) — সম্পূর্ণ পিডিএফ (৪৩.৭৭ MB)	https://drive.google.com/file/d/13LcUWmZ5vdVph5iIRX3Vy36PvgEDjpRt/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – উন্মেষ জিকে আপডেট (অক্টোবর ২০২৬-২৭) — সম্পূর্ণ পিডিএফ (৩৪.৫৩ MB)	https://drive.google.com/file/d/1bXeba25SsUXQ_4Fz8yjF8_eVT6lp2v8R/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – উন্মেষ জিকে আপডেট (নভেম্বর–ডিসেম্বর ২০২৬) — বাংলাদেশ ও আন্তর্জাতিক বিষয়াবলি (৭.৬৩ MB)	https://drive.google.com/file/d/1JYaJ6QrO3QAnUurNgDc0VL8pi4Ip1LdF/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – জোবায়ের সাধারণ জ্ঞান মডেল টেস্ট BOSS ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৮২.৭৩ MB)	https://drive.google.com/file/d/1HHICjYBZMBm-P5kwttZcKI47jOo2snfq/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – জোবায়ের সাম্প্রতিক ক্যাপসুল ১ (২০২৬) — সম্পূর্ণ পিডিএফ (২৪.৮২ MB)	https://drive.google.com/file/d/1akzOAIyqvNQCY5-lGkJXKHxknzP66isK/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – জোবায়ের সাম্প্রতিক ক্যাপসুল ২ (২০২৬) — সম্পূর্ণ পিডিএফ (১২.৭০ MB)	https://drive.google.com/file/d/1dj6bSgoTqcc5Fap9rm43WUligkZfgGkP/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – জোবায়ের সাম্প্রতিক ক্যাপসুল ৩ (Jubayer Samprotik Capsule 3 — ২০২৬) — সম্পূর্ণ পিডিএফ (২১.২১ MB)	https://drive.google.com/file/d/1KXaU9McPN7nCjN01foCDC_7-lqyRbkyU/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – জোবায়ের সাম্প্রতিক ক্যাপসুল ৪ (২০২৬) — সম্পূর্ণ পিডিএফ (১৭.১৮ MB)	https://drive.google.com/file/d/1NpvafgUr02l8B-hkd2Qm7hPNf6QCHACs/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – জোবায়ের'স জিকে (Jubayer's GK) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (২১৬.২৬ MB)	https://drive.google.com/file/d/1Vbj2VZJU1HnY5G8vcZZdYXKsMb7PRbPE/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – দাগানো উন্মেষ জিকে আপডেট (সেপ্টেম্বর–অক্টোবর ২০২৬) — সম্পূর্ণ পিডিএফ (২৬.০৭ MB)	https://drive.google.com/file/d/19mKESAVS-eS5aI38E3hKTwwZqP01aI5L/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – মিহির'স সাম্প্রতিক হাইভোল্টেজ (জুলাই ২০২৪–নভেম্বর ২০২৬) — সম্পূর্ণ পিডিএফ (৩০.৩৪ MB)	https://drive.google.com/file/d/1sOQKQvY-oYmrqXZlCLtSUssYy4WwycmO/view	2026	Admission	
+12	bn	Guide:admission	Admission GK – সাধারণ জ্ঞান শর্ট সাজেশন ALL IN ONE (জোবায়ের'স সিরিজ) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১২১.১৬ MB)	https://drive.google.com/file/d/1rwLLZeiRTHfxgN_cat4KHJqErsvpm6vQ/view	2026	Admission	
+12	bn	Guide:admission	Admission Question Bank – CU Question Bank (সম্পূর্ণ পিডিএফ বুক) — উদ্ভাস	https://drive.google.com/file/d/1_BHl793PM-WHwnN4FCzllaAgaLv551p0/view	2026	Admission	
+12	bn	Guide:admission	Admission Question Bank – CU Question Bank 2025-26 সংস্করণ — উদ্ভাস	https://drive.google.com/file/d/1ox3vvF_0XNc2FmKEkXe5RdPyR5-XXVCT/view	2026	Admission	
+12	bn	Guide:admission	Admission Question Bank – উদ্ভাস ঢাবি ক ইউনিট প্রশ্নব্যাংক ও মডেল টেস্ট ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৭৩.৬৫ MB)	https://drive.google.com/file/d/113PSHq69Zcy78S-QGmtt67ACmej9xn9X/view	2026	Admission	
+12	bn	Guide:admission	Admission Question Bank – উদ্ভাস সাস্ট (SUST) প্রশ্নব্যাংক ও মডেল টেস্ট ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৯৬.০২ MB)	https://drive.google.com/file/d/16H6vlE0YyW1drTSLSJ9pxo7C4STijega/view	2026	Admission	
+12	bn	Guide:admission	Admission Question Bank – পানকৌড়ি চবি A ইউনিট প্রশ্নব্যাংক (CU A Unit Question Bank) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৩০.৬৩ MB)	https://drive.google.com/file/d/1d6tCjD1pqiLtZzxaXQzIn95li1-h6JoB/view	2026	Admission	
+12	bn	Guide:admission	Admission Question Bank – পানকৌড়ি জাবি A ইউনিট প্রশ্নব্যাংক (JU A Unit Question Bank) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১২০.১৬ MB)	https://drive.google.com/file/d/14mO8kzPID1oEfr5cnf-BgayaR3GMcor9/view	2026	Admission	
+12	bn	Guide:admission	Admission Question Bank – পানকৌড়ি জাবি D ইউনিট প্রশ্নব্যাংক (JU D Unit Question Bank) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৯২.৮৫ MB)	https://drive.google.com/file/d/1P4M4l4C1rMk0N32rfofknTHBk2bavS1k/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ০১	https://drive.google.com/file/d/12RU5B_UKs2UYt2t8Wp6rbljXnPeYfS3u/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ০২	https://drive.google.com/file/d/1cL7tTKarlAfRj1BHJznFbLOVG6JBzv0h/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ০৩	https://drive.google.com/file/d/1BaNz8Uqvbp-OebZuKEgIPEX7rWOE-dNI/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ০৪	https://drive.google.com/file/d/1tYxDQZFEP69qQs99yW-OuWiPcFRfm_Zw/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ০৫	https://drive.google.com/file/d/1-iT3-LDv0j-EPKGAU0PrFHSOxn39FEzH/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ০৬	https://drive.google.com/file/d/1A6Lg8RHSTGzCwFoeWpVSo0k0VQdnZSTR/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ০৭	https://drive.google.com/file/d/1EnHi6M4uuKWGDpryvmE3Gmh43YDAd_Lc/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ০৮	https://drive.google.com/file/d/1n0Pvw4v5bjCIndGxh0dISpTe2Azvi4Ip/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ০৯	https://drive.google.com/file/d/1XTUSzux9zQdSDX9v3Dlbh0tG1b3OjD3-/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ১০	https://drive.google.com/file/d/1U75rqlNQaL2T6_radCoE0RBme7jtuZjD/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ১১	https://drive.google.com/file/d/1d3wpT0NdrX6jcmKy-l4kdfcPZYQmkOgP/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং উইকলি সল্যুশন বুক — ১২	https://drive.google.com/file/d/1uZ4m3zdVywvH0bx7xH9S1mPkCFmp4t0N/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং কনসেপ্ট বুক উচ্চতর গণিত ১ম পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (২৪২.৪৭ MB)	https://drive.google.com/file/d/1Kx3IVkfSS5ASn77rieOGr2MQbMZjfNZH/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং কনসেপ্ট বুক রসায়ন ২য় পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৫৪.৪৩ MB)	https://drive.google.com/file/d/17-BYbYd2iHIafi4MCnvL3b6DjfTW8741/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – উদ্ভাস ইঞ্জিনিয়ারিং মাস্টার প্রশ্নব্যাংক উচ্চতর গণিত ২০২৭ — সম্পূর্ণ পিডিএফ (২৮৫.৪৪ MB)	https://drive.google.com/file/d/1p1hKiUH1vL8KFzN7BADOITa9O9Yj3PJJ/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – জয়কলি বুয়েট গণিত ১ম ও ২য় পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৩৬৮.৪৬ MB)	https://drive.google.com/file/d/1KUwLS8bnNay1qgRI3DZiT7gQwMWYjf86/view	2026	Admission	
+12	bn	Guide:admission	Engineering Admission – জয়কলি বুয়েট রসায়ন ১ম ও ২য় পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৩৯১.১৬ MB)	https://drive.google.com/file/d/1c8Smee2Lj2Kg230zCZMa-K-HvjNn8Y0O/view	2026	Admission	
+12	bn	Guide:admission	GST Admission – জয়কলি GST Aid ভর্তি সহায়িকা ২০২৬-২৭ (বিজ্ঞান বিভাগ) — সম্পূর্ণ পিডিএফ (৩৮৮.৬২ MB)	https://drive.google.com/file/d/1ukai9QQ2lPDKrDjBn2zJhFKxW5yW8Qyi/view	2026	Admission	
+12	bn	Guide:admission	HSC Parallel Text – উদ্ভাস এইচএসসি প্যারালাল টেক্সট বাংলা ২য় পত্র (পরীক্ষা ২০২৭) — সম্পূর্ণ পিডিএফ (১৫৬.৩৭ MB)	https://drive.google.com/file/d/15Cc8lHwd8sNtlfOUlwoL0kZF_2L2GMva/view	2026	Admission	
+12	bn	Guide:admission	HSC Parallel Text – উদ্ভাস প্যারালাল টেক্সট উচ্চতর গণিত ২য় পত্র — ৩য় অধ্যায়: জটিল সংখ্যা (৩০.২২ MB)	https://drive.google.com/file/d/1B6Z80Trak-zxo0gh2NMoy5bmqHjs98dD/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Biology 01 (Part 02) — Bangla (12.30 MB)	https://drive.google.com/file/d/1BALhUJ1usVzVCnavvfR68yBbxyG6oL3A/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Biology 02 (Part 02) — Bangla (9.24 MB)	https://drive.google.com/file/d/1aTd3dLZqFHGHEaFcLYXTgJ2ygvZR5Ypy/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Biology 03 (Part 02) — Bangla (10.88 MB)	https://drive.google.com/file/d/1LUHAt75OoMtlA4xgv3Z02K1LACMNcwn6/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Biology 04 (Part 01) — Bangla (9.46 MB)	https://drive.google.com/file/d/1LBKFkjNKRxJJnK3wLVZ8-sXn-A2zryzP/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Biology 04 (Part 02) — Bangla (16.17 MB)	https://drive.google.com/file/d/1CnJ6V1C_TTvPy8AVSP9FJIpYxl9GRKm3/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Biology 05 (Part 02) — Bangla (6.42 MB)	https://drive.google.com/file/d/1ayp5Qe-LewLmF4QdcHZZkRMsxUp13CVg/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Chemistry 01 (Part 01) — Bangla (10.47 MB)	https://drive.google.com/file/d/1Pmqi03tSf_xD_dxCSFpHeo6UHLxhX2Ys/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Chemistry 01 (Part 02) — Bangla (8.43 MB)	https://drive.google.com/file/d/1YXYiDXQZjkI_IY6UlXSIXWw3iHT6KKw9/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Chemistry 02 (Part 02) — Bangla (10.01 MB)	https://drive.google.com/file/d/1Djk9MXkv6cZq1LQxBQ07sx6-N2HU5hHA/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Chemistry 03 (Part 01) — Bangla (9.23 MB)	https://drive.google.com/file/d/1JJH1HiZlvEok1MmWM6lSIGVrdV3Oejtu/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Chemistry 03 (Part 02) — Bangla (13.67 MB)	https://drive.google.com/file/d/1NHBukjxhfGexBSBTI1LAkPS3hkb62gTt/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Chemistry 04 (Part 01) — Bangla (9.75 MB)	https://drive.google.com/file/d/1RJCGBelcu_7QfnGamcLymQZdtsCsrcaU/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Chemistry 04 (Part 02) — Bangla (14.24 MB)	https://drive.google.com/file/d/12gk7eBjzQE4ihMLFw10WzzeYdwlpBzX8/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Chemistry 05 (Part 01) — Bangla (12.65 MB)	https://drive.google.com/file/d/1lXIC3U65i6h4vTtdVFmaIaSX3IYhNUAB/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Chemistry 05 (Part 02) — Bangla (11.20 MB)	https://drive.google.com/file/d/19aOwBGgymgr-ELYSfyyeCKkkEmk1u201/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class GK 01 (Part 01+02) — Bangla (11.02 MB)	https://drive.google.com/file/d/1FjO_u8TA9MYv1mS5xMbIZvJMf73KDUfV/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class GK 02 (Part 01+02) — Bangla (14.18 MB)	https://drive.google.com/file/d/121ABVrhqGk8k9bR8p_4LX4VtKO9JG1_F/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Physics 01 (Part 01+02) — Bangla (12.48 MB)	https://drive.google.com/file/d/1k9D2_CsYKc2hNtxpEU_IvR0GYe5NBuaO/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Physics 02 (Part 01+02) — Bangla (12.37 MB)	https://drive.google.com/file/d/1mKU5IrfHIqADqn1BFWyHMpcwpZmwM8wu/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Physics 04 (Part 01+02) — Bangla (9.14 MB)	https://drive.google.com/file/d/1G1pC37nkO_cahkFP_Uv3I9Spl2kvVl3d/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – Marathon Live Class Physics 05 (Part 01+02) — Bangla (13.52 MB)	https://drive.google.com/file/d/1CnT0DsHFcyTAZI3tWm1-sgnN9NEYr8DE/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০১: কোষ ও এর গঠন — আবুল হাসান স্যার	https://drive.google.com/file/d/1lyfV0hoNqJKaYE5pFSS0d8y_Fz8jlX7S/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০১: কোষ ও এর গঠন — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1v_2bQm1NE-q4IaT9Zf2SIi1Gov6Yl9Ug/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০২: কোষ বিভাজন — আব্দুল আলীম স্যার (বিকল্প কপি)	https://drive.google.com/file/d/1ERaq8qaNn-7l9_dJIhArbwymx8ISiISm/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০৩: কোষ রসায়ন — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1eY1LYuOLlohXS2yy178xHMmym3mfYXi0/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০৪: অণুজীব — আবুল হাসান স্যার	https://drive.google.com/file/d/1K0OOZhDN_s06JjfOtbyz9FFECMkr3wKB/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০৪: অণুজীব — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1kXFgFL-nbdjMSizwhlATEJ6gl__ZYVau/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০৫: শৈবাল ও ছত্রাক — আব্দুল আলীম স্যার	https://drive.google.com/file/d/17MZR7CjIfz2KJH3t2GRoB6ROc3BBMXIO/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০৬: ব্রায়োফাইটা ও টেরিডোফাইটা — আবুল হাসান স্যার	https://drive.google.com/file/d/1PgM2qaDOHxDQ5u023F70I9gLgfWPipGD/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০৬: ব্রায়োফাইটা ও টেরিডোফাইটা — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1lXeUMlHvMYtsGUTpAzx754aR-ijUHaZm/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০৭: নগ্নবীজী ও আবৃতবীজী উদ্ভিদ — আবুল হাসান স্যার	https://drive.google.com/file/d/1DL7jXPtyf8UJH4FZ9eiAwd02AG3ddc4a/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০৭: নগ্নবীজী ও আবৃতবীজী উদ্ভিদ — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1D1mgFsKriDqZ9mCAiNqbgp1btvW-cWiT/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০৮: টিস্যু ও টিস্যুতন্ত্র — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1q-fudb2jM31LCKU50wadFtcbmSY9jw-P/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ০৯: উদ্ভিদ শারীরতত্ত্ব — আবুল হাসান স্যার	https://drive.google.com/file/d/1oLhDSPshRwCv5ZSN9tFObnrwrffOkBHy/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১: পরিবেশ রসায়ন — হাজারী স্যার	https://drive.google.com/file/d/1K_pWfz9qNDbOy230gSqWGfbB4cn9Nc2k/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১: প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1BnIa3S7mBnpV5E8M5_JHOLKwlWz2YKKr/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১: প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস — গাজী আজমল স্যার	https://drive.google.com/file/d/10ovB7EdMSK7fCHQrfDyQvly7ee21ZNJv/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১: ভৌত জগৎ ও পরিমাপ — ইসহাক স্যার	https://drive.google.com/file/d/1wbP7NDwJEOF-G0O2qHpkor-6EzeM6065/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১: ল্যাবরেটরির নিরাপদ ব্যবহার — হাজারী স্যার	https://drive.google.com/file/d/1ocHNT5_Zan2ywHZTGtvDV0-8T33txsDO/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১০: আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব (সংস্করণ ১) — ইসহাক স্যার	https://drive.google.com/file/d/1qt6mg21Ry9i85e1d8sAxvF06JHa5eRGt/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১০: আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব (সংস্করণ ২) — ইসহাক স্যার	https://drive.google.com/file/d/1KHUkItMnbQacTmfn9b3J7e2v-84eSNLf/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১০: উদ্ভিদ প্রজনন — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1dUL_D0udVmk-zNezlPfx8p_CMqyceYzM/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১১: জিনতত্ত্ব ও বিবর্তন — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1uSxucldo6b9ltZQo7YTIv9mvQkOd_VuD/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১১: জিনতত্ত্ব ও বিবর্তন — গাজী আজমল স্যার	https://drive.google.com/file/d/12xzvoImu0Ng8FLW0MB08MaZ2qzHlr10r/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১১: জীবপ্রযুক্তি — আবুল হাসান স্যার	https://drive.google.com/file/d/1YWUZpwPPKE1kS8KM2tWi3wZwiuXmalyP/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১১: জীবপ্রযুক্তি — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1FO7mme3C_nbfYrN0uy-rQ4m0htnaFeUn/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১২: জীবের পরিবেশ, বিস্তার ও সংরক্ষণ — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1Uyvn1hBjH66PJ9Lizsa7zmLv0z8Bljny/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১২: প্রাণীর আচরণ — আব্দুল আলীম স্যার	https://drive.google.com/file/d/19HeIC6zT1NdatpTt1wOoxPlCckhDJJkD/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ১২: প্রাণীর আচরণ — গাজী আজমল স্যার	https://drive.google.com/file/d/18ThgY2NS5LfTqu4QZwduXcBlhGuouXut/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ২: গুণগত রসায়ন — হাজারী স্যার	https://drive.google.com/file/d/191u1ENt7Iy3YKN0R2B37bzB7au2KQSWM/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ২: জৈব রসায়ন — হাজারী স্যার	https://drive.google.com/file/d/1UEJIn03B3fiQ3sJCeAwZ1cn4V1g78kvn/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ২: প্রাণীর পরিচিতি — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1ydcuzjYcbkf_asigqZLFYNxs5z-vJVZI/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ২: প্রাণীর পরিচিতি — গাজী আজমল স্যার	https://drive.google.com/file/d/1RDGxM8bfCW20KLzQpYRJ5ou3Is1srX8N/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৩: পরিপাক ও শোষণ — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1CndGhmYrAXSzJxWH1PL9BVZaR6RmX5oi/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৩: পরিপাক ও শোষণ — গাজী আজমল স্যার	https://drive.google.com/file/d/1ujr4BaLpHZ0tbOIUsEYj2ufczRQfkbia/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৩: পরিমাণগত রসায়ন — হাজারী স্যার	https://drive.google.com/file/d/1tIgPjBpHKMNibcr03enaoSyMjz2zY3Z_/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৪: তড়িৎ রসায়ন — হাজারী স্যার	https://drive.google.com/file/d/1VttOtniudi_H5aHC_WSVBvr1p765TmwD/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৪: নিউটনীয় বলবিদ্যা — ইসহাক স্যার	https://drive.google.com/file/d/1SDwZMznDT_89CnEzp_UtiL8yQNIpBYUa/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৪: রক্ত ও রক্ত সঞ্চালন — আব্দুল আলীম স্যার	https://drive.google.com/file/d/13Yw1VabJZqN9H2emA1TXLNlLn_fzN76z/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৪: রক্ত ও সঞ্চালন — গাজী আজমল স্যার	https://drive.google.com/file/d/1WmKgjZWETakm2SX03JvKka5xyyYBpcUt/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৫: অর্থনৈতিক রসায়ন — হাজারী স্যার	https://drive.google.com/file/d/1Q1Rfyg9Tq13dZEAVFxHCKnlh56MBLgpK/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৫: কর্মমুখী রসায়ন — হাজারী স্যার	https://drive.google.com/file/d/1ubv4muP92_WDCNzg6YO2TAh1DEh6dfAO/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৫: কাজ, শক্তি ও ক্ষমতা — ইসহাক স্যার	https://drive.google.com/file/d/15e9fUMcIEf89asOjyROAHxS7h2sTf7le/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৫: মানব শারীরতত্ত্ব (শ্বসন ও শ্বাসক্রিয়া) — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1FXeTBtPsacL2nbSoZcWMexmfo7zVkux0/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৬: বর্জ্য ও নিষ্কাশন — গাজী আজমল স্যার	https://drive.google.com/file/d/1y-W9STWOMPlaeAyO2MtT6tMdt3S7RyzK/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৬: মহাকর্ষ ও অভিকর্ষ — ইসহাক স্যার	https://drive.google.com/file/d/1wHYkeLqmT-KWei475kb-Cn9H1sKCtBN1/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৭: চলন ও অঙ্গচালনা — আব্দুল আলীম স্যার	https://drive.google.com/file/d/19Rh6OfLRH_qCsAVWuM603ONDxwSsNQQy/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৭: চলন ও অঙ্গচালনা — গাজী আজমল স্যার	https://drive.google.com/file/d/1WSMn2NiAer-YsRsY212GXO02aynAv0uo/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৭: পদার্থের গাঠনিক ধর্ম (সংস্করণ ১) — ইসহাক স্যার	https://drive.google.com/file/d/1H18R89R9qbR_pkHHWRLfTZoaFFxehJHz/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৭: পদার্থের গাঠনিক ধর্ম (সংস্করণ ২) — ইসহাক স্যার	https://drive.google.com/file/d/1HHSMug9V6zt1RhmDGwoScmUUqaaWpd84/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৮: পর্যাবৃত্ত গতি — ইসহাক স্যার	https://drive.google.com/file/d/1dm6UrGdh2Nx2NasNmEvTnIw2L-GyJ4XO/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৮: সমন্বয় ও নিয়ন্ত্রণ — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1m3QVj6kPYsHaIS2yEi7ZbXToCYk8XowH/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৯: তরঙ্গ — ইসহাক স্যার	https://drive.google.com/file/d/11VDgIY7_t0unTeAOvYCs4JeBJ4AMMEQP/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৯: মানব জীবনের ধারাবাহিকতা — আব্দুল আলীম স্যার	https://drive.google.com/file/d/1dKVYVFBBeEd6kHZe1FYKuLArKzWEZ-Lr/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – অধ্যায় ৯: মানব জীবনের ধারাবাহিকতা — গাজী আজমল স্যার	https://drive.google.com/file/d/1bLlX20n7bYQvcA5eMJ8ApHkRVc3_HMwC/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস মেডিকেল মাস্টার প্রশ্নব্যাংক ইংরেজি ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১২৭.৩৯ MB)	https://drive.google.com/file/d/1JgJbkDI0F3RvLVoSAAykIcHvxUtFcq9Z/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস মেডিকেল মাস্টার প্রশ্নব্যাংক পদার্থবিজ্ঞান ২০২৫-২৬ সংস্করণ — সম্পূর্ণ পিডিএফ (২৬২.৩৮ MB)	https://drive.google.com/file/d/1z29RSoc3G0936ztwYvPXgm-1uFVQYVN2/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস মেডিকেল মাস্টার প্রশ্নব্যাংক পদার্থবিজ্ঞান ২০২৬-২৭ সংস্করণ — সম্পূর্ণ পিডিএফ (৩৪৮.৮৬ MB)	https://drive.google.com/file/d/14M2Th8f3w6BPheQpryQJjY66aQCt5Ld-/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস মেডিকেল মাস্টার প্রশ্নব্যাংক রসায়ন ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (২৯১.১৫ MB)	https://drive.google.com/file/d/1R-LtA_5YorXN2sRi5xDkhtC6McUvJApf/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস-উন্মেষ মেডিকেল উইকলি সল্যুশন বুক — ০২	https://drive.google.com/file/d/19HWYuX8fu07gezENlBHfjLiEsYU4EREz/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস-উন্মেষ মেডিকেল উইকলি সল্যুশন বুক — ০৪	https://drive.google.com/file/d/1nwNOoe8WP3rHzsAv9gPjW5NI-XhU8Gsb/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস-উন্মেষ মেডিকেল উইকলি সল্যুশন বুক — ০৫	https://drive.google.com/file/d/15SOcqU4lpnVISlTs8mL-NEvamMZD6QqN/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস-উন্মেষ মেডিকেল উইকলি সল্যুশন বুক — ০৭	https://drive.google.com/file/d/1c5n3Lq896sklyzgycrtHQibdEhVTKAIs/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস-উন্মেষ মেডিকেল উইকলি সল্যুশন বুক — ০৮	https://drive.google.com/file/d/1SUU3IKZeKqs-VCvcLcrEUT0jOnwsMwql/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস-উন্মেষ মেডিকেল উইকলি সল্যুশন বুক — ০৯	https://drive.google.com/file/d/14tTqG500jC3w4kTA6FY2R5kw8xqanUj9/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস-উন্মেষ মেডিকেল উইকলি সল্যুশন বুক — ১০	https://drive.google.com/file/d/187jRsJF1C-9GCKmACVe4t8T-Nqv4hwTe/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উদ্ভাস-উন্মেষ মেডিকেল উইকলি সল্যুশন বুক — ১১	https://drive.google.com/file/d/1oJJFpEncNEwODSeoHceDpc9XGzKos0xK/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উন্মেষ মেডিকেল পেপার ফাইনাল সল্যুশন বুক ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১১০.৩৮ MB)	https://drive.google.com/file/d/1Xq38qogymdA05VgArXs9F8oLVFISHpJA/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উন্মেষ মেডিকেল ফাইনাল টাচ বুক (Unmesh Medical Final Touch Book) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৯৭.৭১ MB)	https://drive.google.com/file/d/1CKkzOqGkoD3gQU4XmV9iOckZKp6_T2tO/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – উন্মেষ মেডিকেল সাবজেক্ট ফাইনাল সল্যুশন বুক ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৬৬.৪৬ MB)	https://drive.google.com/file/d/1SDP7vohoQw2Vo3SrobPpep7TGXskRckM/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – জীববিজ্ঞান ক্লাস নোট — হৃৎপিণ্ডের আগে পর্যন্ত (9.54 MB)	https://drive.google.com/file/d/1mvcVmf0daccWooaSmPpzJleJmQN88RZP/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – জীববিজ্ঞান ম্যারাথন ক্লাস নোট — অতিরিক্ত ফাইল (16.99 MB)	https://drive.google.com/file/d/1AdGOEQP6RgVJEs1hSOU6ZpHfIZRkyxUE/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – দাগানো বই (বিশেষ অংশ) — গাজী আজমল স্যার	https://drive.google.com/file/d/1q4WVZkHJjzG_zn3KVpAEIoG6DTBCEI9l/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – পূর্ণাঙ্গ ই-বুক — রেটিনা মেডিকেল প্র্যাকটিস বুক (Retina Practice Book - Full PDF) পদার্থ, রসায়ন, জীববিজ্ঞান, ইংরেজি ও জিকে সমন্বিত সম্পূর্ণ	https://drive.google.com/file/d/1tA73j3uOlApttSpR-gcC1v6FEPapcvbx/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – মেডিকেল জিকে আন্তর্জাতিক বিষয়াবলি ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৬১.৩০ MB)	https://drive.google.com/file/d/1dfO0QmXJSLk2yU1YthVJGE_Qe3y6LmHB/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – মেডিকো ইংরেজি ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৪১৭.৬৬ MB)	https://drive.google.com/file/d/19hWDweopwDhXUeG-IJXHS8KC5hWWkvCK/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – মেডিকো জিকেই কুইক রিভিশন (Medico GKE Quick Revision) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৮৮.৬৪ MB)	https://drive.google.com/file/d/1v5rmSJ3wut7t0iRSOEBFXi83YYnM_eMB/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – মেডিকো প্র্যাকটিস বুক পদার্থবিজ্ঞান ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (২৪৯.৯৩ MB)	https://drive.google.com/file/d/1BWAW0ZlffEtOAwveIvtFso_7OQ-4IlWC/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – মেডিকো প্র্যাকটিস বুক প্রাণিবিজ্ঞান ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৬১.১৫ MB)	https://drive.google.com/file/d/1BS3gQwQhLzEPIJd7MP533in5Isgx_u79/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – মেডিকো মেডিকেল প্রশ্নব্যাংক ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৩০৫.০৩ MB)	https://drive.google.com/file/d/11yO-2x6S0hin75IPk7ILJLPuI4EI2zVZ/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – মেডিকো সাধারণ জ্ঞান বাংলাদেশ বিষয়াবলি ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৩০৫.৯৩ MB)	https://drive.google.com/file/d/1FT1A4jm9Q8m_-Eu6CF7hZkeJuYxnrKbv/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – রেটিনা অনুশীলনীর প্রশ্ন ও সমাধান জীববিজ্ঞান ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৮৪.৬৫ MB)	https://drive.google.com/file/d/18BLBq06hE42wZrLvenaTc2GhbfdQpzgS/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – রেটিনা অনুশীলনীর প্রশ্ন ও সমাধান রসায়ন ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৬৩.৯৫ MB)	https://drive.google.com/file/d/1Q5a5CT6yira0xFDHoIDCx_pKgDrR5QBv/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – রেটিনা গাইড পদার্থবিজ্ঞান ১ম ও ২য় পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৮২.৫৪ MB)	https://drive.google.com/file/d/1bHENETQOkZDNIWBkVZA4JNt6n1q2aqyX/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – রেটিনা জিকে বুলেটিন (আগস্ট–নভেম্বর ২০২৬) — সম্পূর্ণ পিডিএফ (১৩.৪৬ MB)	https://drive.google.com/file/d/1l1SpwZDVEBkux-AwJVMmQZrZph6Fsiuu/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – রেটিনা জিকে বুলেটিন (জানুয়ারি–আগস্ট ২০২৬) — সম্পূর্ণ পিডিএফ (২৮.৮২ MB)	https://drive.google.com/file/d/1tpQ8hVd-fazore-aaXZwxxojFghiMuys/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – রেটিনা ডাইজেস্ট উদ্ভিদবিজ্ঞান ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (২৬৭.০৩ MB)	https://drive.google.com/file/d/1NHkzuPjdgVXDUyxm7sta9HbcGvJUeUX5/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – রেটিনা ডাইজেস্ট পদার্থবিজ্ঞান ১ম পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১১৬.৮৪ MB)	https://drive.google.com/file/d/1rlSjtpPZW9BVTuQRiT5eM_PwPt0M5z8h/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – রেটিনা ডাইজেস্ট প্রাণিবিজ্ঞান ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (২৪৪.১৩ MB)	https://drive.google.com/file/d/1lpFsPXjpK0osEuIQW5AG_f0qOV7BiTV1/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – রেটিনা প্র্যাকটিস বুক ২০২৬-২৭ (Retina Practice Book) — সম্পূর্ণ পিডিএফ (১৪০.৭১ MB)	https://drive.google.com/file/d/1N2kIe-bctefHDB88cjP9PYIM1sePImDc/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – রেটিনা মডেল টেস্ট প্র্যাকটিস বুক ২০২৬-২৭ (সমাধান ও OMR সহ) — সম্পূর্ণ পিডিএফ (৫৩.২২ MB)	https://drive.google.com/file/d/1n0GlazQl2XX_VB5fIx2HZ7kIX4xkXehM/view	2026	Admission	
+12	bn	Guide:admission	Medical Admission – রেটিনা স্পেশাল মাইক্রো সাজেশন ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৭.০২ MB)	https://drive.google.com/file/d/10c4joXztZ4-b8QH_T4pPFKnL9ehATkYh/view	2026	Admission	
+12	bn	Guide:admission	NU Admission – জয়কলি জাতীয় বিশ্ববিদ্যালয় ভর্তি সহায়িকা ২০২৬-২৭ (মানবিক বিভাগ) — সম্পূর্ণ পিডিএফ (২৮৬.০২ MB)	https://drive.google.com/file/d/1WLynGPfrB5Gb-_f3va59o4DepA79rskd/view	2026	Admission	
+12	bn	Guide:admission	Varsity Admission – ACS ভার্সিটি ও জিএসটি পদার্থবিজ্ঞান ২য় পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৯২.৭৯ MB)	https://drive.google.com/file/d/1JHlfhm9i2aqz8QdsKIjitZ_bnEAKKuM7/view	2026	Admission	
+12	bn	Guide:admission	Varsity Admission – রয়েল ভার্সিটি গণিত ১ম পত্র ২০২৬-২৭ (বহুনির্বাচনি ও লিখিত) — সম্পূর্ণ পিডিএফ (৪৪৯.৬০ MB)	https://drive.google.com/file/d/1YY2yJ9HzWk9iua-7oWJTnqRpjCbYDCwS/view	2026	Admission	
+12	bn	Guide:admission	Varsity Admission – রয়েল ভার্সিটি গণিত ২য় পত্র ২০২৬-২৭ (বহুনির্বাচনি ও লিখিত) — সম্পূর্ণ পিডিএফ (৩২৫.১৭ MB)	https://drive.google.com/file/d/1PO8NxTSLAtMFjGXG4Ht4-JuNk6A8EO87/view	2026	Admission	
+12	bn	Guide:admission	Varsity Admission – রয়েল ভার্সিটি জীববিজ্ঞান ১ম পত্র ২০২৬-২৭ (বহুনির্বাচনি ও লিখিত) — সম্পূর্ণ পিডিএফ (৪১৪.৮২ MB)	https://drive.google.com/file/d/10q_Zx3fuau0PGsgfXdwt2BTXDlwaJQWt/view	2026	Admission	
+12	bn	Guide:admission	Varsity Ka Admission – উদ্ভাস ভার্সিটি ক ইউনিট মাস্টার প্রশ্নব্যাংক উচ্চতর গণিত ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১১১.৮৪ MB)	https://drive.google.com/file/d/1ALFoM6Yxd3Em_t0c74BLhHGKwxB9fPNU/view	2026	Admission	
+12	bn	Guide:admission	Varsity Ka Admission – উদ্ভাস ভার্সিটি ক পেপার ফাইনাল সল্যুশন বুক ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৫০.৫২ MB)	https://drive.google.com/file/d/1p3GWcTV3OyD7AkXUt1RWZyjJbSYzjbD-/view	2026	Admission	
+12	bn	Guide:admission	Varsity Ka Admission – উদ্ভাস ভার্সিটি ক প্রিপারেশন বুক উচ্চতর গণিত ২য় পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১১৩.৪৪ MB)	https://drive.google.com/file/d/1Rm4W2ShCLnf_edeghWmhrc7I1H7AD5XD/view	2026	Admission	
+12	bn	Guide:admission	Varsity Ka Admission – উদ্ভাস ভার্সিটি ক প্রিপারেশন বুক পদার্থবিজ্ঞান ২য় পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৯৬.৯১ MB)	https://drive.google.com/file/d/1XkgmMCUNyvRcTU4QUUyxgJPhrz-47RWy/view	2026	Admission	
+12	bn	Guide:admission	Varsity Ka Admission – উদ্ভাস ভার্সিটি ক প্রিপারেশন বুক প্রাণিবিজ্ঞান (জীববিজ্ঞান ২য় পত্র) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৪৮.৫৮ MB)	https://drive.google.com/file/d/1O4Aac-dxY6sfvA8yGPdtJhOprnqn05Z5/view	2026	Admission	
+12	bn	Guide:admission	Varsity Ka Admission – উদ্ভাস ভার্সিটি ক প্রিপারেশন বুক রসায়ন ২য় পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৩৭.৭৩ MB)	https://drive.google.com/file/d/130dVse25JSwZQTMNKTYp_UUsM3TGl00s/view	2026	Admission	
+12	bn	Guide:admission	Varsity Kha Admission – উদ্ভাস ভার্সিটি 'খ' ফাইনাল টাচ (Udvash Varsity Kha Final Touch) ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (১৩৯.৮৬ MB)	https://drive.google.com/file/d/1OZtCHJ0TbNnAB8pfQK1pZAXk5zzcqNNG/view	2026	Admission	
+12	bn	Guide:admission	Varsity Kha Admission – উদ্ভাস ভার্সিটি খ প্রিপারেশন বুক ইংরেজি ১ম পত্র ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৩৮.৮৭ MB)	https://drive.google.com/file/d/1CGVQFwoMzvomtsCPubk7wrEWgoEqIyEq/view	2026	Admission	
+12	bn	Guide:admission	Varsity Kha Admission – উদ্ভাস ভার্সিটি খ ফাইনাল টাচ বুক ২০২৬-২৭ — সম্পূর্ণ পিডিএফ (৩৩৭.১২ MB)	https://drive.google.com/file/d/1RdDTFcWJaQwfwiwyrfLQZsH8fdCd-n2X/view	2026	Admission	

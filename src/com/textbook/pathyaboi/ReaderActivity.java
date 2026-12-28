@@ -75,7 +75,7 @@ public class ReaderActivity extends Activity {
     private MediaRecorder recorder; private MediaPlayer player;
     private boolean recording; private long recordStart; private int recordPage;
     private final Handler uiHandler = new Handler(Looper.getMainLooper());
-    private TextView voiceStatus; private Button voiceRecBtn, voicePlayBtn;
+    private TextView voiceStatus, pageBubble; private boolean paperMode, keepAwake; private Button voiceRecBtn, voicePlayBtn;
     private static final int REQ_MIC = 77;
 
     private Object spRaw(String k) { try { return prefs.getAll().get(k); } catch (Throwable t) { return null; } }
@@ -87,12 +87,14 @@ public class ReaderActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        registerPredictiveBack(); // v1.0.5 predictive/gesture back
         prefs = getSharedPreferences("pathyaboi", MODE_PRIVATE);
         bookId = getIntent().getStringExtra("id");
         subject = getIntent().getStringExtra("subject");
         String path = getIntent().getStringExtra("path");
         int startPage = getIntent().getIntExtra("page", -1);
-        night = spBool("night", false);
+        night = spBool("night", false); paperMode = spBool("paperMode", false); keepAwake = spBool("keepAwake", true);
+        if (keepAwake) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         sessionStart = System.currentTimeMillis();
 
         // v1.2.1: vertical stack so the page sits BETWEEN the bars and
@@ -107,13 +109,13 @@ public class ReaderActivity extends Activity {
         });
 
         pageView = new PageView(this);
-        pageView.night = night;
+        pageView.night = night; pageView.paperMode = paperMode;
         pageView.fitWidth = spBool("fitWidth", true);
         pageView.listener = new PageView.Listener() {
             public void onSwipe(int dir) {
                 if (spreadActive()) stepSpread(dir); else goTo(page + dir);
             }
-            public void onTapCenter() { chrome = !chrome; applyChrome(); }
+            public void onTapCenter() { /* v1.0.2: no fullscreen/chrome hiding */ }
             public void onStrokesChanged() { saveStrokes(); }
             public void onPageChanged(int p) {
                 if (p != page) { page = p; updateLabels();
@@ -131,14 +133,6 @@ public class ReaderActivity extends Activity {
         topBar.setPadding(dp(6), dp(8), dp(6), dp(8));
         topBar.addView(topIconBtn("back", L("Back","ফিরুন"), v -> goHome()),
                 new LinearLayout.LayoutParams(dp(44), dp(48)));
-        bookmarkBtn = new OutlineIcon(this, "bookmark", iconColor());
-        bookmarkBtn.setContentDescription(L("Bookmark this page","এই পৃষ্ঠা বুকমার্ক"));
-        LinearLayout bmWrap = new LinearLayout(this);
-        bmWrap.setGravity(Gravity.CENTER);
-        bmWrap.addView(bookmarkBtn, new LinearLayout.LayoutParams(dp(25), dp(25)));
-        bmWrap.setOnClickListener(v -> toggleBookmark());
-        bmWrap.setOnLongClickListener(v -> { showBookmarks(); return true; });
-        topBar.addView(bmWrap, new LinearLayout.LayoutParams(dp(44), dp(48)));
         LinearLayout titles = new LinearLayout(this);
         titles.setOrientation(LinearLayout.VERTICAL);
         titles.setPadding(dp(8), 0, dp(4), 0);
@@ -152,16 +146,28 @@ public class ReaderActivity extends Activity {
         subView.setEllipsize(android.text.TextUtils.TruncateAt.END);
         titles.addView(titleView); titles.addView(subView);
         topBar.addView(titles, new LinearLayout.LayoutParams(0, -2, 1f));
+        bookmarkBtn = new OutlineIcon(this, "bookmark", Color.WHITE);
+        bookmarkBtn.setContentDescription(L("Bookmark or record","বুকমার্ক বা রেকর্ড"));
+        LinearLayout bmWrap = new LinearLayout(this);
+        bmWrap.setGravity(Gravity.CENTER);
+        bmWrap.setBackground(circleBg(0x33FFFFFF));
+        bmWrap.addView(bookmarkBtn, new LinearLayout.LayoutParams(dp(25), dp(25)));
+        bmWrap.setOnClickListener(v -> bookmarkOptions());
+        bmWrap.setOnLongClickListener(v -> { showBookmarks(); return true; });
+        LinearLayout.LayoutParams bmlp = new LinearLayout.LayoutParams(dp(46), dp(46));
+        bmlp.rightMargin = dp(6); topBar.addView(bmWrap, bmlp);
         ImageButton shareBtn = shareIconBtn(dp(24));
         shareBtn.setContentDescription(L("Share page as image","পৃষ্ঠা ছবি হিসেবে শেয়ার"));
         shareBtn.setOnClickListener(v -> sharePage());
-        topBar.addView(shareBtn, new LinearLayout.LayoutParams(dp(42), dp(48)));
-        topBar.addView(topIconBtn("mic", L("Voice note","ভয়েস নোট"), v -> voiceDialog()),
-                new LinearLayout.LayoutParams(dp(42), dp(48)));
-        topBar.addView(topIconBtn("note", L("Note","নোট"), v -> noteDialog()),
-                new LinearLayout.LayoutParams(dp(42), dp(48)));
-        topBar.addView(topIconBtn("dots", L("Text settings","লেখার সেটিংস"), v -> textSettings()),
-                new LinearLayout.LayoutParams(dp(44), dp(48)));
+        shareBtn.setBackground(circleBg(0x33FFFFFF));
+        LinearLayout.LayoutParams shlp = new LinearLayout.LayoutParams(dp(46), dp(46));
+        shlp.rightMargin = dp(6); topBar.addView(shareBtn, shlp);
+        TextView aa = tv("Aa", 19, Color.WHITE, true);
+        aa.setGravity(Gravity.CENTER);
+        aa.setBackground(circleBg(0x33FFFFFF));
+        aa.setContentDescription(L("Reading settings","পড়ার সেটিংস"));
+        aa.setOnClickListener(v -> textSettings());
+        topBar.addView(aa, new LinearLayout.LayoutParams(dp(46), dp(46)));
         root.addView(topBar, new LinearLayout.LayoutParams(-1, -2));
 
         // ---- pen bar (highlight tools) ----
@@ -198,12 +204,12 @@ public class ReaderActivity extends Activity {
         tools.addView(toolBtn("contents", L("Contents","সূচি"), v -> contents()));
         tools.addView(toolBtn("pen", L("Highlight","হাইলাইট"), v -> togglePen()));
         // v1.5.4: Bookmark tool TOGGLES current page (was: opened list,
-        // so tapping it could never add — user "Can't bookmark").
+        // so tapping it could never add — Mohammad "Can't bookmark").
         // Long-press opens the saved-bookmarks list; Contents lists them too.
         View bmTool = toolBtn("bookmark", L("Bookmark","বুকমার্ক"), v -> toggleBookmark());
         bmTool.setOnLongClickListener(v -> { showBookmarks(); return true; });
         tools.addView(bmTool);
-        // v1.6 user: no Text tool (three dots top = settings), no
+        // v1.6 Mohammad: no Text tool (three dots top = settings), no
         // bottom Share (top share only). Scrolling-mode toggle instead:
         // label/icon show the mode you switch TO.
         View modeTool = toolBtn("continuous", L("Continuous","টানা স্ক্রল"),
@@ -230,7 +236,7 @@ public class ReaderActivity extends Activity {
         nav.addView(pageLabel, new LinearLayout.LayoutParams(dp(92), -2));
         nav.addView(next, new LinearLayout.LayoutParams(0, dp(46), 1f));
         bottomBar.addView(nav);
-        root.addView(bottomBar, new LinearLayout.LayoutParams(-1, -2));
+        bottomBar.setVisibility(View.GONE); root.addView(bottomBar, new LinearLayout.LayoutParams(-1, -2)); // v1.0.2 no bottom bar
         // Floating exit-fullscreen button, upper-right, always visible
         // while fullscreen (safe inset margins, above page + chrome).
         FrameLayout frame = new FrameLayout(this);
@@ -254,6 +260,14 @@ public class ReaderActivity extends Activity {
         elp.gravity = Gravity.TOP | Gravity.END;
         elp.topMargin = dp(16); elp.rightMargin = dp(14);
         frame.addView(exitFullBtn, elp);
+        pageBubble = tv("", 13, Color.WHITE, true);
+        pageBubble.setGravity(Gravity.CENTER);
+        pageBubble.setBackground(circleBg(0xCC14532D));
+        pageBubble.setPadding(dp(8), dp(6), dp(8), dp(6));
+        pageBubble.setOnClickListener(v -> jumpDialog());
+        FrameLayout.LayoutParams pblp = new FrameLayout.LayoutParams(-2, -2);
+        pblp.gravity = Gravity.CENTER_VERTICAL | Gravity.END; pblp.rightMargin = dp(8);
+        frame.addView(pageBubble, pblp);
         setContentView(frame);
 
         try {
@@ -268,7 +282,8 @@ public class ReaderActivity extends Activity {
             try (PdfRenderer.Page first = renderer.openPage(0)) {
                 pageAspect = (float) first.getHeight() / Math.max(1, first.getWidth());
             } catch (Exception ignored) {}
-            continuousMode = spBool("continuous", false);
+            if (!prefs.contains("reader102")) prefs.edit().putBoolean("continuous", true).putBoolean("reader102", true).apply();
+            continuousMode = spBool("continuous", true);
             updateModeTool();
             loadAllStrokes();
             if (continuousMode) {
@@ -313,9 +328,10 @@ public class ReaderActivity extends Activity {
         }
         return String.valueOf(page + 1);
     }
-    private int barBg() { return night ? 0xFF1F2937 : Color.WHITE; }
-    private int fg() { return night ? 0xFFF5F5F5 : 0xFF111827; }
-    private int subFg() { return night ? 0xFF9CA3AF : 0xFF6B7280; }
+    private int barBg() { return night ? 0xFF0B2E35 : 0xFF14424F; } // v1.0.2 reference teal
+    private android.graphics.drawable.GradientDrawable circleBg(int color) { android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(); g.setColor(color); g.setCornerRadius(dp(24)); return g; }
+    private int fg() { return 0xFFFFFFFF; }
+    private int subFg() { return 0xFFC7D8DC; }
     private int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density); }
     private TextView tv(String t, float size, int color, boolean bold) {
         TextView v = new TextView(this);
@@ -323,7 +339,7 @@ public class ReaderActivity extends Activity {
         if (bold) v.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         return v;
     }
-    /** the user's supplied curved-arrow share icon (assets/share_icon.png,
+    /** Mohammad's supplied curved-arrow share icon (assets/share_icon.png,
      *  transparent), tinted to the bar foreground (white in night mode). */
     private Bitmap shareBitmap() {
         try (java.io.InputStream in = getAssets().open("share_icon.png")) {
@@ -334,7 +350,7 @@ public class ReaderActivity extends Activity {
         ImageButton b = new ImageButton(this);
         Bitmap bm = shareBitmap();
         if (bm != null) b.setImageBitmap(bm);
-        b.setColorFilter(iconColor());
+        b.setColorFilter(Color.WHITE);
         b.setScaleType(ImageView.ScaleType.FIT_CENTER);
         b.setBackgroundColor(Color.TRANSPARENT);
         int pad = Math.max(0, (dp(42) - iconDp) / 2);
@@ -345,7 +361,7 @@ public class ReaderActivity extends Activity {
     private View topIconBtn(String kind, String desc, View.OnClickListener click) {
         LinearLayout wrap = new LinearLayout(this);
         wrap.setGravity(Gravity.CENTER);
-        OutlineIcon ic = new OutlineIcon(this, kind, iconColor());
+        OutlineIcon ic = new OutlineIcon(this, kind, kind.equals("back") ? Color.WHITE : iconColor());
         wrap.addView(ic, new LinearLayout.LayoutParams(dp(25), dp(25)));
         wrap.setContentDescription(desc);
         wrap.setOnClickListener(click);
@@ -375,9 +391,9 @@ public class ReaderActivity extends Activity {
         Button b = new Button(this);
         b.setText(t); b.setTextSize(15);
         b.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        b.setTextColor(primary ? Color.WHITE : fg());
+        b.setTextColor(primary ? Color.WHITE : 0xFF111827); // v1.0.4 dark on light (was white-on-light invisible)
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
-        g.setColor(primary ? 0xFF2563EB : (night ? 0xFF374151 : 0xFFF1F5F9));
+        g.setColor(primary ? 0xFF2563EB : 0xFFEEF2F7); g.setStroke(dp(1), 0xFFD7DEE8);
         g.setCornerRadius(dp(12));
         b.setBackground(g);
         b.setSingleLine(true);
@@ -395,8 +411,8 @@ public class ReaderActivity extends Activity {
         fullscreen = false; chrome = true; lastFullBackAt = 0; applyChrome();
     }
     private void applyChrome() {
-        topBar.setVisibility(chrome ? View.VISIBLE : View.GONE);
-        bottomBar.setVisibility(chrome ? View.VISIBLE : View.GONE);
+        topBar.setVisibility(View.VISIBLE);
+        bottomBar.setVisibility(View.GONE);
         if (!chrome) penBar.setVisibility(View.GONE);
         else if (pageView.highlightMode) penBar.setVisibility(View.VISIBLE);
         if (exitFullBtn != null) {
@@ -539,6 +555,7 @@ public class ReaderActivity extends Activity {
         if (!spStr("note:" + bookId + ":" + page, "").isEmpty()) extra += L("  •  note","  •  নোট");
         if (!spStr("voice:" + bookId + ":" + page, "").isEmpty()) extra += L("  •  voice","  •  ভয়েস");
         subView.setText(L("Page ","পৃষ্ঠা ") + pageRangeText() + L(" of "," / ") + pageCount + extra);
+        if (pageBubble != null) pageBubble.setText(pageRangeText() + "\n/ " + pageCount);
         updateBookmarkIcons();
     }
     private Bitmap renderPage(int p, int targetW) {
@@ -608,10 +625,48 @@ public class ReaderActivity extends Activity {
         Toast.makeText(this, Logic.parseBookmarks(csv).contains(page)
                 ? L("Bookmarked page ","বুকমার্ক পৃষ্ঠা ") + (page + 1) : L("Bookmark removed","বুকমার্ক সরানো হয়েছে"), Toast.LENGTH_SHORT).show();
     }
+    /** v1.0.2: tap bookmark -> Record or Bookmark. */
+    private void bookmarkOptions() {
+        String[] items = {L("🎤  Record voice note","🎤  রেকর্ড করুন"), L("🔖  Bookmark this page","🔖  বুকমার্ক করুন")};
+        new AlertDialog.Builder(this).setTitle(L("Page ","পৃষ্ঠা ") + (page + 1))
+                .setItems(items, (d, i) -> { if (i == 0) voiceDialog(); else bookmarkSheet(); })
+                .setNegativeButton(L("Cancel","বাতিল"), null).show();
+    }
+    private void bookmarkSheet() {
+        LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(10), dp(20), dp(6));
+        boolean marked = Logic.parseBookmarks(spStr("bm:" + bookId, "")).contains(page);
+        box.addView(tv(L("Current page: ","বর্তমান পৃষ্ঠা: ") + (page + 1) + " / " + pageCount, 15, 0xFF111827, true));
+        EditText name = new EditText(this);
+        name.setHint(L("Bookmark name (optional)","বুকমার্কের নাম (ঐচ্ছিক)")); name.setTextColor(0xFF111827); name.setHintTextColor(0xFF6B7280);
+        name.setText(spStr("bmname:" + bookId + ":" + page, ""));
+        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(-1, -2); nlp.topMargin = dp(12);
+        box.addView(name, nlp);
+        TreeSet<Integer> set = Logic.parseBookmarks(spStr("bm:" + bookId, ""));
+        if (!set.isEmpty()) {
+            TextView list = tv(L("Saved: ","সংরক্ষিত: ") + set.toString(), 13, 0xFF6B7280, false);
+            list.setPadding(0, dp(12), 0, 0); box.addView(list);
+        }
+        AlertDialog.Builder b = new AlertDialog.Builder(this)
+                .setTitle(L("Bookmark","বুকমার্ক")).setView(box)
+                .setPositiveButton(marked ? L("Update","আপডেট") : L("Save bookmark","বুকমার্ক সংরক্ষণ"), (d, i) -> {
+                    TreeSet<Integer> cur = Logic.parseBookmarks(spStr("bm:" + bookId, ""));
+                    SharedPreferences.Editor e = prefs.edit();
+                    if (!cur.contains(page)) e.putString("bm:" + bookId, Logic.toggleBookmark(spStr("bm:" + bookId, ""), page));
+                    String nm = name.getText().toString().trim();
+                    if (nm.isEmpty()) e.remove("bmname:" + bookId + ":" + page);
+                    else e.putString("bmname:" + bookId + ":" + page, nm);
+                    e.apply(); updateLabels();
+                    Toast.makeText(this, L("Bookmarked page ","বুকমার্ক পৃষ্ঠা ") + (page + 1), Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(L("Cancel","বাতিল"), null);
+        if (marked) b.setNeutralButton(L("Remove","সরান"), (d, i) -> toggleBookmark());
+        b.show();
+    }
     private void noteDialog() {
         String key = "note:" + bookId + ":" + page;
         EditText input = new EditText(this);
-        input.setHint(L("Write a note for page ","পৃষ্ঠার জন্য নোট লিখুন ") + (page + 1));
+        input.setHint(L("Write a note for page ","পৃষ্ঠার জন্য নোট লিখুন ") + (page + 1)); input.setTextColor(0xFF111827); input.setHintTextColor(0xFF6B7280);
         input.setText(spStr(key, ""));
         input.setMinLines(3);
         new AlertDialog.Builder(this).setTitle(L("Note • Page ","নোট • পৃষ্ঠা ") + (page + 1)).setView(input)
@@ -681,7 +736,7 @@ public class ReaderActivity extends Activity {
             img.setBackgroundColor(0xFFE5E7EB);
             img.setScaleType(ImageView.ScaleType.FIT_CENTER);
             cell.addView(img, new LinearLayout.LayoutParams(cellW, (int) (cellW * 1.35f)));
-            TextView n = tv(String.valueOf(p + 1), 12, p == page ? 0xFF2563EB : fg(), p == page);
+            TextView n = tv(String.valueOf(p + 1), 12, p == page ? 0xFF2563EB : 0xFF111827, p == page);
             n.setGravity(Gravity.CENTER);
             cell.addView(n);
             cell.setOnClickListener(v -> { dialog.dismiss(); goTo(target); });
@@ -702,65 +757,93 @@ public class ReaderActivity extends Activity {
             }
         }).start();
     }
+    /** v1.0.2 Aa reading-settings sheet (reference): page-turn style,
+     *  night, paper colour, keep awake, brightness; extra tools below. */
     private void textSettings() {
-        // v1.5.4: custom rows with blue outline icons (reference 6883),
-        // replacing emoji-prefixed list items.
-        String[][] rows = {
-            {night ? "sun" : "moon", night ? L("Day mode","দিনের মোড") : L("Night mode","রাতের মোড")},
-            {"fit", pageView.fitWidth ? L("Fit whole page","পুরো পৃষ্ঠা") : L("Fit width","প্রস্থ অনুযায়ী")},
-            {"reset", L("Reset zoom","জুম রিসেট")},
-            {"note", L("Note on this page","এই পৃষ্ঠায় নোট")},
-            {continuousMode ? "page" : "continuous",
-                continuousMode ? L("Single page mode","এক পৃষ্ঠা মোড") : L("Continuous scrolling","টানা স্ক্রল")},
-            {"full", fullscreen ? L("Exit full screen","পূর্ণ স্ক্রিন থেকে বের হন") : L("Full screen","পূর্ণ স্ক্রিন")},
-            {"share", L("Share page as image","পৃষ্ঠা ছবি হিসেবে শেয়ার")},
-            {"mic", L("Voice note (max 1 min)","ভয়েস নোট (সর্বোচ্চ ১ মিনিট)")},
-            {"goto", L("Go to page…","পৃষ্ঠায় যান…")}};
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(8), dp(6), dp(8), dp(6));
-        AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(L("Text settings","লেখার সেটিংস")).setView(box)
-                .setNegativeButton(L("Close","বন্ধ"), null).create();
-        for (int i = 0; i < rows.length; i++) {
-            final int idx = i;
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(dp(14), dp(11), dp(14), dp(11));
-            row.addView(new OutlineIcon(this, rows[i][0], iconColor()),
-                    new LinearLayout.LayoutParams(dp(26), dp(26)));
-            TextView label = tv(rows[i][1], 16, fg(), false);
-            label.setPadding(dp(16), 0, 0, 0);
-            row.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
-            row.setOnClickListener(v -> {
-                dialog.dismiss();
-                if (idx == 0) { night = !night; prefs.edit().putBoolean("night", night).apply(); recreate(); }
-                else if (idx == 1) { boolean fw = !pageView.fitWidth;
-                    prefs.edit().putBoolean("fitWidth", fw).apply(); pageView.setFitWidth(fw); }
-                else if (idx == 2) pageView.resetZoom();
-                else if (idx == 3) noteDialog();
-                else if (idx == 4) setContinuousMode(!continuousMode);
-                else if (idx == 5) { if (fullscreen) exitFullscreen(); else enterFullscreen(); }
-                else if (idx == 6) sharePage();
-                else if (idx == 7) voiceDialog();
-                else jumpDialog();
-            });
-            box.addView(row);
-            if (i < rows.length - 1) {
-                View div = new View(this);
-                div.setBackgroundColor(night ? 0xFF374151 : 0xFFE5E7EB);
-                LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(-1, dp(1));
-                dl.leftMargin = dp(56); dl.rightMargin = dp(8);
-                box.addView(div, dl);
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(8), dp(20), dp(14));
+        scroll.addView(box);
+        int ink = 0xFF111827, sub = 0xFF6B7280;
+        box.addView(tv(L("Page turn style","পাতা উল্টানোর ধরন"), 15, sub, true));
+        LinearLayout turn = new LinearLayout(this); turn.setOrientation(LinearLayout.HORIZONTAL);
+        Button vert = pillBtn(L("↕  Up–Down","↕  উপর-নিচে"), continuousMode);
+        Button horiz = pillBtn(L("↔  Left–Right","↔  ডানে-বামে"), !continuousMode);
+        vert.setOnClickListener(v -> { if (!continuousMode) setContinuousMode(true); });
+        horiz.setOnClickListener(v -> { if (continuousMode) setContinuousMode(false); });
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, dp(54), 1f); tp.topMargin = dp(8); tp.rightMargin = dp(6);
+        LinearLayout.LayoutParams tp2 = new LinearLayout.LayoutParams(0, dp(54), 1f); tp2.topMargin = dp(8); tp2.leftMargin = dp(6);
+        turn.addView(vert, tp); turn.addView(horiz, tp2); box.addView(turn);
+        box.addView(tv(L("Eye comfort","চোখের আরাম"), 15, sub, true));
+        box.addView(switchRow(L("🌙  Night mode","🌙  নাইট মোড"), L("Inverted colours, easy in dark","উল্টো রং, অন্ধকারে আরামদায়ক"), night, on -> {
+            night = on; prefs.edit().putBoolean("night", on).apply(); recreate(); }));
+        box.addView(switchRow(L("📜  Paper colour","📜  কাগজের রং"), L("Light yellow, less eye strain","হালকা হলুদ, চোখে কম চাপ"), paperMode, on -> {
+            paperMode = on; pageView.paperMode = on; prefs.edit().putBoolean("paperMode", on).apply(); pageView.invalidate(); }));
+        box.addView(switchRow(L("💡  Keep screen awake","💡  স্ক্রিন জেগে থাকুক"), L("Screen will not turn off while reading","পড়ার সময় স্ক্রিন বন্ধ হবে না"), keepAwake, on -> {
+            keepAwake = on; prefs.edit().putBoolean("keepAwake", on).apply();
+            if (on) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }));
+        TextView bl = tv(L("Brightness","উজ্জ্বলতা"), 15, sub, true); bl.setPadding(0, dp(14), 0, 0); box.addView(bl);
+        SeekBar bright = new SeekBar(this); bright.setMax(100);
+        float cur = getWindow().getAttributes().screenBrightness;
+        bright.setProgress(cur < 0 ? 60 : (int) (cur * 100));
+        bright.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar sb, int p, boolean user) {
+                if (!user) return;
+                android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
+                lp.screenBrightness = Math.max(0.05f, p / 100f); getWindow().setAttributes(lp);
             }
+            public void onStartTrackingTouch(SeekBar sb) {}
+            public void onStopTrackingTouch(SeekBar sb) {}
+        });
+        box.addView(bright);
+        Button sysB = pillBtn(L("Use phone brightness","ফোনের নিজস্ব উজ্জ্বলতা ব্যবহার করুন"), false);
+        sysB.setOnClickListener(v -> {
+            android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.screenBrightness = -1f; getWindow().setAttributes(lp); });
+        box.addView(sysB, new LinearLayout.LayoutParams(-1, dp(48)));
+        TextView tools = tv(L("Reader tools","রিডার"), 15, sub, true); tools.setPadding(0, dp(16), 0, dp(6)); box.addView(tools);
+        String[][] rows = {
+            {L("🖍  Highlight","🖍  হাইলাইট"), "pen"},
+            {L("📝  Note on this page","📝  এই পৃষ্ঠায় নোট"), "note"},
+            {L("▦  Thumbnails","▦  ছোট ছবি"), "thumb"},
+            {L("☰  Contents","☰  সূচি"), "contents"},
+            {L("🔖  Saved bookmarks","🔖  সংরক্ষিত বুকমার্ক"), "bmlist"},
+            {L("↗  Go to page…","↗  পৃষ্ঠায় যান…"), "goto"}};
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(L("Reading settings","পড়ার সেটিংস")).setView(scroll)
+                .setNegativeButton(L("Close","বন্ধ"), null).create();
+        for (String[] r : rows) {
+            Button btn = pillBtn(r[0], false); btn.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            btn.setPadding(dp(16), 0, dp(16), 0);
+            btn.setOnClickListener(v -> { dialog.dismiss();
+                if (r[1].equals("pen")) togglePen();
+                else if (r[1].equals("note")) noteDialog();
+                else if (r[1].equals("thumb")) thumbnails();
+                else if (r[1].equals("contents")) contents();
+                else if (r[1].equals("bmlist")) showBookmarks();
+                else jumpDialog(); });
+            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, dp(50)); rp.topMargin = dp(6);
+            box.addView(btn, rp);
         }
         dialog.show();
+    }
+    private View switchRow(String title, String desc, boolean on, java.util.function.Consumer<Boolean> change) {
+        LinearLayout row = new LinearLayout(this); row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(dp(4), dp(12), dp(4), dp(12));
+        LinearLayout texts = new LinearLayout(this); texts.setOrientation(LinearLayout.VERTICAL);
+        texts.addView(tv(title, 16, 0xFF111827, true));
+        texts.addView(tv(desc, 13, 0xFF6B7280, false));
+        row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+        android.widget.Switch sw = new android.widget.Switch(this); sw.setChecked(on);
+        sw.setOnCheckedChangeListener((b, checked) -> change.accept(checked));
+        row.addView(sw);
+        return row;
     }
     private void jumpDialog() {
         EditText input = new EditText(this);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
-        input.setHint("1 – " + pageCount);
+        input.setHint("1 – " + pageCount); input.setTextColor(0xFF111827); input.setHintTextColor(0xFF6B7280);
         new AlertDialog.Builder(this).setTitle(L("Go to page","পৃষ্ঠায় যান")).setView(input)
                 .setPositiveButton(L("Go","যান"), (d, i) -> {
                     try { goTo(Integer.parseInt(input.getText().toString().trim()) - 1); }
@@ -842,7 +925,7 @@ public class ReaderActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(20), dp(12), dp(20), dp(8));
-        voiceStatus = tv(voiceStatusText(), 15, fg(), false);
+        voiceStatus = tv(voiceStatusText(), 15, 0xFF111827, false);
         box.addView(voiceStatus);
         voiceRecBtn = pillBtn(recording ? L("⏹  Stop","⏹  থামান")
                 : L("Record (max 1 min)","রেকর্ড (সর্বোচ্চ ১ মিনিট)"), true);
@@ -972,12 +1055,21 @@ public class ReaderActivity extends Activity {
                 Toast.LENGTH_LONG).show();
     }
 
-    /** Back (arrow or system) always lands on the Home section. */
-    private void goHome() {
-        prefs.edit().putInt("gotoTab", 0).apply();
-        finish();
+    /** v1.0.4 Back (arrow or system) returns to previous page (class/
+     *  downloads/bookmarks as opened from), never forces Home/exit. */
+    private void goHome() { finish(); }
+    /** v1.0.5: predictive back (targetSdk 36) bypasses onBackPressed on
+     *  Android 13+; register callback, keep onBackPressed as fallback.
+     *  Dialogs/sheets are separate windows and receive back first. */
+    private void registerPredictiveBack() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    () -> onBackPressed());
+        }
     }
     @Override public void onBackPressed() {
+        if (penBar != null && penBar.getVisibility() == View.VISIBLE) { togglePen(); return; }
         if (!fullscreen) { goHome(); return; }
         long now = System.currentTimeMillis();
         int action = Logic.fullscreenBackAction(lastFullBackAt, now);

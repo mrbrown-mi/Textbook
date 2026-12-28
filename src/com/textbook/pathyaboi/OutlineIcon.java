@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.View;
 
-/** Clean blue outline icons (user reference 6883/6886): one consistent
+/** Clean blue outline icons (Mohammad reference 6883/6886): one consistent
  *  stroke, rounded caps/joins, drawn on a 24-unit grid. No emoji icons. */
 public final class OutlineIcon extends View {
     public static final int BLUE = 0xFF2563EB;

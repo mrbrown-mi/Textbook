@@ -37,7 +37,7 @@ ASSETS_ARG=""
 if [ -d assets ]; then ASSETS_ARG="-A assets"; fi
 "$BT/aapt2" link -o build/unsigned.apk -I "$ANDROID_JAR" --manifest AndroidManifest.xml \
   --java build/gen --min-sdk-version 26 --target-sdk-version 36 \
-  --version-code 16 --version-name 1.0.0 $ASSETS_ARG build/compiled.zip
+  --version-code 22 --version-name 1.0.6 $ASSETS_ARG build/compiled.zip
 find src build/gen -name '*.java' > build/sources.txt
 javac -encoding UTF-8 -source 8 -target 8 -classpath "$ANDROID_JAR" -d build/classes @build/sources.txt
 "$BT/d8" --lib "$ANDROID_JAR" --min-api 26 --output build/dex $(find build/classes -name '*.class')
