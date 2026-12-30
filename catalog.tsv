@@ -2,8 +2,8 @@
 # Edit this file on GitHub to fix book links; the app picks up a newer
 # catalog-version automatically, no app update needed.
 # pathyaboi-catalog-format: 1
-# pathyaboi-catalog-version: 4
-# pathyaboi-catalog-date: 2026-12-28
+# pathyaboi-catalog-version: 5
+# pathyaboi-catalog-date: 2026-12-30
 # columns: class, version(bn), group, subject, url, year, section, guideKey
 1	bn	General	আমার বাংলা বই	https://drive.egovcloud.gov.bd/index.php/s/p0B26toBhry5qoV/download	2027
 1	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/6ujIm4nXNxnCy4C/download	2027
@@ -30,7 +30,7 @@
 4	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/054LZTgWIbqhxYP/download	2027
 4	bn	Religion	খ্রিষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/hD5YmIPykGYAO04/download	2027
 5	bn	General	আমার বাংলা বই	https://drive.egovcloud.gov.bd/index.php/s/uqBs8YWrK62KKiM/download	2027
-5	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/rOVIdpFOa2DA8AT/download	2026
+5	bn	General	English for Today	https://drive.google.com/file/d/1l5fvgx1P8HlkVpAXGyVBlKiUQk7qlbe3/view	2027
 5	bn	General	প্রাথমিক গণিত	https://drive.egovcloud.gov.bd/index.php/s/w1LaMCER0crl7V6/download	2027
 5	bn	General	প্রাথমিক বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/4HJY5bYE9hi10ks/download	2027
 5	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/WHLZqDgcBSmFWK0/download	2027
@@ -38,138 +38,140 @@
 5	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/sbUhK3dw6ZPM6KE/download	2027
 5	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/NvwjL2qwVto6PFX/download	2027
 5	bn	Religion	খ্রিষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/gxkn43A5AFez21Z/download	2027
-6	bn	General	চারুপাঠ	https://drive.egovcloud.gov.bd/index.php/s/WZ2FQlnIXv7NfZW/download	2026
-6	bn	General	আনন্দপাঠ	https://drive.egovcloud.gov.bd/index.php/s/Jm5nOcbFhMspLrB/download	2026
-6	bn	General	বাংলা ব্যাকরণ ও নির্মিতি	https://drive.egovcloud.gov.bd/index.php/s/72udd7yiI8ZE32J/download	2026
-6	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/00PDZJDuOCv9ttL/download	2026
-6	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/oqujd6cAV44N5xM/download	2026
-6	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/8DLCm943XS8vu3L/download	2026
-6	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/u4g6PEmgrVjWqys/download	2026
-6	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/lCmgQketjBzgGWD/download	2026
-6	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/5JjvBBFtHh0inIe/download	2026
-6	bn	General	শারীরিক শিক্ষা ও স্বাস্থ্য	https://drive.egovcloud.gov.bd/index.php/s/23sSWMnOKJFgbn1/download	2026
+6	bn	General	চারুপাঠ	https://drive.egovcloud.gov.bd/index.php/s/UzyxQp7MFqh45pz/download	2027
+6	bn	General	আনন্দপাঠ	https://drive.egovcloud.gov.bd/index.php/s/chnjuMNepnhLVj4/download	2027
+6	bn	General	বাংলা ব্যাকরণ ও নির্মিতি	https://drive.egovcloud.gov.bd/index.php/s/FJpf7AfAZ8uXsAC/download	2027
+6	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/LwrtPRpx5J5eurZ/download	2027
+6	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/xf1QNNquli7NAWQ/download	2027
+6	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/qFL7Tlswrzdr8pF/download	2027
+6	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/OJQRshS7mHto0Qh/download	2027
+6	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/uS3yXVcsJMduNES/download	2027
+6	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/Ou4BAk4Jdtbwfck/download	2027
+6	bn	General	শারীরিক শিক্ষা ও স্বাস্থ্য	https://drive.egovcloud.gov.bd/index.php/s/4tbagcASJvcRGdi/download	2027
 6	bn	General	কর্ম ও জীবনমুখী শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/jAIC3mgk2JrzDn1/download	2026
-6	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/J8CA97UXlVzuHtj/download	2026
-6	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/THoU8CHhhNUz7Jr/download	2026
-6	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/TaxrDKRaoajaBt2/download	2026
-6	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/NOp6JPqoDa0OJss/download	2026
-6	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/O7yKFhapgVf80C2/download	2026
-6	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/XUn6vo03Kf4n2hR/download	2026
-6	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/QPPSUTBkTNZbRkU/download	2026
-6	bn	General	সচিত্র আরবি পাঠ	https://drive.egovcloud.gov.bd/index.php/s/RpYB68BI9Vz8D24/download	2026
-6	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/3cnILGxDh25rewK/download	2026
-6	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/UuTGj68tQ3XULvD/download	2026
-6	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/xmfxFlpYISgdzXC/download	2026
-7	bn	General	সপ্তবর্ণা	https://drive.egovcloud.gov.bd/index.php/s/6OfwhgP4Vhr6sox/download	2026
-7	bn	General	আনন্দপাঠ	https://drive.egovcloud.gov.bd/index.php/s/VivwIJDEF5Ya80t/download	2026
-7	bn	General	বাংলা ব্যাকরণ ও নির্মিতি	https://drive.egovcloud.gov.bd/index.php/s/zP5FdWFMzzgLb7A/download	2026
-7	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/gL2i3wNhvieyZbQ/download	2026
-7	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/li2wmtWuUyc0qRP/download	2026
-7	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/oMoHb1etKy5MuwX/download	2026
-7	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/1d7G3kmriLA53JV/download	2026
-7	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/AsEhiVkv4WoDdZO/download	2026
-7	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/wwDdbxHoVkBRpPA/download	2026
-7	bn	General	শারীরিক শিক্ষা ও স্বাস্থ্য	https://drive.egovcloud.gov.bd/index.php/s/MO4fQogVipZulcH/download	2026
-7	bn	General	কর্ম ও জীবনমুখী শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/FHPs9uqDhcvbh9I/download	2026
-7	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/qPNzZeHVVv5eYIE/download	2026
-7	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/rCEaBHcm7mx2gUA/download	2026
-7	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/g6yDII9IsdEMS1U/download	2026
-7	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/5u3mqVAhhFSF9JC/download	2026
-7	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/eVZ684ZmyNBGcaQ/download	2026
-7	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/gzLkPFL6OiqlIsl/download	2026
-7	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/tWxn0zZXtdc9vDc/download	2026
-7	bn	General	সহজ আরবি পাঠ	https://drive.egovcloud.gov.bd/index.php/s/4FMDRZQyGEPcpI7/download	2026
-7	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/xRgmGxWxI2VLw2F/download	2026
-7	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/HjIjv0lM02ZfHv7/download	2026
-7	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/W2EBd373JnnaWur/download	2026
-8	bn	General	সাহিত্য-কণিকা	https://drive.egovcloud.gov.bd/index.php/s/YBnK8nxVuF8YHaD/download	2026
-8	bn	General	আনন্দপাঠ	https://drive.egovcloud.gov.bd/index.php/s/lsz7WPFLAZv7gmo/download	2026
-8	bn	General	বাংলা ব্যাকরণ ও নির্মিতি	https://drive.egovcloud.gov.bd/index.php/s/c0BButuHGZRxugA/download	2026
-8	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/gnSVZ8LoHftPSdo/download	2026
-8	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/D8FEJJlaJYtzSr8/download	2026
-8	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/h4caIbfzbyxWmNc/download	2026
-8	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/ipadnjIh0hQ7xMR/download	2026
-8	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/yc5DKo4i94aicwV/download	2026
-8	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/0bOss47EGDKxsPp/download	2026
-8	bn	General	শারীরিক শিক্ষা ও স্বাস্থ্য	https://drive.egovcloud.gov.bd/index.php/s/SeHGIgAF9wJylfZ/download	2026
-8	bn	General	কর্ম ও জীবনমুখী শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/1yqIKwAbGVaUBMj/download	2026
-8	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/G8XM3DjCVIrktFz/download	2026
-8	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/hDyguWiCdqUZhXc/download	2026
-8	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/76rDU0nVtLuMIBv/download	2026
-8	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/TbhAtkiy9TtrVTb/download	2026
-8	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/AVA2KOxQhhuspiR/download	2026
-8	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/9aijQTcvhjXEjFr/download	2026
-8	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/1SSLyfkUK63ieDC/download	2026
-8	bn	General	সহজ আরবি পাঠ	https://drive.egovcloud.gov.bd/index.php/s/laWSuTFzbLZnTEy/download	2026
-8	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/70Dyt02BVIJVVh7/download	2026
-8	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/tVQFsoeuE22iciA/download	2026
-8	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/UUMT4sbS1Wzjovk/download	2026
-9	bn	General	বাংলা ১ম পত্র (বাংলা সাহিত্য)	https://drive.egovcloud.gov.bd/index.php/s/bspYlB4Rwd4VFUM/download	2026
-9	bn	General	বাংলা ১ম পত্র (বাংলা সহপাঠ)	https://drive.egovcloud.gov.bd/index.php/s/DJ6TEuMohVdTuht/download	2026
-9	bn	General	বাংলা ২য় পত্র (বাংলা ভাষার ব্যাকরণ ও নির্মিতি)	https://drive.egovcloud.gov.bd/index.php/s/z7CNJUJAw9UuPv5/download	2026
-9	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/CobRtJNoc1ISrGv/download	2026
-9	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/6cNd5kYL7lbK62r/download	2026
-9	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/HwrCrAtDhb9K484/download	2026
-9	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/PjriLZ5LTTdrkDc/download	2026
-9	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/NupFtnqI21e6svU/download	2026
-9	bn	Science	পদার্থবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download	2026
-9	bn	Science	রসায়ন	https://drive.egovcloud.gov.bd/index.php/s/sDHVsdQgt7dVQzO/download	2026
-9	bn	Science	জীববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/MCyVlYL9pnrc5gy/download	2026
-9	bn	Science	উচ্চতর গণিত	https://drive.egovcloud.gov.bd/index.php/s/iSz6xhjfGbQnu4G/download	2026
-9	bn	Humanities	ভূগোল ও পরিবেশ	https://drive.egovcloud.gov.bd/index.php/s/4KF6LH72lUYwYBB/download	2026
-9	bn	Humanities	অর্থনীতি	https://drive.egovcloud.gov.bd/index.php/s/1IRiTMSIe5NfWHt/download	2026
-9	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/WlPU0WZt9GuN5mR/download	2026
-9	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/aEU87jLhPFgokSM/download	2026
-9	bn	Humanities	পৌরনীতি ও নাগরিকতা	https://drive.egovcloud.gov.bd/index.php/s/SqDKm7Un96QkeFB/download	2026
-9	bn	Commerce	হিসাববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/IxTLwFRfjGP6AO4/download	2026
-9	bn	Commerce	ফিন্যান্স ও ব্যাংকিং	https://drive.egovcloud.gov.bd/index.php/s/hMQenv7qpYI7A9k/download	2026
-9	bn	Commerce	ব্যবসায় উদ্যোগ	https://drive.egovcloud.gov.bd/index.php/s/ZSSo3l4WrIIuMZW/download	2026
-9	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/P4DQEn2UadaVBjS/download	2026
-9	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/GegidKtMYGxrD08/download	2026
-9	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/Fl8XtU8s05CV4Xp/download	2026
-9	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/U23mxNCkIksJgdh/download	2026
-9	bn	General	ক্যারিয়ার শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/BbG1MTVu3u4ZHa8/download	2026
-9	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/beRqNxgYNDPUhUL/download	2026
-9	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/kfTOv4FVmvrUlLC/download	2026
-9	bn	Humanities	বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা	https://drive.egovcloud.gov.bd/index.php/s/VHN7XYl6J4N6fUy/download	2026
-9	bn	General	শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা	https://drive.egovcloud.gov.bd/index.php/s/jTHGfZtNd1cMYng/download	2026
-9	bn	General	আরবি	https://drive.egovcloud.gov.bd/index.php/s/0v8bCt3jzChsHjp/download	2026
-9	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/ZxVzQJFjzUrdID6/download	2026
-9	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/CU1Qb8KtLq2B2nd/download	2026
-9	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/J59kxcDvR2Op2yH/download	2026
-10	bn	General	বাংলা ১ম পত্র (বাংলা সাহিত্য)	https://drive.egovcloud.gov.bd/index.php/s/bspYlB4Rwd4VFUM/download	2026
-10	bn	General	বাংলা ১ম পত্র (বাংলা সহপাঠ)	https://drive.egovcloud.gov.bd/index.php/s/DJ6TEuMohVdTuht/download	2026
-10	bn	General	বাংলা ২য় পত্র (বাংলা ভাষার ব্যাকরণ ও নির্মিতি)	https://drive.egovcloud.gov.bd/index.php/s/z7CNJUJAw9UuPv5/download	2026
-10	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/CobRtJNoc1ISrGv/download	2026
-10	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/6cNd5kYL7lbK62r/download	2026
-10	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/HwrCrAtDhb9K484/download	2026
-10	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/PjriLZ5LTTdrkDc/download	2026
-10	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/NupFtnqI21e6svU/download	2026
-10	bn	Science	পদার্থবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/KOdI1T0gyhPiFRz/download	2026
-10	bn	Science	রসায়ন	https://drive.egovcloud.gov.bd/index.php/s/sDHVsdQgt7dVQzO/download	2026
-10	bn	Science	জীববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/MCyVlYL9pnrc5gy/download	2026
-10	bn	Science	উচ্চতর গণিত	https://drive.egovcloud.gov.bd/index.php/s/iSz6xhjfGbQnu4G/download	2026
-10	bn	Humanities	ভূগোল ও পরিবেশ	https://drive.egovcloud.gov.bd/index.php/s/4KF6LH72lUYwYBB/download	2026
-10	bn	Humanities	অর্থনীতি	https://drive.egovcloud.gov.bd/index.php/s/1IRiTMSIe5NfWHt/download	2026
-10	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/WlPU0WZt9GuN5mR/download	2026
-10	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/aEU87jLhPFgokSM/download	2026
-10	bn	Humanities	পৌরনীতি ও নাগরিকতা	https://drive.egovcloud.gov.bd/index.php/s/SqDKm7Un96QkeFB/download	2026
-10	bn	Commerce	হিসাববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/IxTLwFRfjGP6AO4/download	2026
-10	bn	Commerce	ফিন্যান্স ও ব্যাংকিং	https://drive.egovcloud.gov.bd/index.php/s/hMQenv7qpYI7A9k/download	2026
-10	bn	Commerce	ব্যবসায় উদ্যোগ	https://drive.egovcloud.gov.bd/index.php/s/ZSSo3l4WrIIuMZW/download	2026
-10	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/P4DQEn2UadaVBjS/download	2026
-10	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/GegidKtMYGxrD08/download	2026
-10	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/Fl8XtU8s05CV4Xp/download	2026
-10	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/U23mxNCkIksJgdh/download	2026
-10	bn	General	ক্যারিয়ার শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/BbG1MTVu3u4ZHa8/download	2026
-10	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/beRqNxgYNDPUhUL/download	2026
-10	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/kfTOv4FVmvrUlLC/download	2026
-10	bn	Humanities	বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা	https://drive.egovcloud.gov.bd/index.php/s/VHN7XYl6J4N6fUy/download	2026
-10	bn	General	শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা	https://drive.egovcloud.gov.bd/index.php/s/jTHGfZtNd1cMYng/download	2026
-10	bn	General	আরবি	https://drive.egovcloud.gov.bd/index.php/s/0v8bCt3jzChsHjp/download	2026
-10	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/ZxVzQJFjzUrdID6/download	2026
-10	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/CU1Qb8KtLq2B2nd/download	2026
-10	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/J59kxcDvR2Op2yH/download	2026
+6	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/sa3bTvYhDaYlsHQ/download	2027
+6	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/zz9FUyYfLflJnuz/download	2027
+6	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/lQ4TLIsumqmyAEK/download	2027
+6	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/dFNeAgy3P6mEurv/download	2027
+6	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/6TBXXOXM75pS3W4/download	2027
+6	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/1U3T922yw8KTUXu/download	2027
+6	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/7miJ4kNx8TJuPJl/download	2027
+6	bn	General	সচিত্র আরবি পাঠ	https://drive.egovcloud.gov.bd/index.php/s/SBSXv1TeQB6YtXK/download	2027
+6	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/iD1Lt6sHkX12D8M/download	2027
+6	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/w4Egm4IoqJ7ffok/download	2027
+6	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/ChhhZL6Z15WVB7L/download	2027
+6	bn	General	আমার কারিগরি শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/uSfza9rGuTGAIVW/download	2027
+6	bn	General	লার্নিং উইথ হ্যাপিনেস	https://drive.egovcloud.gov.bd/index.php/s/cOcMzfsJmDDyaaw/download	2027
+7	bn	General	সপ্তবর্ণা	https://drive.egovcloud.gov.bd/index.php/s/YTYs04D0H0wbWKH/download	2027
+7	bn	General	আনন্দপাঠ	https://drive.egovcloud.gov.bd/index.php/s/GibCOalEWXL4UlK/download	2027
+7	bn	General	বাংলা ব্যাকরণ ও নির্মিতি	https://drive.egovcloud.gov.bd/index.php/s/Su6mNbz402MLdGo/download	2027
+7	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/LubVIqlIsIvPaKi/download	2027
+7	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/59cQcoMNEGh2vau/download	2027
+7	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/vi2zdAaSDOlfTfs/download	2027
+7	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/9Itscdxy4xFM48P/download	2027
+7	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/KpC1RCg6r4aWNOW/download	2027
+7	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/oy2Yjhy4OWZjLqF/download	2027
+7	bn	General	শারীরিক শিক্ষা ও স্বাস্থ্য	https://drive.egovcloud.gov.bd/index.php/s/iOgOVa3yFcthBJd/download	2027
+7	bn	General	কর্ম ও জীবনমুখী শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/9ghQ1DDsJiKBmTG/download	2027
+7	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/THYDGPhW1OKQFak/download	2027
+7	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/ifSjCk289t5Z3Js/download	2027
+7	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/p64pK6jFEhSeEkW/download	2027
+7	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/IbnfyA3DFsZVVX1/download	2027
+7	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/HPL0H9XlYfYHgHq/download	2027
+7	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/L034waMxhZYAm1J/download	2027
+7	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/rgm3o5HsrZzdDxV/download	2027
+7	bn	General	সহজ আরবি পাঠ	https://drive.egovcloud.gov.bd/index.php/s/meiMp9Z0OYttRs1/download	2027
+7	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/OwN4vkkRKhGd6mX/download	2027
+7	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/rsxUo5akJPJ3gUB/download	2027
+7	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/sKgfyUoJpSXa1WX/download	2027
+8	bn	General	সাহিত্য-কণিকা	https://drive.egovcloud.gov.bd/index.php/s/XwGofq5WPxpFrxp/download	2027
+8	bn	General	আনন্দপাঠ	https://drive.egovcloud.gov.bd/index.php/s/ghRAgYrpPjcmSQ6/download	2027
+8	bn	General	বাংলা ব্যাকরণ ও নির্মিতি	https://drive.egovcloud.gov.bd/index.php/s/i4LmLPD2kTWxunV/download	2027
+8	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/Jk6ecTOKkYGBYyO/download	2027
+8	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/aVtY5aiae9MXrCQ/download	2027
+8	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/iwgGZxoqQi444fo/download	2027
+8	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/ZkHdvEc62AlC5l0/download	2027
+8	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/jpudWcFjRtNtr6G/download	2027
+8	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/ngFHdUbENq6CJKe/download	2027
+8	bn	General	শারীরিক শিক্ষা ও স্বাস্থ্য	https://drive.egovcloud.gov.bd/index.php/s/pSU4pYC2OK9YRED/download	2027
+8	bn	General	কর্ম ও জীবনমুখী শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/tMerhs7SX28I0Ic/download	2027
+8	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/b3NapuSjjqmP8so/download	2027
+8	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/GEUHxQdGDpoTXqV/download	2027
+8	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/1xg4sk0I5Yx6EoQ/download	2027
+8	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/xbWRbKbSL0bFUqh/download	2027
+8	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/b6gX7dq4T91ZakW/download	2027
+8	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/kuPYkNk88uprjB5/download	2027
+8	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/zyYaw6Qum9XmOeT/download	2027
+8	bn	General	সহজ আরবি পাঠ	https://drive.egovcloud.gov.bd/index.php/s/qggfhbvvM2f7F2B/download	2027
+8	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/7OAq2LP15Lrkwrt/download	2027
+8	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/NKAe6NdbfoSw9zO/download	2027
+8	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/n7F67DTZJRAv3XH/download	2027
+9	bn	General	বাংলা ১ম পত্র (বাংলা সাহিত্য)	https://drive.egovcloud.gov.bd/index.php/s/Zoya0ekaZN1wzaL/download	2027
+9	bn	General	বাংলা ১ম পত্র (বাংলা সহপাঠ)	https://drive.egovcloud.gov.bd/index.php/s/78yh5A0Q5qEYZ8f/download	2027
+9	bn	General	বাংলা ২য় পত্র (বাংলা ভাষার ব্যাকরণ ও নির্মিতি)	https://drive.egovcloud.gov.bd/index.php/s/BwPAf0pu4eS38iM/download	2027
+9	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/5NEd3MCUdcY4ZJa/download	2027
+9	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/2ScjpKPlbVkWIKp/download	2027
+9	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/XYZQRXd4jkafPhf/download	2027
+9	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/3rRhlHgGpIUo2Jb/download	2027
+9	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/MQvAa0aLoNYVbDf/download	2027
+9	bn	Science	পদার্থবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/65ANdlS0C6QDHTi/download	2027
+9	bn	Science	রসায়ন	https://drive.egovcloud.gov.bd/index.php/s/IE7cB9fCWXqUrlW/download	2027
+9	bn	Science	জীববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/93o7l41rgUtcEkw/download	2027
+9	bn	Science	উচ্চতর গণিত	https://drive.egovcloud.gov.bd/index.php/s/dtcGu9Xw1ilNAtT/download	2027
+9	bn	Humanities	ভূগোল ও পরিবেশ	https://drive.egovcloud.gov.bd/index.php/s/VnJ0YVMisPcS3lK/download	2027
+9	bn	Humanities	অর্থনীতি	https://drive.egovcloud.gov.bd/index.php/s/EWpyZ81gAUEZ7Kb/download	2027
+9	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/m5HvaJkVvr269iw/download	2027
+9	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/gdXrj7Or1EkBEl7/download	2027
+9	bn	Humanities	পৌরনীতি ও নাগরিকতা	https://drive.egovcloud.gov.bd/index.php/s/INPIOTVpK8FYUmB/download	2027
+9	bn	Commerce	হিসাববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/3SpiBHzgBlchgiY/download	2027
+9	bn	Commerce	ফিন্যান্স ও ব্যাংকিং	https://drive.egovcloud.gov.bd/index.php/s/DGmQxyDHZg5vvpW/download	2027
+9	bn	Commerce	ব্যবসায় উদ্যোগ	https://drive.egovcloud.gov.bd/index.php/s/ZyLfevqaTa7eb0H/download	2027
+9	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/8Z9eS4GlDHuHFiX/download	2027
+9	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/KJvcXLOS7mH6jjB/download	2027
+9	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/B7jRabfdEgAfdSm/download	2027
+9	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/90DWWHJK1YdFdTp/download	2027
+9	bn	General	ক্যারিয়ার শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/BmB2FXyV7Qwnb3U/download	2027
+9	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/3Q3TWmqaR025YLK/download	2027
+9	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/opwmGUMiht1OZLw/download	2027
+9	bn	Humanities	বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা	https://drive.egovcloud.gov.bd/index.php/s/Nl9ZoIGH68osL6D/download	2027
+9	bn	General	শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা	https://drive.egovcloud.gov.bd/index.php/s/DPcNxyfuDCPDuDP/download	2027
+9	bn	General	আরবি	https://drive.egovcloud.gov.bd/index.php/s/zI1Ab4odTl3BqXo/download	2027
+9	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/JWCcsobh8rIHI4T/download	2027
+9	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/rEzkCk215CcF6Fh/download	2027
+9	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/4CtQw9ajw6n6xmZ/download	2027
+10	bn	General	বাংলা ১ম পত্র (বাংলা সাহিত্য)	https://drive.egovcloud.gov.bd/index.php/s/Zoya0ekaZN1wzaL/download	2027
+10	bn	General	বাংলা ১ম পত্র (বাংলা সহপাঠ)	https://drive.egovcloud.gov.bd/index.php/s/78yh5A0Q5qEYZ8f/download	2027
+10	bn	General	বাংলা ২য় পত্র (বাংলা ভাষার ব্যাকরণ ও নির্মিতি)	https://drive.egovcloud.gov.bd/index.php/s/BwPAf0pu4eS38iM/download	2027
+10	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/5NEd3MCUdcY4ZJa/download	2027
+10	bn	General	English Grammar and Composition	https://drive.egovcloud.gov.bd/index.php/s/2ScjpKPlbVkWIKp/download	2027
+10	bn	General	গণিত	https://drive.egovcloud.gov.bd/index.php/s/XYZQRXd4jkafPhf/download	2027
+10	bn	General	তথ্য ও যোগাযোগ প্রযুক্তি	https://drive.egovcloud.gov.bd/index.php/s/3rRhlHgGpIUo2Jb/download	2027
+10	bn	General	বিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/MQvAa0aLoNYVbDf/download	2027
+10	bn	Science	পদার্থবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/65ANdlS0C6QDHTi/download	2027
+10	bn	Science	রসায়ন	https://drive.egovcloud.gov.bd/index.php/s/IE7cB9fCWXqUrlW/download	2027
+10	bn	Science	জীববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/93o7l41rgUtcEkw/download	2027
+10	bn	Science	উচ্চতর গণিত	https://drive.egovcloud.gov.bd/index.php/s/dtcGu9Xw1ilNAtT/download	2027
+10	bn	Humanities	ভূগোল ও পরিবেশ	https://drive.egovcloud.gov.bd/index.php/s/VnJ0YVMisPcS3lK/download	2027
+10	bn	Humanities	অর্থনীতি	https://drive.egovcloud.gov.bd/index.php/s/EWpyZ81gAUEZ7Kb/download	2027
+10	bn	General	কৃষিশিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/m5HvaJkVvr269iw/download	2027
+10	bn	General	গার্হস্থ্যবিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/gdXrj7Or1EkBEl7/download	2027
+10	bn	Humanities	পৌরনীতি ও নাগরিকতা	https://drive.egovcloud.gov.bd/index.php/s/INPIOTVpK8FYUmB/download	2027
+10	bn	Commerce	হিসাববিজ্ঞান	https://drive.egovcloud.gov.bd/index.php/s/3SpiBHzgBlchgiY/download	2027
+10	bn	Commerce	ফিন্যান্স ও ব্যাংকিং	https://drive.egovcloud.gov.bd/index.php/s/DGmQxyDHZg5vvpW/download	2027
+10	bn	Commerce	ব্যবসায় উদ্যোগ	https://drive.egovcloud.gov.bd/index.php/s/ZyLfevqaTa7eb0H/download	2027
+10	bn	Religion	ইসলাম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/8Z9eS4GlDHuHFiX/download	2027
+10	bn	Religion	হিন্দুধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/KJvcXLOS7mH6jjB/download	2027
+10	bn	Religion	বৌদ্ধধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/B7jRabfdEgAfdSm/download	2027
+10	bn	Religion	খ্রীষ্টধর্ম শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/90DWWHJK1YdFdTp/download	2027
+10	bn	General	ক্যারিয়ার শিক্ষা	https://drive.egovcloud.gov.bd/index.php/s/BmB2FXyV7Qwnb3U/download	2027
+10	bn	General	বাংলাদেশ ও বিশ্বপরিচয়	https://drive.egovcloud.gov.bd/index.php/s/3Q3TWmqaR025YLK/download	2027
+10	bn	General	চারু ও কারুকলা	https://drive.egovcloud.gov.bd/index.php/s/opwmGUMiht1OZLw/download	2027
+10	bn	Humanities	বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা	https://drive.egovcloud.gov.bd/index.php/s/Nl9ZoIGH68osL6D/download	2027
+10	bn	General	শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা	https://drive.egovcloud.gov.bd/index.php/s/DPcNxyfuDCPDuDP/download	2027
+10	bn	General	আরবি	https://drive.egovcloud.gov.bd/index.php/s/zI1Ab4odTl3BqXo/download	2027
+10	bn	General	সংস্কৃত	https://drive.egovcloud.gov.bd/index.php/s/JWCcsobh8rIHI4T/download	2027
+10	bn	General	পালি	https://drive.egovcloud.gov.bd/index.php/s/rEzkCk215CcF6Fh/download	2027
+10	bn	General	সংগীত	https://drive.egovcloud.gov.bd/index.php/s/4CtQw9ajw6n6xmZ/download	2027
 11	bn	General	সাহিত্যপাঠ	https://drive.egovcloud.gov.bd/index.php/s/U7e30Ou8ftha0MQ/download	2026
 11	bn	General	সহপাঠ	https://drive.egovcloud.gov.bd/index.php/s/6HZ1Sxjng3JbLWX/download	2026
 11	bn	General	English for Today	https://drive.egovcloud.gov.bd/index.php/s/kWFtjEaSVKP8biY/download	2026
